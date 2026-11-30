@@ -42,3 +42,12 @@
 ## 2026-11-25 — 页脚加 sdtm-rag / GitHub 入口
 - Footer.astro 加 `footer.related` (zh/en/ja) → sdtm-rag 链接 + GITHUB 链接; build 46 页不变, vitest 57/57
 - 复跑: `cd web && npm ci && npm run build && npx vitest run`
+
+## 2026-11-30 — 加「在线试用」入口 (sdtm.bojiang.org, sdtm-rag 公开演示站)
+- README / README_CN: 开头加一段说明; 生态表 Q&A service 行把 "筹备中" 换成链接
+- 网站: 首页 hero 加第三个按钮 + 手机菜单 (<768px) 加一项 + 页脚 sdtm-rag 旁加链接; 文案 `nav.tryOnline` (zh/en/ja), 均新窗口
+- 桌面导航**不加**: 实测加进去会挤压左侧 logo (header 内宽被 max-w-screen-xl 封顶, 换断点无效; ja 默认字号、en 大/特大字号都会新增截断), 768–923px (en 中档) 导航本已横向溢出 (既有问题, 未处理)
+- 实测 (临时脚本, 未入库; Playwright 页内 iframe): 三语 × 4 字号档 × 320/390/767/768/1024/1280/1366/1440 共 96 组, 有/无新链接对比 scrollWidth、logo 是否截断、header 高度, 0 处变差
+- build 46 页不变; vitest 57/57; e2e 两次全量: 9/10 与 8/10 — smoke.spec.ts:49 (期望 "既知の制約", 实为 "既知の制限事項") 在干净 HEAD 上同样失败, 既有; search.spec.ts:8 时过时不过 (单跑通过), 不稳定
+- e2e 跑法: 本机 `npx playwright install` 两次卡在解压, 改用临时配置 `use.channel: 'chrome'` (系统 Chrome) 跑 `npx playwright test -c <临时配置>`
+- 未 push (等主人确认)
