@@ -32,7 +32,7 @@ CDISC SDTM 标准被锁在厚重的 PDF 和庞大的 Excel 文件中——难以
 
 > **姊妹项目 —— [sdtm-rag](https://github.com/hakupao/sdtm-rag)。** 本仓负责*内容*，sdtm-rag 负责*服务*：它以 git submodule 方式固定本知识库，在此基础上用混合检索 + 由本知识库构建的知识图谱回答 SDTM 问题，并在生成后做答案校验。详见[生态](#生态)。
 
-> **在线试用 —— [sdtm.bojiang.org](https://sdtm.bojiang.org)。** sdtm-rag 的公开演示站：用自然语言提问 SDTM 问题，答案从本知识库检索生成，并附上来源。回答由大模型生成，请以 CDISC 原文为准。有免费使用额度。不是 CDISC 官方产品。
+> **在线试用 —— [sdtm.itms.work](https://sdtm.itms.work)。** sdtm-rag 的公开演示站：用自然语言提问 SDTM 问题，答案从本知识库检索生成，并附上来源。回答由大模型生成，请以 CDISC 原文为准。有免费使用额度。不是 CDISC 官方产品。
 
 > **AI 提取的知识库怎么信？** 详见 [METHODOLOGY.md](METHODOLOGY.md) — 数据来源、可追溯性、校验阶段抓到并修复的两个问题，以及任何一条答案怎么对照 PDF 自行核验。
 
@@ -105,7 +105,7 @@ graph LR
 | **知识库** | [`knowledge_base/`](knowledge_base/)（本仓） | 293 个内容文件 + 3 个导航索引——本项目的成果本体 |
 | **网站** | [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/) | 使用指南、平台对比和部署教程（中 / 英 / 日），由 [`web/`](web/) 构建 |
 | **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4 | 按平台打包的 zip（Claude Projects、ChatGPT GPTs、Gemini Gems、NotebookLM）；源文件在 [`releases/`](releases/) |
-| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。公开演示站：[sdtm.bojiang.org](https://sdtm.bojiang.org)。 |
+| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。公开演示站：[sdtm.itms.work](https://sdtm.itms.work)。 |
 
 **两个仓库如何保持同步**
 
