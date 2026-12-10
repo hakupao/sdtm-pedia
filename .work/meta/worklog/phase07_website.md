@@ -66,3 +66,27 @@
 - 与 sdtm-rag 统一视觉: 横幅 SVG (亮/暗 × 中/英) + flat-square 徽章 + 统一章节顺序; 亮暗站点截图; 社交预览图.
 - 内部细节原文迁到 `docs/REFERENCE{,_CN}.md`; 外部图片服务全删, 只留 shields.io.
 - 记录、数字核对命令、topics 清单、前后对照截图: `.work/11_readme_redesign/`.
+
+## 2026-12-10 — 落地页改版第二轮 + README 改版合入 main, Cloudflare Pages 上线 (补记)
+
+- 补记原因: 上两条写「未推送」, 实际第二轮与 README 改版随后都已合入 `origin/main` 并部署; 本条补齐, 上两条原样保留.
+- 第二轮提交 (main 上, 按时间): `b35075a` 改版记录 → `38d60a4` 页眉页脚 / 图标 / 文档页 A 风格 / 跟随系统 → `b19d0f4` README 新口径 →
+  `c8d3b35` 页眉不溢出 + e2e 宽度扫描 → `3bc6c82` 正式文风 (三语 + README) → `a8ff25d` 核验小修 → `9d67cf0` 问答站界面三语 →
+  `70ab3ee` 问答站地址改 sdtm.bojiang.org → `66d26e3` 恢复四平台量化对比 → `8cbdc3d` `422dac8` 审阅修正.
+  README 改版 (11 旁枝): `d55a383` `c6e7fc4` `ba14095` `aad9a73`.
+- 核对 (可复跑):
+  - `git branch -r --contains 2aa3630` / `b19d0f4` / `422dac8` / `aad9a73` → 均为 `origin/main`
+  - `curl -s https://sdtm.bojiangz.com/zh/ | grep -o 'sdtm.bojiang.org' | head -1` → 命中 (第二轮的问答站地址已在线上)
+  - `curl -s https://sdtm.bojiangz.com/en/ | grep -c 'every answer traceable'` → 2 (线上仍为改版时的口径; 下条修改尚未部署)
+
+## 2026-12-10 — 对外内容审查 (12) 本仓条目落地, 本地分支未推送
+
+- 依据: 对外内容审查清单 (2026-12-10, verifier 抽检 12/12 属实); 分支 `hakupao/content-polish-pedia`, 本地提交, **未 push**.
+- 已改: X-1/P-9 首屏与 meta 口径 (回答列出所检索的知识库来源, 可打开对应文件); X-2 METHODOLOGY Tier B「已停」→「延后, 2026-11 完成」+ 后续段,
+  99.02% 标注「2026-05 审计」; X-3 变量数口径; X-4「凭空生成（HALLUCINATED）的原子」; P-1 示例注释; P-2 问答站测试数 (3,723 通过 / 63 跳过 / 前端 161);
+  P-3 guide / changelog 页存档横幅、导航改「部署包文档（存档）」、首屏文档按钮改链 GitHub README; P-4 REFERENCE 方式 A 标存档 + 路线图补 Tier B;
+  P-6 README 知识库站说法; P-7 q38 / q126 链接; P-10 页脚英文免责句; R-2 来源按钮「知识库文件」; CLAUDE.md「KB 更新」加建 GitHub Release 一步.
+- 页眉: 日文导航名变长, 桌面导航间距收紧 (`TopNav.astro` ≥1120px), e2e 宽度扫描通过.
+- 实测: `cd web && npm ci && npm run build` → 49 页; `npx vitest run` → 64/64; e2e 28/28 (系统 Chrome 临时配置 `use.channel: 'chrome'`, 配置文件未入库);
+  `python3 tools/check_links.py` → live docs 42 (= 基线).
+- 未改: deploy 页横幅、Known Limitations 移出导航、平台页 / 对比页 / releases/ (多平台线另有任务); P-11 仓库简介 (GitHub 设置, 主人手动).

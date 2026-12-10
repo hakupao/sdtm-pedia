@@ -1,9 +1,9 @@
 {
   "phase": "11_readme_redesign",
   "tier": 1,
-  "status": "AWAITING_OWNER_REVIEW",
+  "status": "DONE_LIVE",
   "branch": "readme-redesign",
-  "pushed": false,
+  "pushed": true, "merged": "origin/main (2026-12-10)",
   "started": "2026-12-10",
   "deliverables": ["README.md", "README_CN.md", "docs/REFERENCE.md", "docs/REFERENCE_CN.md", "docs/assets/brand/", "docs/assets/screenshots/"],
   "owner_actions": ["GitHub About topics", "GitHub social preview upload (docs/assets/brand/social-preview.png)"],

@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-10 (07 Website 落地页改版, 分支 `hakupao/sdtm-pedia-web-task`, 未推送)
+> 最后更新: 2026-12-10 (07 / 11 已上线; 12 对外内容审查本仓条目在分支 `hakupao/content-polish-pedia` 本地提交, 未推送)
 
 ---
 
@@ -18,9 +18,10 @@
 | **Phase 6.5** AI 平台部署 | ⏸ CLOSED 冻结 | 多平台部署线收口 2026-06-15 (用户决策, 以后不再更新); 终态 = Release v1.4 (tag `v1.4-company-release`) + 4 平台 signed-off + Gemini MAINTAINED_NO_SANITY_TEST | — (v1.5 候选全部放弃; 历史只读 releases/ + archive/ai_platforms/retrospectives/) |
 | **Phase 7** RAG + KG | ↗ 已拆仓 | 独立公开仓 `hakupao/sdtm-rag` | — |
 | **06 旁枝** Deep Verification | ✅ 完成 | P1-P7 全 PASS ★★ (coverage 99.02%, Issues 5-16 repaired, P7 content error 3.3%, RETROSPECTIVE.md 归档) | `archive/deep_verification/RETROSPECTIVE.md` |
-| **07 旁枝** Website | 🟢 改版待验收 | Phase 6-11 closed; 2026-12-10 落地页按方案 A 改版 (作品展示 + 63 域 + 评测 + 作者; 四平台降为 `/platforms/`), 主域 sdtm.bojiangz.com; 在分支 `hakupao/sdtm-pedia-web-task` 本地提交, **未推送** | 等主人看效果 → 合入 main (Pages 自动部署); 汇报 `web/qa/redesign-2026-12/REPORT.md` |
+| **07 旁枝** Website | ✅ 已上线 (2026-12-10) | Phase 6-11 closed; 2026-12-10 落地页按方案 A 改版两轮 (作品展示 + 63 域 + 评测 + 作者; 四平台降为 `/platforms/`), 已合入 main, Cloudflare Pages 上线, 主域 sdtm.bojiangz.com | 12 对外内容审查的修改待合入后走「网站更新」; 记录 `.work/meta/worklog/phase07_website.md` |
 | **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 说 "KB 更新" (钉 `kb-2026.11.28`); 待主人 (不挡): M-11 追认; 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
-| **11 旁枝** README 作品展示改版 | 🟢 改版待验收 | 2026-12-10 README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 分支 `readme-redesign` 本地提交, **未推送** | 等主人看效果 → 合入 main; GitHub 设置 (topics / 社交预览) 主人手动; 记录 `.work/11_readme_redesign/README.md` |
+| **11 旁枝** README 作品展示改版 | ✅ 已上线 (2026-12-10) | README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 已合入 main | GitHub 设置 (topics / 社交预览) 主人手动; 记录 `.work/11_readme_redesign/README.md` |
+| **12 旁枝** 对外内容审查 | 🟢 本仓条目已改, 待合入 | 2026-12-10 审查清单中属于本仓的条目已改 (分支 `hakupao/content-polish-pedia`, 本地提交, **未推送**) | 合入 main → 「网站更新」; 待主人决定的事项见审查清单「需要主人决定」节 |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞
