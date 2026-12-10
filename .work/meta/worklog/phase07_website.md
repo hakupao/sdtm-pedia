@@ -60,3 +60,9 @@
 - 实测: build 49 页 (原 46 + platforms×3); vitest 60/60; e2e 14/14 (系统 Chrome 临时配置 `use.channel: 'chrome'`); 导航 1000–1920 × 三语 × 4 字号档 108 组无横向溢出; `tools/check_links.py` live docs 42 (= 基线)
 - 复跑: `cd web && npm ci && npm run build && npx vitest run`; 截图 `PW_CHANNEL=chrome node qa/redesign-2026-12/shots.mjs qa/redesign-2026-12 /zh/,/en/,/ja/` (需先 `npx astro preview --port 4321`)
 - 汇报与待拍板: `web/qa/redesign-2026-12/REPORT.md`; 交接 `.work/meta/website_redesign_handoff_2026-12-10.md`
+
+## 2026-12-10 README 作品展示改版 完成 (本地分支 readme-redesign, 未 push)
+
+- 与 sdtm-rag 统一视觉: 横幅 SVG (亮/暗 × 中/英) + flat-square 徽章 + 统一章节顺序; 亮暗站点截图; 社交预览图.
+- 内部细节原文迁到 `docs/REFERENCE{,_CN}.md`; 外部图片服务全删, 只留 shields.io.
+- 记录、数字核对命令、topics 清单、前后对照截图: `.work/11_readme_redesign/`.
