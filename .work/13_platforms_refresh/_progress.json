@@ -4,7 +4,7 @@
   "branch": "hakupao/docs-multi-platform-web",
   "started": "2026-12-10",
   "status": "done_pending_owner",
-  "current_step": 16,
+  "current_step": 18,
   "next_step": null,
   "completed": [
     {
@@ -98,9 +98,25 @@
       "name": "retro + commit",
       "status": "PASS",
       "result": "PASS"
+    },
+    {
+      "step": 17,
+      "name": "owner-account test fixes + rebase onto main (d309d1a4)",
+      "status": "PASS",
+      "result": "tutorials/checklist revised per TEST_RESULTS_2026-12-10; build 49, vitest 65, e2e 31, live docs 42"
+    },
+    {
+      "step": 18,
+      "name": "withdraw Claude Skills from v1.5 (claude.ai 200-file ZIP cap; ours 297)",
+      "status": "PASS",
+      "result": "site/release docs four options; claude_skill kept unpublished"
     }
   ],
-  "pending": [],
+  "pending": [
+    "owner: C5 / D5 / E2-E4 (OWNER_CHECKLIST)",
+    "merge to main, then F1-F4 (Release v1.5 with 4 ZIPs)",
+    "later: Claude Skills after merging KB into <=200 files"
+  ],
   "recovery_hint": "新 session 恢复: 1) 读本文件 current_step / pending; 2) 读 PLAN.md §3 对应步骤与 OWNER_CHECKLIST.md; 3) 发布包用 `bash tools/build_release.sh v1.5 --skip-jp` 重建 (勿 cd 进 releases/, OMC 钩子会在 cwd 建 .omc); 4) e2e 用 `cd web && CI=1 npx playwright test` (需 chromium-headless-shell 1217); 5) 审阅结论写 evidence/review_r{1,2}.md。",
   "owner_actions": ".work/13_platforms_refresh/OWNER_CHECKLIST.md"
 }
