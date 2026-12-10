@@ -28,10 +28,10 @@ export const STATS = {
   evalQuestions: 140,
   chunks: 4333,
   providers: 8,
-  // sdtm-rag README 2026-12-10 (Engineering row): passed / skipped / frontend.
+  // sdtm-rag README 2026-12-10 (Engineering row): backend passed / skipped; frontend 161 per the later README update.
   backendTests: 3723,
   backendSkipped: 63,
-  frontendTests: 144,
+  frontendTests: 161,
   pdfPages: 535, // SDTMIG 461 + SDTM Model 74 (METHODOLOGY.md §1)
   termFiles: 91,
   modelChapters: 6,

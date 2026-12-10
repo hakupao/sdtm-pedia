@@ -139,7 +139,7 @@ const zh: Copy = {
     engH: '工程',
     eng: [
       ['问答服务后端测试', '3,723 个通过（缺本地数据或 KB tag 时跳过 63 个）'],
-      ['问答站前端测试', '144 个，全部通过'],
+      ['问答站前端测试', '161 个，全部通过'],
       ['模型服务商', '8 家，支持自有 API key'],
     ],
     method: '方法论与遗留项',
@@ -247,7 +247,7 @@ const en: Copy = {
     engH: 'Engineering',
     eng: [
       ['Q&A backend tests', '3,723 passing (63 skipped without local data or KB tags)'],
-      ['Q&A frontend tests', '144, all passing'],
+      ['Q&A frontend tests', '161, all passing'],
       ['Model providers', '8; own API key supported'],
     ],
     method: 'Methodology and residuals',
@@ -355,7 +355,7 @@ const ja: Copy = {
     engH: 'エンジニアリング',
     eng: [
       ['Q&A バックエンドテスト', '3,723 件合格（ローカルデータまたは KB タグがない場合 63 件スキップ）'],
-      ['Q&A フロントエンドテスト', '144 件、すべて合格'],
+      ['Q&A フロントエンドテスト', '161 件、すべて合格'],
       ['モデルプロバイダ', '8 社、独自 API キーに対応'],
     ],
     method: '方法論と残件',
