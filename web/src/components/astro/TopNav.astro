@@ -40,7 +40,7 @@ const themeLabels = { light: t['theme.light'], dark: t['theme.dark'], system: t[
       >
         <Icon name="search" size={17} />
         <span class="search-txt">{t['search.label']}</span>
-        <kbd class="search-kbd">⌘K</kbd>
+        <kbd class="search-kbd" data-kbd>⌘K</kbd>
       </button>
       <div class="wide-only"><LangMenu client:load currentLang={lang} pathname={pathname} label={t['lang.label']} autoLabel={t['lang.auto']} /></div>
       <div class="wide-only"><ThemeToggle client:load navLabel={t['theme.label']} labels={themeLabels} /></div>
@@ -81,6 +81,10 @@ const themeLabels = { light: t['theme.light'], dark: t['theme.dark'], system: t[
 </header>
 <SearchOverlay client:load lang={lang} />
 <script>
+  // Shortcut hint: ⌘K on Apple platforms, Ctrl K elsewhere (the handler accepts both).
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+    document.querySelectorAll('[data-kbd]').forEach((k) => { k.textContent = 'Ctrl K'; });
+  }
   const btn = document.getElementById('mobile-nav-toggle');
   const nav = document.getElementById('mobile-nav-content');
   const setOpen = (open: boolean) => {

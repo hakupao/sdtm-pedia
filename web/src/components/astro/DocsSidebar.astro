@@ -36,7 +36,7 @@ const groups = [
   </button>
 </div>
 <div id="docs-sidebar-backdrop" class="backdrop hidden" aria-hidden="true"></div>
-<aside id="docs-sidebar-content" class="side">
+<aside id="docs-sidebar-content" class="side" aria-label={t['docs.sidebar.label']}>
   <div class="side-head">
     <span>{t['docs.sidebar.label']}</span>
     <button id="docs-sidebar-close" type="button" aria-label={t['nav.menu.close']}><Icon name="x" size={18} /></button>
@@ -57,22 +57,41 @@ const groups = [
   const drawer = document.getElementById('docs-sidebar-content');
   const backdrop = document.getElementById('docs-sidebar-backdrop');
   const closeBtn = document.getElementById('docs-sidebar-close');
+  const narrow = window.matchMedia('(max-width: 1023px)');
   const open = () => {
     drawer?.classList.add('open');
+    drawer?.setAttribute('role', 'dialog');
+    drawer?.setAttribute('aria-modal', 'true');
     backdrop?.classList.remove('hidden');
     btn?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
   };
-  const close = () => {
-    drawer?.classList.remove('open');
+  const close = (restoreFocus = true) => {
+    if (!drawer?.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    drawer.removeAttribute('role');
+    drawer.removeAttribute('aria-modal');
     backdrop?.classList.add('hidden');
     btn?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (restoreFocus) btn?.focus();
   };
   btn?.addEventListener('click', () => (drawer?.classList.contains('open') ? close() : open()));
-  backdrop?.addEventListener('click', close);
-  closeBtn?.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer?.classList.contains('open')) close(); });
+  backdrop?.addEventListener('click', () => close());
+  closeBtn?.addEventListener('click', () => close());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    // Keep Tab inside the open drawer.
+    if (e.key === 'Tab' && drawer?.classList.contains('open')) {
+      const f = drawer.querySelectorAll<HTMLElement>('a, button');
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // Widening past the breakpoint (window resize, tablet rotation) must not leave the page locked.
+  narrow.addEventListener('change', (e) => { if (!e.matches) close(false); });
 </script>
 
 <style>

@@ -20,7 +20,7 @@ const sectionHref = isDeploy ? `/${lang}/platforms/` : `/${lang}/guide/user-guid
   <div class="docs">
     <DocsSidebar lang={lang} currentSlug={slug} />
     <article class="doc-main">
-      <nav class="crumbs" aria-label="Breadcrumb">
+      <nav class="crumbs" aria-label={t['docs.breadcrumb']}>
         <a href={`/${lang}/`}><Icon name="home" size={15} /><span class="sr-only">{t['docs.home']}</span></a>
         <Icon name="chevronRight" size={14} />
         <a href={sectionHref}>{section}</a>

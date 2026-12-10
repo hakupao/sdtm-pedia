@@ -6,7 +6,7 @@
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=40&pause=1000&color=36BCF7&center=true&vCenter=true&random=false&width=600&height=80&lines=SDTM+Pedia" alt="SDTM Pedia" />
 </a>
 
-<p><strong>用你的语言读懂 CDISC SDTM：用任何语言提问，用同一种语言得到带出处的回答。</strong></p>
+<p><strong>面向 CDISC SDTM 标准的多语言知识库与可溯源问答。</strong></p>
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![SDTM IG](https://img.shields.io/badge/SDTM_IG-v3.4-blue.svg)](https://www.cdisc.org/standards/foundational/sdtmig)
@@ -27,18 +27,18 @@
 
 ## 关于本项目
 
-**痛点。** CDISC SDTM 的官方文档是英文的，又长又难读：SDTMIG v3.4 和 SDTM v2.0 合计 535 页 PDF，受控术语还有 1,005 个码表、37,939 个术语。想弄清一个变量该放哪个域、用哪个码表，就得在 PDF 和 Excel 之间来回翻；英语不是母语时更慢。
+CDISC SDTM 官方文档篇幅浩繁且仅有英文版本。**SDTM Pedia** 将其整理为结构化知识库；**[sdtm-rag](https://github.com/hakupao/sdtm-rag)** 支持以任意语言提问，并以同一语言给出逐条标注出处的回答，帮助使用者高效理解与应用标准。
 
-**本项目能做什么。** 用**任何语言**提问 SDTM，用**同一种语言**得到**带出处**的回答，帮你更快了解、上手 SDTM。分成两部分：
+**问题背景。** SDTMIG v3.4 与 SDTM v2.0 合计 535 页 PDF，CDISC 受控术语另含 1,005 个码表、37,939 个术语。确认一个变量所属的域及其适用码表，通常需要在 PDF 与多份规格表之间交叉查阅；对非英语母语的使用者而言，查阅成本更高。
 
-| | 是什么 | 在哪里 |
+| 组成部分 | 说明 | 访问方式 |
 |---|---|---|
-| **sdtm-pedia**（本仓） | 整理好的 SDTM 知识库：**293 个结构化 Markdown 文件**（另有 `INDEX.md` / `ROUTING.md` / `VARIABLE_INDEX.md` 3 个导航索引），覆盖 63 个域、受控术语、SDTM 模型和实施指南章节，逐条对照 PDF 原文核验 | 知识库站 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**（主入口）· [`knowledge_base/`](knowledge_base/) |
-| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的问答：混合检索 + 知识图谱；回答语言跟随提问语言，并标出引用的知识库文件 | 问答站 **[sdtm.itms.work](https://sdtm.itms.work)** — 每天免费 10 题，也可用自己的 API key；界面为中文 / 英文，提问语言不限 |
+| **sdtm-pedia**（本仓库） | 结构化知识库：**293 个 Markdown 内容文件**（另含 `INDEX.md` / `ROUTING.md` / `VARIABLE_INDEX.md` 3 个导航索引），覆盖 63 个域、受控术语、SDTM 模型及实施指南章节。内容经原文核验（PDF 内容原子级逐字对账覆盖率 99.02%，详见 [METHODOLOGY.md](METHODOLOGY.md)）。 | 知识库站 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**（主入口）· [`knowledge_base/`](knowledge_base/) |
+| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的可溯源问答：混合检索与知识图谱。支持以任意语言提问，以同一语言作答，并标注所引用的知识库文件。 | 问答站 **[sdtm.itms.work](https://sdtm.itms.work)** — 每日 10 次免费提问，亦可使用自有 API key；界面提供中文与英文 |
 
-知识库就是普通文件——人可以直接读，任何 AI 工具也能用，不需要向量数据库。问答站的回答由大模型生成，请以 CDISC 原文为准。这是个人开源项目，不是 CDISC 的产品。
+知识库由普通文件构成，可直接阅读，也可供任意 AI 工具使用，无需向量数据库。问答站的回答由大模型生成，请以 CDISC 原文为准。本项目为个人开源项目，并非 CDISC 产品。
 
-> **AI 提取的知识库怎么信？** 详见 [METHODOLOGY.md](METHODOLOGY.md) — 数据来源、可追溯性、校验阶段抓到并修复的两个问题，以及任何一条答案怎么对照 PDF 自行核验。
+> **如何确认 AI 抽取的知识库可信？** 详见 [METHODOLOGY.md](METHODOLOGY.md) — 数据来源、可追溯性、校验阶段发现并关闭的两项不合格，以及如何对照 PDF 原文核验任一回答。
 
 ## 核心特性
 
@@ -107,9 +107,9 @@ graph LR
 | 组成 | 位置 | 说明 |
 |------|------|------|
 | **知识库** | [`knowledge_base/`](knowledge_base/)（本仓） | 293 个内容文件 + 3 个导航索引——本项目的成果本体 |
-| **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目介绍、63 个域、评测、使用文档和已存档的四平台部署包（中 / 英 / 日，默认跟随浏览器语言），由 [`web/`](web/) 构建 |
+| **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目概述、63 个域、评测、使用文档及已存档的四平台部署包（中文 / 英文 / 日文，默认按浏览器语言显示），由 [`web/`](web/) 构建 |
 | **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4 | 按平台打包的 zip（Claude Projects、ChatGPT GPTs、Gemini Gems、NotebookLM）；源文件在 [`releases/`](releases/) |
-| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.itms.work](https://sdtm.itms.work) — 用任何语言提问，用同一种语言得到带出处的回答。 |
+| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.itms.work](https://sdtm.itms.work) — 支持以任意语言提问，并以同一语言给出标注出处的回答。 |
 
 **两个仓库如何保持同步**
 
@@ -315,11 +315,11 @@ sdtm-pedia/
 
 ### 直接提问（无需部署）
 
-打开问答站 **[sdtm.itms.work](https://sdtm.itms.work)**，用你习惯的语言提问，比如「AESER 和 AESEV 有什么区别？」或 *"What is the difference between AESER and AESEV?"*。回答会用同一种语言给出，并列出引用的知识库文件。想直接浏览知识库，从 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)** 开始。
+访问问答站 **[sdtm.itms.work](https://sdtm.itms.work)**，以任意语言提问，例如「AESER 与 AESEV 有何区别？」或 *"What is the difference between AESER and AESEV?"*。回答以同一语言给出，并列出所引用的知识库文件。如需直接查阅知识库，请访问 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**。
 
 ### 使用四平台在线实例（已存档，无需部署）
 
-下面的四平台部署线已于 2026-06-15 冻结，实例和部署包原样保留。
+以下四平台部署线已于 2026-06-15 冻结，实例与部署包原样保留。
 
 已经建好的在线实例，打开即用——无需安装、无需 API key（可能需要登录对应平台账号）。
 

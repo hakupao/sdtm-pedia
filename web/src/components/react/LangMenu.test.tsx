@@ -12,6 +12,12 @@ describe('<LangMenu>', () => {
     expect(screen.getAllByRole('link')).toHaveLength(3);
     expect(screen.getByText('English').closest('a')).toHaveAttribute('href', '/en/guide/demo');
     expect(screen.getByText('日本語').closest('a')).toHaveAttribute('href', '/ja/guide/demo');
+    // jsdom's navigator.language is en-US: on a zh page with no stored pick, "follow system" is not ticked.
+    expect(screen.getByRole('button', { name: /System default/ })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('ticks follow-system when nothing is stored and the page is in the browser language', () => {
+    render(<LangMenu {...base} variant="list" currentLang="en" pathname="/en/" />);
     expect(screen.getByRole('button', { name: /System default/ })).toHaveAttribute('aria-pressed', 'true');
   });
 

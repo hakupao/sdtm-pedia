@@ -43,7 +43,7 @@ describe('<CompareFilter>', () => {
   });
   it('localizes filter input placeholder + aria-label per lang', () => {
     const { rerender } = render(<CompareFilter dims={dims} lang="zh" />);
-    expect(screen.getByPlaceholderText('按维度筛选...')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('按维度筛选…')).toBeInTheDocument();
     expect(screen.getByLabelText('按维度筛选')).toBeInTheDocument();
     expect(screen.getByText('A zh')).toBeInTheDocument();
     rerender(<CompareFilter dims={dims} lang="ja" />);

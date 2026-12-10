@@ -19,6 +19,11 @@
 - 方案 A; 主域 sdtm.bojiangz.com (`web/astro.config.mjs` `site:`); 四平台降为子页保留下载; 日语保留; 作者 Bojiang Zhang / bojiang.org / GitHub hakupao (`web/src/data/author.ts`)
 - 演示卡片标注「据问答站真实回答整理; 来源卡片为本站示意」— 问答站来源列表改版上线后可换成逐字原文
 
+## 第 2 轮 (主人看后的修改意见)
+- 汇报: `web/qa/redesign-2026-12/round2/REPORT.md`; 截图同目录
+- 页头页脚重做, 去字号调节, 主题 / 语言跟随系统 (`/` 按浏览器语言跳转, 兜底英文), 其余页面与图标统一为 A, 三语文案 + README 按正式文风与新口径重写
+- 合入时注意: `web/public/_redirects` 已去掉 `/ → /zh/`, 根路径改由页面脚本选语言
+
 ## 注意
 - e2e 本机用系统 Chrome (`use.channel: 'chrome'` 临时配置); 自带 Chromium 下载曾卡住, 缓存里有不完整的 `chromium-1217`
 - 99.2% 等问答侧数字沿用 sdtm-rag `inventory.md` (2026-12-10), 未在本仓重跑

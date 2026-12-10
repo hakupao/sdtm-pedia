@@ -27,10 +27,10 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><b aria-hidden="true"></b>{c.eyebrow} · {KB_TAG}</span>
-        <h1>{c.h1a}<br />{c.h1b}<em>{c.h1em}</em>{c.h1c}</h1>
+        <h1>{c.h1a}{lang === 'en' ? ' ' : <br />}{c.h1b}<em>{c.h1em}</em>{c.h1c}</h1>
         <p class="lead">{c.lead}</p>
         <ul class="chips" aria-label={c.why.qaH}>
-          {c.langChips.map((x, i) => <li class={i === c.langChips.length - 1 ? 'more' : ''}><Icon name={i === c.langChips.length - 1 ? 'languages' : 'message'} size={14} />{x}</li>)}
+          {c.langChips.map((x, i) => <li class={i === c.langChips.length - 1 ? 'chip-more' : ''}><Icon name={i === c.langChips.length - 1 ? 'languages' : 'message'} size={14} />{x}</li>)}
         </ul>
         <div class="cta">
           <a class="btn primary" href={QA_URL} target="_blank" rel="noopener noreferrer"><Icon name="message" size={17} />{c.ctaAsk}<Icon name="external" size={15} /></a>
@@ -260,7 +260,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
     color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
   }
   .eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
-  h1 { font-size: 46px; line-height: 1.15; letter-spacing: -0.025em; margin: 18px 0 16px; font-weight: 800; }
+  h1 { font-size: 42px; line-height: 1.2; letter-spacing: -0.025em; margin: 18px 0 16px; font-weight: 800; }
   h1 em {
     font-style: normal; font-weight: 800;
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
@@ -274,7 +274,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
     border: 1px solid var(--rule); background: var(--card); font-size: 13px; line-height: 1.4; color: var(--ink-mute);
   }
   .chips li :global(.icon) { color: var(--accent); }
-  .chips li.more { border-style: dashed; background: transparent; }
+  .chips li.chip-more { border-style: dashed; background: transparent; }
   .trust { margin-top: 22px; font-size: 13px; color: var(--ink-faint); }
 
   /* demo card */

@@ -9,7 +9,7 @@ interface Props {
 }
 const {
   title,
-  description = 'SDTM Pedia — a curated CDISC SDTM knowledge base. Ask in any language, get a sourced answer in the same language.',
+  description = 'SDTM Pedia — a multilingual knowledge base and source-grounded Q&A for CDISC SDTM.',
   lang = 'zh',
   pagefindIgnore = false,
 } = Astro.props;
@@ -17,12 +17,15 @@ const canonicalHref = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).href
   : Astro.url.pathname;
 const ogImage = Astro.site ? new URL('/og-default.png', Astro.site).href : '/og-default.png';
-// hreflang alternates: same path in every language, `/` (auto-detect) as x-default.
+// hreflang alternates: same path in every language. `/` (auto-detect) is x-default only
+// for the language home pages. zh pages are Simplified Chinese; the root redirect also
+// sends zh-TW / zh-HK browsers there (only one Chinese variant exists).
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
 const langPath = Astro.url.pathname.match(/^\/(zh|en|ja)(\/.*)?$/);
 const alternates = langPath
   ? supportedLangs.map((l) => ({ hreflang: l === 'zh' ? 'zh-Hans' : l, href: abs(replaceLangInPath(Astro.url.pathname, l)) }))
   : [];
+const isHome = /^\/(zh|en|ja)\/?$/.test(Astro.url.pathname);
 ---
 <!DOCTYPE html>
 <html lang={lang} data-pagefind-ignore={pagefindIgnore ? 'all' : undefined}>
@@ -37,7 +40,7 @@ const alternates = langPath
     <meta property="og:url" content={canonicalHref} />
     <meta name="description" content={description} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={abs('/')} />}
+    {isHome && <link rel="alternate" hreflang="x-default" href={abs('/')} />}
     <title>{title}</title>
     <script is:inline>
       // Theme follows the OS (prefers-color-scheme) unless the visitor picked

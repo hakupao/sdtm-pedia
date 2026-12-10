@@ -13,10 +13,14 @@ const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SDTM Pedia</title>
-    <meta name="description" content="SDTM Pedia — a curated CDISC SDTM knowledge base. Ask in any language, get a sourced answer in the same language." />
+    <title>SDTM Pedia — multilingual knowledge base and source-grounded Q&A for CDISC SDTM</title>
+    <meta name="description" content="The CDISC SDTM documentation is extensive and published in English only. SDTM Pedia structures it into a navigable knowledge base; sdtm-rag answers questions in the user's language, with every answer traceable to its source." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={abs('/')} />
+    <meta property="og:title" content="SDTM Pedia" />
+    <meta property="og:description" content="A multilingual knowledge base and source-grounded Q&A for CDISC SDTM." />
+    <meta property="og:image" content={abs('/og-default.png')} />
+    <meta property="og:url" content={abs('/')} />
     {supportedLangs.map((l) => <link rel="alternate" hreflang={l === 'zh' ? 'zh-Hans' : l} href={abs(`/${l}/`)} />)}
     <link rel="alternate" hreflang="x-default" href={abs('/')} />
     <script is:inline>
@@ -31,12 +35,25 @@ const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
         {supportedLangs.map((l) => <li><a href={`/${l}/`} hreflang={l} lang={l} data-lang={l}>{LANG_NAMES[l]}</a></li>)}
       </ul>
     </main>
-    <script>
-      import { browserLanguages, pickLang, readStoredLang, storeLang } from '../i18n/detect';
-      document.querySelectorAll<HTMLAnchorElement>('.pick a[data-lang]').forEach((a) =>
-        a.addEventListener('click', () => storeLang(a.dataset.lang as 'zh' | 'en' | 'ja')));
-      const target = pickLang(readStoredLang(), browserLanguages());
-      window.location.replace(`/${target}/${window.location.hash}`);
+    <script is:inline>
+      // Mirror of i18n/detect.ts (pickLang), inlined so the redirect needs no extra
+      // requests. Keep in sync; detect.test.ts pins the rules.
+      (function () {
+        var L = ['zh', 'en', 'ja'], pick = null;
+        try { var s = localStorage.getItem('lang'); if (L.indexOf(s) >= 0) pick = s; } catch (_) {}
+        if (!pick) {
+          var tags = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < tags.length && !pick; i++) {
+            var p = String(tags[i]).toLowerCase().split(/[-_]/)[0];
+            if (L.indexOf(p) >= 0) pick = p;
+          }
+        }
+        var links = document.querySelectorAll('.pick a[data-lang]');
+        for (var k = 0; k < links.length; k++) links[k].addEventListener('click', function () {
+          try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (_) {}
+        });
+        location.replace('/' + (pick || 'en') + '/' + location.search + location.hash);
+      })();
     </script>
     <style>
       .pick {
