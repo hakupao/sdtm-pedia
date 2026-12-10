@@ -1,0 +1,30 @@
+---
+// Frozen four-platform deployment line (2026-06-15), moved off the landing page.
+// Content and download bundles are kept unchanged.
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import PlatformsSection from '../../components/astro/PlatformsSection.astro';
+import ComparePreviewSection from '../../components/astro/ComparePreviewSection.astro';
+import DemoSection from '../../components/astro/DemoSection.astro';
+import DownloadsSection from '../../components/astro/DownloadsSection.astro';
+import { supportedLangs, getUIStrings, type Lang } from '../../i18n/helpers';
+
+export function getStaticPaths() {
+  return supportedLangs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = getUIStrings(lang);
+---
+<LandingLayout title={t['platforms.title']} description={t['platforms.frozen']} lang={lang}>
+  <section class="pt-12 pb-8 border-b border-rule">
+    <div class="max-w-screen-xl mx-auto px-5 md:px-7">
+      <a href={`/${lang}/`} class="text-sm text-ink-mute hover:text-accent">{t['platforms.back']}</a>
+      <h1 class="font-display text-3xl md:text-4xl font-bold mt-4 mb-4">{t['platforms.title']}</h1>
+      <p class="text-sm text-ink-mute max-w-[720px] border-l-4 border-accent pl-4">{t['platforms.frozen']}</p>
+    </div>
+  </section>
+  <PlatformsSection lang={lang} />
+  <ComparePreviewSection lang={lang} />
+  <DemoSection lang={lang} />
+  <DownloadsSection lang={lang} />
+</LandingLayout>

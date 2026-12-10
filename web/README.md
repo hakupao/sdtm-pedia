@@ -1,9 +1,16 @@
 # SDTM Pedia — website
 
-Static documentation site for the SDTM Pedia knowledge base, deployed to
-Cloudflare Pages at `https://sdtm-pedia.pages.dev/`. Serves the multi-platform
-release bundle (Claude / ChatGPT / Gemini / NotebookLM) plus user guide,
-glossary, multi-dimensional comparison, and changelog across `zh / en / ja`.
+Showcase + documentation site for the SDTM Pedia knowledge base, deployed to
+Cloudflare Pages (`https://sdtm-pedia.pages.dev/`, custom domain `https://sdtm.bojiangz.com/`).
+The landing page (2026-12 redesign, mockup A) presents the knowledge base, the
+sdtm-rag Q&A demo (`https://sdtm.itms.work`), architecture, evaluation and author.
+The frozen four-platform bundles (Claude / ChatGPT / Gemini / NotebookLM) live
+on `/[lang]/platforms/` with tutorials, comparison and downloads, across `zh / en / ja`.
+
+Landing data: `src/data/showcase.ts` (numbers + how they were checked),
+`src/data/domains.json` (63 domains, from `knowledge_base/domains/*/spec.md`),
+`src/data/author.ts` (author identity), copy in `src/i18n/landing.ts`.
+Fonts are system stacks only (no self-hosted webfonts).
 
 ## Stack
 

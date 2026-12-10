@@ -1,0 +1,317 @@
+[
+ {
+  "code": "AE",
+  "label": "Adverse Events",
+  "class": "Events"
+ },
+ {
+  "code": "AG",
+  "label": "Procedure Agents",
+  "class": "Interventions"
+ },
+ {
+  "code": "BE",
+  "label": "Biospecimen Events",
+  "class": "Events"
+ },
+ {
+  "code": "BS",
+  "label": "Biospecimen Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "CE",
+  "label": "Clinical Events",
+  "class": "Events"
+ },
+ {
+  "code": "CM",
+  "label": "Concomitant/Prior Medications",
+  "class": "Interventions"
+ },
+ {
+  "code": "CO",
+  "label": "Comments",
+  "class": "Special-Purpose"
+ },
+ {
+  "code": "CP",
+  "label": "Cell Phenotype Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "CV",
+  "label": "Cardiovascular System Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "DA",
+  "label": "Product Accountability",
+  "class": "Findings"
+ },
+ {
+  "code": "DD",
+  "label": "Death Details",
+  "class": "Findings"
+ },
+ {
+  "code": "DM",
+  "label": "Demographics",
+  "class": "Special-Purpose"
+ },
+ {
+  "code": "DS",
+  "label": "Disposition",
+  "class": "Events"
+ },
+ {
+  "code": "DV",
+  "label": "Protocol Deviations",
+  "class": "Events"
+ },
+ {
+  "code": "EC",
+  "label": "Exposure as Collected",
+  "class": "Interventions"
+ },
+ {
+  "code": "EG",
+  "label": "ECG Test Results",
+  "class": "Findings"
+ },
+ {
+  "code": "EX",
+  "label": "Exposure",
+  "class": "Interventions"
+ },
+ {
+  "code": "FA",
+  "label": "Findings About Events or Interventions",
+  "class": "Findings About"
+ },
+ {
+  "code": "FT",
+  "label": "Functional Tests",
+  "class": "Findings"
+ },
+ {
+  "code": "GF",
+  "label": "Genomics Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "HO",
+  "label": "Healthcare Encounters",
+  "class": "Events"
+ },
+ {
+  "code": "IE",
+  "label": "Inclusion/Exclusion Criteria Not Met",
+  "class": "Findings"
+ },
+ {
+  "code": "IS",
+  "label": "Immunogenicity Specimen Assessments",
+  "class": "Findings"
+ },
+ {
+  "code": "LB",
+  "label": "Laboratory Test Results",
+  "class": "Findings"
+ },
+ {
+  "code": "MB",
+  "label": "Microbiology Specimen",
+  "class": "Findings"
+ },
+ {
+  "code": "MH",
+  "label": "Medical History",
+  "class": "Events"
+ },
+ {
+  "code": "MI",
+  "label": "Microscopic Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "MK",
+  "label": "Musculoskeletal System Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "ML",
+  "label": "Meal Data",
+  "class": "Interventions"
+ },
+ {
+  "code": "MS",
+  "label": "Microbiology Susceptibility",
+  "class": "Findings"
+ },
+ {
+  "code": "NV",
+  "label": "Nervous System Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "OE",
+  "label": "Ophthalmic Examinations",
+  "class": "Findings"
+ },
+ {
+  "code": "OI",
+  "label": "Non-host Organism Identifiers",
+  "class": "Study Reference"
+ },
+ {
+  "code": "PC",
+  "label": "Pharmacokinetics Concentrations",
+  "class": "Findings"
+ },
+ {
+  "code": "PE",
+  "label": "Physical Examination",
+  "class": "Findings"
+ },
+ {
+  "code": "PP",
+  "label": "Pharmacokinetics Parameters",
+  "class": "Findings"
+ },
+ {
+  "code": "PR",
+  "label": "Procedures",
+  "class": "Interventions"
+ },
+ {
+  "code": "QS",
+  "label": "Questionnaires",
+  "class": "Findings"
+ },
+ {
+  "code": "RE",
+  "label": "Respiratory System Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "RELREC",
+  "label": "Related Records",
+  "class": "Relationship"
+ },
+ {
+  "code": "RELSPEC",
+  "label": "Related Specimens",
+  "class": "Relationship"
+ },
+ {
+  "code": "RELSUB",
+  "label": "Related Subjects",
+  "class": "Relationship"
+ },
+ {
+  "code": "RP",
+  "label": "Reproductive System Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "RS",
+  "label": "Disease Response and Clin Classification",
+  "class": "Findings"
+ },
+ {
+  "code": "SC",
+  "label": "Subject Characteristics",
+  "class": "Findings"
+ },
+ {
+  "code": "SE",
+  "label": "Subject Elements",
+  "class": "Special-Purpose"
+ },
+ {
+  "code": "SM",
+  "label": "Subject Disease Milestones",
+  "class": "Special-Purpose"
+ },
+ {
+  "code": "SR",
+  "label": "Skin Response",
+  "class": "Findings About"
+ },
+ {
+  "code": "SS",
+  "label": "Subject Status",
+  "class": "Findings"
+ },
+ {
+  "code": "SU",
+  "label": "Substance Use",
+  "class": "Interventions"
+ },
+ {
+  "code": "SUPPQUAL",
+  "label": "Supplemental Qualifiers",
+  "class": "Relationship"
+ },
+ {
+  "code": "SV",
+  "label": "Subject Visits",
+  "class": "Special-Purpose"
+ },
+ {
+  "code": "TA",
+  "label": "Trial Arms",
+  "class": "Trial Design"
+ },
+ {
+  "code": "TD",
+  "label": "Trial Disease Assessments",
+  "class": "Trial Design"
+ },
+ {
+  "code": "TE",
+  "label": "Trial Elements",
+  "class": "Trial Design"
+ },
+ {
+  "code": "TI",
+  "label": "Trial Inclusion/Exclusion Criteria",
+  "class": "Trial Design"
+ },
+ {
+  "code": "TM",
+  "label": "Trial Disease Milestones",
+  "class": "Trial Design"
+ },
+ {
+  "code": "TR",
+  "label": "Tumor/Lesion Results",
+  "class": "Findings"
+ },
+ {
+  "code": "TS",
+  "label": "Trial Summary",
+  "class": "Trial Design"
+ },
+ {
+  "code": "TU",
+  "label": "Tumor/Lesion Identification",
+  "class": "Findings"
+ },
+ {
+  "code": "TV",
+  "label": "Trial Visits",
+  "class": "Trial Design"
+ },
+ {
+  "code": "UR",
+  "label": "Urinary System Findings",
+  "class": "Findings"
+ },
+ {
+  "code": "VS",
+  "label": "Vital Signs",
+  "class": "Findings"
+ }
+]

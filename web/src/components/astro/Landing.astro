@@ -1,0 +1,387 @@
+---
+// Landing page (2026-12 redesign, mockup A "clean product docs").
+// Shared by `/` (zh) and `/[lang]/`. All numbers come from data/showcase.ts.
+import domains from '../../data/domains.json';
+import { AUTHOR } from '../../data/author';
+import { LANDING } from '../../i18n/landing';
+import {
+  CLASS_ORDER, EVAL_CMD, EVAL_DATE, EVAL_ROWS, KB_TAG, QA_URL, REPO_KB, REPO_RAG, STATS, kbBlob, kbTree,
+} from '../../data/showcase';
+import type { Lang } from '../../i18n/helpers';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const c = LANDING[lang];
+const fmt = (n: number) => n.toLocaleString('en-US');
+const classCount = (k: string) => domains.filter((d) => d.class === k).length;
+const sources = [
+  { path: 'domains/AE/spec.md', tag: 'AESEV', sub: 'Severity/Intensity · Char · Perm · C66769' },
+  { path: 'terminology/core/general_part4.md', tag: 'C66742', sub: 'No Yes Response' },
+  { path: 'domains/AE/examples.md', tag: 'Example 1', sub: '' },
+];
+const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
+---
+<div class="lp">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><b aria-hidden="true"></b>{c.eyebrow} · KB {KB_TAG}</span>
+        <h1>{c.h1a}<br />{c.h1b}<em>{c.h1em}</em>{c.h1c}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="cta">
+          <a class="btn primary" href={QA_URL} target="_blank" rel="noopener noreferrer">{c.ctaAsk}</a>
+          <a class="btn ghost" href="#kb">{c.ctaKb}</a>
+          <a class="btn ghost" href={`/${lang}/guide/user-guide/`}>{c.ctaDocs}</a>
+          <a class="btn ghost" href={REPO_RAG} target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="trust">{c.trust}</p>
+      </div>
+
+      <figure class="demo" id="demo">
+        <div class="demo-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="host">sdtm.itms.work</span><span class="tag">Claude Haiku 5.5</span>
+        </div>
+        <div class="demo-body">
+          <div class="q">{c.demoQ}</div>
+          <div class="a">
+            <h4>{c.demoH}</h4>
+            <p>{c.demoA.map((s, i) => <Fragment>{s}<span class="cite">{i + 1}</span></Fragment>)}{lang === 'ja' ? '。' : lang === 'en' ? '.' : '。'}</p>
+          </div>
+          <ol class="srcs">
+            {sources.map((s, i) => (
+              <li class="src">
+                <span class="n">{i + 1}</span>
+                <div class="src-txt"><code>{s.path}</code> · {s.tag}{s.sub && <span class="sub">{s.sub}</span>}</div>
+                <a class="go" href={kbBlob(s.path)} target="_blank" rel="noopener">{c.srcOpen}</a>
+              </li>
+            ))}
+          </ol>
+          <figcaption class="demo-foot">
+            <span>{c.demoNote}</span>
+            <a href={QA_URL} target="_blank" rel="noopener noreferrer">{c.demoOpen}</a>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Stats strip -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>{fmt(STATS.domains)}</b><span>{c.stats.domains}</span></div>
+      <div class="stat"><b>{fmt(STATS.variables)}</b><span>{c.stats.variables}</span></div>
+      <div class="stat"><b>{fmt(STATS.terms)}</b><span>{c.stats.terms}</span></div>
+      <div class="stat"><b>{STATS.coverage}</b><span>{c.stats.coverage}</span></div>
+      <div class="stat"><b>{STATS.recall}</b><span>{c.stats.recall}</span></div>
+    </div>
+  </div>
+
+  <!-- How -->
+  <section id="how" class="sec">
+    <div class="wrap">
+      <div class="sec-h"><small>{c.how.kicker}</small><h2>{c.how.h2}</h2><p>{c.how.p}</p></div>
+      <div class="steps">
+        {c.how.cards.map((card, i) => (
+          <div class="card"><div class="ic">{i + 1}</div><h3>{card.h}</h3><p>{card.p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Knowledge base -->
+  <section id="kb" class="sec soft">
+    <div class="wrap">
+      <div class="sec-h"><small>{c.kb.kicker}</small><h2>{c.kb.h2}</h2><p>{c.kb.p}</p></div>
+      <div class="filters" role="group" aria-label={c.kb.kicker}>
+        <button type="button" class="chip on" data-c="*" aria-pressed="true">{c.kb.all} {domains.length}</button>
+        {CLASS_ORDER.map((k) => (
+          <button type="button" class="chip" data-c={k} aria-pressed="false">{k} {classCount(k)}</button>
+        ))}
+      </div>
+      <div class="domains">
+        {domains.map((d) => (
+          <a class="dom" data-c={d.class} href={kbTree(`domains/${d.code}`)} target="_blank" rel="noopener" title={`${d.code} — ${d.label} (${d.class})`}>
+            <b>{d.code}</b><span>{d.label}</span>
+          </a>
+        ))}
+      </div>
+      <p class="kb-note">{c.kb.note} <a href={kbTree('')} target="_blank" rel="noopener">{c.kb.browse}</a></p>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="arch" class="sec">
+    <div class="wrap">
+      <div class="sec-h"><small>{c.arch.kicker}</small><h2>{c.arch.h2}</h2><p>{c.arch.p}</p></div>
+      <div class="arch" role="img" aria-label={`${c.arch.ask} → ${c.arch.hybrid} / ${c.arch.lookup} → ${c.arch.ctx} → ${c.arch.model} → ${c.arch.out}`}>
+        <div class="node"><b>{c.arch.ask}</b><span>{c.arch.askSub}</span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="branch">
+          <div class="node"><b>{c.arch.hybrid}</b><span>{c.arch.hybridSub}</span></div>
+          <div class="node"><b>{c.arch.lookup}</b><span>{c.arch.lookupSub}</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="node hl"><b>{c.arch.ctx}</b><span>{c.arch.ctxSub}</span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="node"><b>{c.arch.model}</b><span>{c.arch.modelSub}</span></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="node out"><b>{c.arch.out}</b><span>{c.arch.outSub}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evaluation -->
+  <section id="eval" class="sec soft">
+    <div class="wrap">
+      <div class="sec-h"><small>{c.ev.kicker}</small><h2>{c.ev.h2}</h2></div>
+      <div class="evals">
+        <div class="card">
+          <div class="big">{STATS.recall}</div>
+          <p class="big-label">{c.ev.bigLabel}</p>
+          {EVAL_ROWS.map((r) => (
+            <div class="bar">
+              <div class="row"><span>{c.ev.rows[r.key]} · {r.n} {c.ev.q}</span><b>{r.pct === 100 ? '100%' : `${r.pct.toFixed(1)}%`}</b></div>
+              <div class="track"><div class="fill" style={`width:${r.pct}%`}></div></div>
+            </div>
+          ))}
+          <p class="note">{EVAL_DATE} {c.ev.rerun} · <code>{EVAL_CMD}</code> · {c.ev.unmet}</p>
+        </div>
+        <div class="card">
+          <h3>{c.ev.kbH}</h3>
+          <dl class="kv">{c.ev.kv.map(([k, v]) => <Fragment><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
+          <h3 class="mt">{c.ev.engH}</h3>
+          <dl class="kv">{c.ev.eng.map(([k, v]) => <Fragment><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
+          <a class="more" href={`${REPO_KB}/blob/main/METHODOLOGY.md`} target="_blank" rel="noopener">{c.ev.method}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author -->
+  <section id="author" class="sec">
+    <div class="wrap">
+      <div class="author">
+        <div class="avatar" aria-hidden="true">{initials}</div>
+        <div>
+          <small class="kicker">{c.author.kicker}</small>
+          <h3>{AUTHOR.name}</h3>
+          <p>{AUTHOR.role} · {c.author.bio}</p>
+        </div>
+        <div class="links-row">
+          <a class="btn ghost" href={REPO_KB} target="_blank" rel="noopener">sdtm-pedia</a>
+          <a class="btn ghost" href={REPO_RAG} target="_blank" rel="noopener">sdtm-rag</a>
+          <a class="btn ghost" href={AUTHOR.github} target="_blank" rel="noopener">{c.author.contact} @{AUTHOR.githubUser}</a>
+          <a class="btn primary" href={AUTHOR.homepage} target="_blank" rel="noopener">{c.author.homepage} ↗</a>
+        </div>
+      </div>
+      <p class="platforms-link"><a href={`/${lang}/platforms/`}>{c.platformsLink} →</a></p>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Domain filter: cards are server-rendered and all visible without JS.
+  document.querySelectorAll<HTMLElement>('.lp .filters').forEach((bar) => {
+    const cards = bar.parentElement!.querySelectorAll<HTMLElement>('.dom');
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip');
+      if (!btn) return;
+      const cls = btn.dataset.c;
+      bar.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      cards.forEach((card) => { card.hidden = cls !== '*' && card.dataset.c !== cls; });
+    });
+  });
+</script>
+
+<style>
+  .lp {
+    --s: var(--ui-font-scale);
+    --radius: 14px;
+    font-size: calc(16px * var(--s));
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  /* Neutralise global.css's blanket weight-600 on UI text inside the landing. */
+  .lp :where(p, span, div, li, dt, dd, a, small, figcaption, code) { font-weight: 400; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  code { font-family: var(--font-mono); }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; padding: 11px 18px;
+    font-weight: 600; font-size: calc(15px * var(--s)); line-height: 1.2; transition: background-color 0.15s, border-color 0.15s, filter 0.15s; white-space: nowrap;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .btn.primary:hover { filter: brightness(0.92); }
+  .btn.ghost { border: 1px solid var(--rule); color: var(--ink); background: var(--card); }
+  .btn.ghost:hover { border-color: var(--ink-faint); }
+
+  /* hero */
+  .hero { padding: 72px 0 56px; background: radial-gradient(1200px 400px at 80% -10%, var(--accent-soft) 0, transparent 60%); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; gap: 8px; align-items: center; font-size: calc(13px * var(--s)); font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
+  }
+  .eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+  h1 { font-size: calc(46px * var(--s)); line-height: 1.15; letter-spacing: -0.025em; margin: 18px 0 16px; font-weight: 800; }
+  h1 em {
+    font-style: normal; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { font-size: calc(18px * var(--s)); color: var(--ink-mute); max-width: 540px; }
+  .cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .trust { margin-top: 22px; font-size: calc(13px * var(--s)); color: var(--ink-faint); }
+
+  /* demo card */
+  .demo { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+  .demo-top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--rule); font-size: calc(13px * var(--s)); color: var(--ink-mute); }
+  .demo-top .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+  .demo-top .host { margin-left: 6px; }
+  .demo-top .tag { margin-left: auto; font-size: calc(12px * var(--s)); background: var(--bg-alt); border-radius: 6px; padding: 2px 8px; }
+  .demo-body { padding: 18px 20px 16px; }
+  .q {
+    margin-left: auto; max-width: 85%; width: fit-content; background: var(--bg-alt); color: var(--ink);
+    border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: calc(14.5px * var(--s));
+  }
+  .a { margin-top: 16px; font-size: calc(14.5px * var(--s)); }
+  .a h4 { font-size: calc(15px * var(--s)); font-weight: 700; margin-bottom: 6px; }
+  .a p { color: var(--ink-mute); }
+  .cite {
+    display: inline-flex; font-size: calc(11.5px * var(--s)); font-weight: 600; color: var(--accent); background: var(--accent-soft);
+    border-radius: 5px; padding: 0 6px; margin-left: 3px; vertical-align: 2px; line-height: 1.5;
+  }
+  .srcs { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--rule); display: grid; gap: 8px; }
+  .src { display: flex; gap: 10px; align-items: flex-start; font-size: calc(13px * var(--s)); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; }
+  .src .n { flex: none; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: calc(12px * var(--s)); display: grid; place-items: center; }
+  .src-txt { min-width: 0; overflow-wrap: anywhere; }
+  .src code { font-size: calc(12px * var(--s)); color: var(--ink); }
+  .src .sub { display: block; color: var(--ink-faint); }
+  .src .go { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .demo-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: calc(12px * var(--s)); color: var(--ink-faint); }
+  .demo-foot a { color: var(--accent); font-weight: 600; }
+
+  /* stats */
+  .stats { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--bg-alt); }
+  .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stat { padding: 26px 8px; text-align: center; border-right: 1px solid var(--rule); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: calc(30px * var(--s)); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .stat span { font-size: calc(13px * var(--s)); color: var(--ink-mute); }
+
+  /* sections */
+  .sec { padding: 84px 0; scroll-margin-top: 60px; }
+  .soft { background: var(--bg-alt); }
+  .sec-h { max-width: 680px; margin-bottom: 40px; }
+  .sec-h small, .kicker { font-size: calc(13px * var(--s)); font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  .sec-h h2 { font-size: calc(32px * var(--s)); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin: 8px 0 10px; }
+  .sec-h p { color: var(--ink-mute); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; background: var(--card); }
+  .card .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-weight: 800; margin-bottom: 14px; }
+  .card h3 { font-size: calc(18px * var(--s)); font-weight: 700; margin-bottom: 6px; }
+  .card p { font-size: calc(14.5px * var(--s)); color: var(--ink-mute); }
+
+  /* domains */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chip {
+    font-size: calc(13px * var(--s)); font-weight: 500; border: 1px solid var(--rule); background: var(--card);
+    border-radius: 999px; padding: 5px 12px; cursor: pointer; color: var(--ink-mute);
+  }
+  .chip:hover { border-color: var(--ink-faint); }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .domains { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .dom { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; transition: border-color 0.15s, transform 0.15s; color: var(--ink); }
+  .dom[hidden] { display: none; }
+  .dom:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .dom b { font-family: var(--font-mono); font-size: calc(15px * var(--s)); font-weight: 700; }
+  .dom span { display: block; font-size: calc(12px * var(--s)); color: var(--ink-mute); line-height: 1.35; margin-top: 2px; }
+  .kb-note { margin-top: 16px; font-size: calc(13px * var(--s)); color: var(--ink-faint); }
+  .kb-note a { color: var(--accent); font-weight: 600; }
+
+  /* architecture */
+  .arch {
+    border: 1px solid var(--rule); border-radius: 18px; padding: 28px; background: var(--card);
+    display: grid; grid-template-columns: 1fr 24px 1.2fr 24px 1fr 24px 1fr 24px 1fr; align-items: center; gap: 8px;
+  }
+  .branch { display: grid; gap: 12px; }
+  .node { border: 1.5px solid var(--rule); border-radius: 12px; padding: 12px 10px; text-align: center; background: var(--card); }
+  .node b { display: block; font-size: calc(14px * var(--s)); font-weight: 700; }
+  .node span { display: block; font-size: calc(12px * var(--s)); color: var(--ink-mute); margin-top: 2px; }
+  .node.hl { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); }
+  .node.out { border-color: var(--accent); }
+  .arrow { height: 2px; background: var(--ink-faint); position: relative; }
+  .arrow::after {
+    content: ''; position: absolute; right: -1px; top: -4px;
+    border-left: 7px solid var(--ink-faint); border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  }
+
+  /* eval */
+  .evals { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+  .big { font-size: calc(56px * var(--s)); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .big-label { color: var(--ink-mute); margin-top: 8px; font-size: calc(14.5px * var(--s)); }
+  .bar { margin: 14px 0; }
+  .bar .row { display: flex; justify-content: space-between; font-size: calc(14px * var(--s)); }
+  .bar .row b { font-weight: 700; }
+  .track { height: 10px; border-radius: 99px; background: var(--bg-alt); margin-top: 6px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .note { font-size: calc(13px * var(--s)); color: var(--ink-faint); margin-top: 10px; overflow-wrap: anywhere; }
+  .note code { font-size: calc(12px * var(--s)); color: var(--ink-mute); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: calc(14.5px * var(--s)); margin-top: 14px; }
+  .kv dt { color: var(--ink-faint); }
+  .kv dd { margin: 0; }
+  .mt { margin-top: 22px; }
+  .more { display: inline-block; margin-top: 18px; color: var(--accent); font-weight: 600; font-size: calc(14px * var(--s)); }
+
+  /* author */
+  .author {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+    border: 1px solid var(--rule); border-radius: 18px; padding: 28px; background: var(--card);
+  }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: calc(22px * var(--s));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 30%, var(--card)), color-mix(in srgb, var(--accent-2) 30%, var(--card)));
+    color: var(--accent);
+  }
+  .author h3 { font-size: calc(22px * var(--s)); font-weight: 700; margin-top: 2px; }
+  .author p { color: var(--ink-mute); }
+  .links-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .platforms-link { margin-top: 28px; font-size: calc(14px * var(--s)); }
+  .platforms-link a { color: var(--ink-mute); text-decoration: underline; text-underline-offset: 3px; }
+  .platforms-link a:hover { color: var(--accent); }
+
+  @media (max-width: 960px) {
+    .hero-grid, .evals { grid-template-columns: 1fr; }
+    .hero-grid { gap: 40px; }
+    h1 { font-size: calc(34px * var(--s)); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-bottom: 1px solid var(--rule); }
+    .stat:nth-child(2n) { border-right: 0; }
+    .stat:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .sec { padding: 56px 0; }
+    .arch { grid-template-columns: 1fr; justify-items: stretch; }
+    .arrow { width: 2px; height: 20px; justify-self: center; }
+    .arrow::after { right: -4px; top: auto; bottom: -1px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--ink-faint); border-bottom: 0; }
+    .branch { grid-template-columns: 1fr 1fr; }
+    .author { grid-template-columns: auto 1fr; }
+    .links-row { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: 40px 0; }
+    h1 { font-size: calc(30px * var(--s)); }
+    .stat b { font-size: calc(24px * var(--s)); }
+    .demo-body { padding: 14px; }
+    .domains { grid-template-columns: repeat(2, 1fr); }
+    .arch, .card, .author { padding: 18px; }
+    .big { font-size: calc(44px * var(--s)); }
+  }
+</style>

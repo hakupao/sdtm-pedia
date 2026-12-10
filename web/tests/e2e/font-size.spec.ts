@@ -9,17 +9,17 @@ test('font-size tiers enlarge UI text without resizing containers or markdown pr
   await page.setViewportSize({ width: 1254, height: 720 });
   await page.goto('/zh/');
 
-  const heroInner = page.locator('main section').first().locator('> div');
-  const cta = page.locator('main a[href="/zh/guide/user-guide/"]').first();
+  const heroInner = page.locator('main .hero-grid');
+  const cta = page.locator('main .hero a[href="/zh/guide/user-guide/"]');
   const fontSizeNav = page.getByRole('navigation', { name: '字号' });
   const defaultWidth = await heroInner.evaluate((el) => (el as HTMLElement).offsetWidth);
   await expect(fontSizeNav.getByRole('button', { name: '中' })).toHaveAttribute('aria-pressed', 'true');
 
   for (const [label, expected] of [
-    ['小', 12.625],
-    ['中', 14],
-    ['大', 15.375],
-    ['特大', 16.75],
+    ['小', 13.125],
+    ['中', 15],
+    ['大', 16.875],
+    ['特大', 18.75],
   ] as const) {
     await fontSizeNav.getByRole('button', { name: label, exact: true }).click();
     await expect(computedFontSizePx(cta)).resolves.toBeCloseTo(expected, 1);
@@ -37,7 +37,7 @@ test('font-size tiers enlarge UI text without resizing containers or markdown pr
           whiteSpace: window.getComputedStyle(el).whiteSpace,
         };
       })
-      .filter((item) => ['平台', '演示', '下载', '文档', '搜索'].includes(item.text))
+      .filter((item) => ['在线演示', '知识库', '怎么做的', '评测', '作者', '文档', '搜索'].includes(item.text))
       .filter((item) => item.height > 36 || item.whiteSpace !== 'nowrap')
   ));
   expect(wrappedTopNavItems).toEqual([]);

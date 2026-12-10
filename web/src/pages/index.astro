@@ -1,18 +1,10 @@
 ---
 import LandingLayout from '../layouts/LandingLayout.astro';
-import HeroSection from '../components/astro/HeroSection.astro';
-import PlatformsSection from '../components/astro/PlatformsSection.astro';
-import ComparePreviewSection from '../components/astro/ComparePreviewSection.astro';
-import DemoSection from '../components/astro/DemoSection.astro';
-import DownloadsSection from '../components/astro/DownloadsSection.astro';
-import type { Lang } from '../i18n/helpers';
+import Landing from '../components/astro/Landing.astro';
+import { LANDING } from '../i18n/landing';
 
-const lang: Lang = 'zh';
+const c = LANDING.zh;
 ---
-<LandingLayout title="SDTM 知识库" lang={lang} pagefindIgnore={true}>
-  <HeroSection lang={lang} />
-  <PlatformsSection lang={lang} />
-  <ComparePreviewSection lang={lang} />
-  <DemoSection lang={lang} />
-  <DownloadsSection lang={lang} />
+<LandingLayout title={c.pageTitle} description={c.description} lang="zh" pagefindIgnore={true}>
+  <Landing lang="zh" />
 </LandingLayout>

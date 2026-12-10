@@ -1,25 +1,3 @@
-@import "@fontsource/playfair-display/400.css";
-@import "@fontsource/playfair-display/600.css";
-@import "@fontsource/playfair-display/700.css";
-@import "@fontsource/playfair-display/700-italic.css";
-@import "@fontsource/source-serif-pro/400.css";
-@import "@fontsource/source-serif-pro/400-italic.css";
-@import "@fontsource/source-serif-pro/600.css";
-@import "@fontsource/source-serif-pro/600-italic.css";
-@import "@fontsource/jetbrains-mono/500.css";
-@import "@fontsource/jetbrains-mono/600.css";
-@import "@fontsource/jetbrains-mono/700.css";
-
-/* CJK fonts — chunked by unicode-range; only on-page glyph subsets are downloaded */
-@import "@fontsource/noto-serif-sc/400.css";
-@import "@fontsource/noto-serif-sc/600.css";
-@import "@fontsource/noto-serif-sc/700.css";
-@import "@fontsource/noto-serif-jp/400.css";
-@import "@fontsource/noto-serif-jp/600.css";
-@import "@fontsource/noto-serif-jp/700.css";
-@import "@fontsource/shippori-mincho/600.css";
-@import "@fontsource/shippori-mincho/700.css";
-
 @import "tailwindcss";
 @import "./prose.css";
 
@@ -31,60 +9,76 @@
   --color-ink-faint: var(--ink-faint);
   --color-accent: var(--accent);
   --color-rule: var(--rule);
+  --color-accent-soft: var(--accent-soft);
+  --color-card: var(--card);
 
-  /* Font tokens. Latin face first; per-language CJK chain (set via :lang() below) fills in CJK glyphs;
-     Generic family last as ultimate fallback. Activates Playfair Display + JetBrains Mono utilities,
-     which until now were loaded but never referenced by any rule. */
-  --font-display: 'Playfair Display', var(--font-cjk-display), Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-serif: 'Source Serif Pro', var(--font-cjk-body), Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, var(--font-cjk-body), monospace;
+  /* Font tokens (2026-12 redesign, mockup A): system sans + system mono only.
+     No self-hosted webfonts. Token names kept so existing utilities keep working. */
+  --font-display: var(--font-sans-stack);
+  --font-serif: var(--font-sans-stack);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* CJK font chain swaps by HTML lang attribute. Default (en or unset) prefers SC then JP for any
-   stray CJK glyphs. zh narrows to Noto Serif SC. ja prefers Shippori Mincho for kana/kanji
-   (editorial display feel) with Noto Serif JP as full-coverage fallback. */
+/* System font stacks per language so CJK glyphs come from a native face for that
+   language (ja must not fall back to a Chinese face for kanji). */
 :root {
-  --font-cjk-display: 'Noto Serif SC', 'Noto Serif JP';
-  --font-cjk-body: 'Noto Serif SC', 'Noto Serif JP';
-}
-:root:lang(zh) {
-  --font-cjk-display: 'Noto Serif SC';
-  --font-cjk-body: 'Noto Serif SC';
+  --font-sans-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 :root:lang(ja) {
-  --font-cjk-display: 'Shippori Mincho', 'Noto Serif JP';
-  --font-cjk-body: 'Noto Serif JP';
+  --font-sans-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", sans-serif;
 }
 
+/* Palette — mockup A (clean product docs): white, slate ink, indigo accent.
+   Mirrored in sdtm-rag webchat/style.css; keep the two in sync. */
 :root, [data-theme="light"] {
-  --bg:        #f8f5ef;
-  --bg-alt:    #ffffff;
-  --ink:       #2a1810;
-  --ink-mute:  #6b4f3d;
-  --ink-faint: rgba(42, 24, 16, 0.4);
-  --accent:    #0f5e6b;
-  --rule:      #3a2418;
+  --bg:         #ffffff;
+  --bg-alt:     #f6f7fb;
+  --ink:        #0f172a;
+  --ink-mute:   #475569;
+  --ink-faint:  #94a3b8;
+  --accent:     #4f46e5;
+  --accent-2:   #0891b2;
+  --accent-soft:#eef2ff;
+  --accent-ink: #ffffff;
+  --rule:       #e2e8f0;
+  --ok:         #059669;
+  --card:       #ffffff;
+  --shadow:     0 30px 60px -30px rgba(15, 23, 42, 0.25);
 }
 
 [data-theme="dark"] {
-  --bg:        #1c130d;
-  --bg-alt:    #2a1d12;
-  --ink:       #f5f1ea;
-  --ink-mute:  #b8a896;
-  --ink-faint: rgba(245, 241, 234, 0.4);
-  --accent:    #5fb3c2;
-  --rule:      #f5f1ea;
+  --bg:         #0b1120;
+  --bg-alt:     #111a2e;
+  --ink:        #e5e7eb;
+  --ink-mute:   #a3b0c2;
+  --ink-faint:  #6b7a90;
+  --accent:     #818cf8;
+  --accent-2:   #22d3ee;
+  --accent-soft:#1e2350;
+  --accent-ink: #0b1120;
+  --rule:       #24304a;
+  --ok:         #34d399;
+  --card:       #0f172a;
+  --shadow:     0 30px 60px -30px rgba(0, 0, 0, 0.6);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg:        #1c130d;
-    --bg-alt:    #2a1d12;
-    --ink:       #f5f1ea;
-    --ink-mute:  #b8a896;
-    --ink-faint: rgba(245, 241, 234, 0.4);
-    --accent:    #5fb3c2;
-    --rule:      #f5f1ea;
+    --bg:         #0b1120;
+    --bg-alt:     #111a2e;
+    --ink:        #e5e7eb;
+    --ink-mute:   #a3b0c2;
+    --ink-faint:  #6b7a90;
+    --accent:     #818cf8;
+    --accent-2:   #22d3ee;
+    --accent-soft:#1e2350;
+    --accent-ink: #0b1120;
+    --rule:       #24304a;
+    --ok:         #34d399;
+    --card:       #0f172a;
+    --shadow:     0 30px 60px -30px rgba(0, 0, 0, 0.6);
   }
 }
 
