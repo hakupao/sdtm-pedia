@@ -23,4 +23,4 @@ REFERENCE 两份与旧 README 105-388 行 diff 仅 `../` 前缀、`build_assets.
 | 8 | nit | 中英「个人」不对等 | 两版都写 personal / 个人 |
 | 9 | nit | 致谢 (Claude) 被删 | 在作者与许可证一节补一句 AI 辅助说明 |
 | 10 | nit | v1.4 发布日与冻结日混写 | 写为「2026-05-22 发布; 平台线 2026-06-15 冻结」 |
-| 11 | nit | KB 版本徽章写死会过期 | 不改为动态徽章 (会取到 `v1.4-company-release`); 改在 CLAUDE.md「KB 更新」路由中加一步同步 README |
+| 11 | nit | KB 版本徽章写死会过期 | 不改为动态徽章 (与 sdtm-rag 写法一致, 不依赖 GitHub API); 改在 CLAUDE.md「KB 更新」路由中加一步同步 README |

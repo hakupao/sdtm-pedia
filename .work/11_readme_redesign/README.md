@@ -16,7 +16,7 @@
 
 - sdtm-rag `tests/test_webchat_page_claims.py` 用正则 `badge/SDTM_IG-(v…)-`、`badge/SDTM-(v…)-` 读本仓 README.md 的版本徽章；
   并要求 `https://github.com/hakupao/sdtm-rag/issues`、`https://github.com/hakupao/sdtm-pedia/issues` 出现在本仓 README.md 中。
-- KB 版本徽章 `badge/KB-kb--YYYY.MM.DD` 与亮点里的「当前 kb-…」是写死的：「KB 更新」打新 tag 时两份 README 一并改（不用动态 tag 徽章，它会取到 `v1.4-company-release`）。
+- KB 版本徽章 `badge/KB-kb--YYYY.MM.DD` 与亮点里的「当前 kb-…」是写死的：「KB 更新」打新 tag 时两份 README 一并改（不用动态 tag 徽章：与 sdtm-rag 写法保持一致，也不依赖 GitHub API）。
 - `<picture>` 不要再包 `<a>`：GitHub 会把 img 移出 picture，暗色版失效。
 
 ## 数字核对命令
@@ -52,3 +52,21 @@ knowledge-base  markdown  rag  llm  multilingual  pharmaceutical  regulatory-sub
 
 **About → Website**：`https://sdtm.bojiangz.com`；Description 可用
 「A multilingual knowledge base and source-grounded Q&A for CDISC SDTM.」
+
+## 复盘
+
+**保留下来的做法**
+- 数字在写 README 时当场跑命令核对，命令写进本文件；审阅代理独立重跑后全部一致。
+- 横幅由脚本生成、版式直接复用 sdtm-rag 的脚本，两仓只差文案和右栏卡片，后续改动只需重跑。
+- 预览走 GitHub markdown API 实渲染，再按 github.com 行为补 themed-picture 与 mermaid，亮暗 × 中英四种组合逐一截图。
+
+**必须补上的缺口**
+- 第一版预览用了 `gfm` 模式（评论区换行规则），徽章被渲染成竖排，差点误判；仓库文件要用 `markdown` 模式。
+- `<picture>` 外包 `<a>` 会被 GitHub 拆开，暗色版失效；只在本地 HTML 里看不出来，要看 API 输出。
+- 动笔时 sdtm-rag 的 README 还没改完，先按 STYLE.md 写，之后又按它的最终版返工一轮。两仓并行时，应先等对方定稿版式，或约定由一方出模板。
+- 未 push，github.com 上的真实渲染没有验证；合入后需在两种主题下再看一次。
+
+**关键决策复盘**
+- 不用动态 tag 徽章（与 sdtm-rag 写法一致，不依赖 GitHub API），改为在「KB 更新」路由里加一步手动同步。
+- 内部细节按原文迁到 `docs/REFERENCE{,_CN}.md`，不删不改，README 只留链接。
+- 「每条内容可追溯」改为「每个文件可追溯」，并写明 437 个原子未逐条裁定，避免夸大审计结论。
