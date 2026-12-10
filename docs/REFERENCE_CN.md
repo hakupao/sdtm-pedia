@@ -11,7 +11,7 @@
 | **知识库** | [`knowledge_base/`](../knowledge_base/)（本仓） | 293 个内容文件 + 3 个导航索引——本项目的成果本体 |
 | **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目概述、63 个域、评测、使用文档及已存档的四平台部署包（中文 / 英文 / 日文，默认按浏览器语言显示），由 [`web/`](../web/) 构建 |
 | **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4 | 按平台打包的 zip（Claude Projects、ChatGPT GPTs、Gemini Gems、NotebookLM）；源文件在 [`releases/`](../releases/) |
-| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org) — 支持以任意语言提问，并以同一语言给出标注出处的回答。 |
+| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org) — 支持以任意语言提问，并以同一语言作答；每条回答列出所检索的知识库来源。 |
 
 **两个仓库如何保持同步**
 
@@ -217,7 +217,7 @@ sdtm-pedia/
 
 ### 直接提问（无需部署）
 
-访问问答站 **[sdtm.bojiang.org](https://sdtm.bojiang.org)**，以任意语言提问，例如「AESER 与 AESEV 有何区别？」或 *"What is the difference between AESER and AESEV?"*。回答以同一语言给出，并列出所引用的知识库文件。如需直接查阅知识库，请访问 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**。
+访问问答站 **[sdtm.bojiang.org](https://sdtm.bojiang.org)**，以任意语言提问，例如「AESER 与 AESEV 有何区别？」或 *"What is the difference between AESER and AESEV?"*。回答以同一语言给出，并列出所检索的知识库来源，可打开对应知识库文件核对。如需直接查阅知识库，请访问 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**。
 
 ### 使用四平台在线实例（已存档，无需部署）
 

@@ -28,7 +28,7 @@
 
 **SDTM Pedia** turns the CDISC SDTM standard (Study Data Tabulation Model) — published as long English-only PDFs and specification workbooks — into a structured, navigable Markdown knowledge base: 63 domains, the complete controlled terminology, the SDTM model and the implementation-guide chapters, with every file traceable to an official CDISC publication.
 
-It can be read directly, handed to any AI tool as plain files, or explored on the knowledge-base site, where the 63 domains can be filtered by observation class and opened on GitHub. It is also the corpus of [sdtm-rag](https://github.com/hakupao/sdtm-rag), the source-grounded Q&A service that answers in the user's language and cites the files it used. Content changes are released as `kb-YYYY.MM.DD` tags (currently `kb-2026.11.28`), and sdtm-rag pins each deployment to one of them.
+It can be read directly, handed to any AI tool as plain files, or explored on the knowledge-base site, where the 63 domains can be filtered by observation class and opened on GitHub. It is also the corpus of [sdtm-rag](https://github.com/hakupao/sdtm-rag), the source-grounded Q&A service that answers in the user's language and lists the knowledge-base sources it retrieved, each of which can be opened and checked. Content changes are released as `kb-YYYY.MM.DD` tags (currently `kb-2026.11.28`), and sdtm-rag pins each deployment to one of them.
 
 ## The problem
 
@@ -52,7 +52,7 @@ Figures were checked on 2026-12-10 against the repository: `find knowledge_base 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/kb-site-en-dark.png">
-  <img src="docs/assets/screenshots/kb-site-en-light.png" width="100%" alt="The knowledge base site sdtm.bojiangz.com: project overview with a sample source-cited answer">
+  <img src="docs/assets/screenshots/kb-site-en-light.png" width="100%" alt="The knowledge base site sdtm.bojiangz.com: project overview with a sample answer and the knowledge-base sources it retrieved">
 </picture>
 
 - **Knowledge base site: [sdtm.bojiangz.com](https://sdtm.bojiangz.com/en/)** — project overview, the 63 domains by observation class, the method, evaluation results and documentation.
@@ -70,7 +70,7 @@ Figures were checked on 2026-12-10 against the repository: `find knowledge_base 
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-site-en-dark.png">
-        <img src="docs/assets/screenshots/qa-site-en-light.png" width="100%" alt="The Q&amp;A site sdtm.bojiang.org: questions in any language, answers with sources">
+        <img src="docs/assets/screenshots/qa-site-en-light.png" width="100%" alt="The Q&amp;A site sdtm.bojiang.org: questions in any language, answers listing the knowledge-base sources they retrieved">
       </picture>
       <p align="center"><sub>Source-grounded Q&amp;A built on this knowledge base</sub></p>
     </td>
@@ -112,7 +112,7 @@ flowchart LR
 
 ## Quickstart
 
-**Ask a question — no setup.** Open [sdtm.bojiang.org](https://sdtm.bojiang.org) and ask in any language, for example *"What is the difference between AESER and AESEV?"* The answer comes back in the same language, together with the knowledge-base files it cites.
+**Ask a question — no setup.** Open [sdtm.bojiang.org](https://sdtm.bojiang.org) and ask in any language, for example *"What is the difference between AESER and AESEV?"* The answer comes back in the same language and lists the knowledge-base sources it retrieved, each of which can be opened and checked.
 
 **Use the files with an AI tool.** Clone the repository and point Claude Code, Cursor or any file-aware model at `knowledge_base/`:
 

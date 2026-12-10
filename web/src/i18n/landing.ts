@@ -87,17 +87,17 @@ const zh: Copy = {
     kbCta: '浏览知识库',
     qaTag: 'sdtm-rag · sdtm.bojiang.org',
     qaH: '可溯源问答',
-    qaP: '支持以任意语言提问，并以同一语言作答；每条回答标注所引用的知识库文件，可据此对照原文核实。域代码、变量名、码表编号等 SDTM 标识符保留英文原形。',
+    qaP: '支持以任意语言提问，并以同一语言作答；每条回答列出所检索的知识库来源，可打开对应知识库文件核对。域代码、变量名、码表编号等 SDTM 标识符保留英文原形。',
     qaCta: '前往问答站',
   },
   how: {
     kicker: '方法',
     h2: '三层架构，逐层留存证据',
-    p: '标准文本先拆分为可核对的 Markdown，再经检索取得相关段落，最终回答须注明出处。',
+    p: '标准文本先拆分为可核对的 Markdown，再经检索取得相关段落；每条回答列出所检索的知识库来源，可打开对应知识库文件核对。',
     cards: [
       { h: '知识库', p: 'xlsx 规格与受控术语经程序转换；PDF 内容在 AI 辅助下分 11 批抽取并逐批核验。12,487 个 PDF 原子逐字对账，覆盖率 99.02%（调整分母），判定为凭空生成（HALLUCINATED）的原子为 0；437 条未逐条裁定，已公开说明；两项不合格（NCR-001、NCR-002）公开记录。' },
       { h: '检索', p: '向量检索与 BM25 混合检索，并以确定性查表补充 embedding 难以覆盖的 CT 码及「变量→域」关系。知识库或检索逻辑变更后，复跑 140 题金标准题集。' },
-      { h: '回答', p: '模型仅依据检索所得段落作答并标注来源，回答语言与提问语言一致；回答中的计数与知识图谱不符时自动追加更正；切换至备用模型时在界面中注明。' },
+      { h: '回答', p: '模型仅依据检索所得段落作答，回答语言与提问语言一致，并列出所检索的知识库来源，可打开对应知识库文件核对；回答中的计数与知识图谱不符时自动追加更正；切换至备用模型时在界面中注明。' },
     ],
   },
   kb: {
@@ -195,17 +195,17 @@ const en: Copy = {
     kbCta: 'Browse the knowledge base',
     qaTag: 'sdtm-rag · sdtm.bojiang.org',
     qaH: 'Source-grounded Q&A',
-    qaP: 'Accepts questions in any language and answers in the same language. Each answer cites the knowledge-base files it draws on, so the answer can be checked against the original. SDTM identifiers — domain codes, variable names, codelist codes — are kept in their original English form.',
+    qaP: 'Accepts questions in any language and answers in the same language. Each answer lists the knowledge-base sources it retrieved, each of which can be opened and checked. SDTM identifiers — domain codes, variable names, codelist codes — are kept in their original English form.',
     qaCta: 'Open the Q&A site',
   },
   how: {
     kicker: 'METHOD',
     h2: 'Three layers, each with an audit trail',
-    p: 'The standard is first decomposed into verifiable Markdown; relevant passages are then retrieved; every answer must cite its sources.',
+    p: 'The standard is first decomposed into verifiable Markdown and relevant passages are then retrieved; every answer lists the knowledge-base sources it retrieved, each of which can be opened and checked.',
     cards: [
       { h: 'Knowledge base', p: 'xlsx specifications and terminology converted programmatically; PDF content extracted with AI assistance in 11 batches, each verified. 12,487 PDF atoms reconciled verbatim: 99.02% coverage (adjusted denominator), 0 atoms judged hallucinated; 437 not individually adjudicated and disclosed; two non-conformance reports (NCR-001, NCR-002) published.' },
       { h: 'Retrieval', p: 'Hybrid vector and BM25 retrieval, supplemented by deterministic lookups for CT codes and variable-to-domain relationships that embeddings tend to miss. A 140-question gold set is re-run after any change to the knowledge base or retrieval.' },
-      { h: 'Answer', p: 'The model answers only from retrieved passages, cites them, and responds in the language of the question. Counts that contradict the knowledge graph trigger an appended correction; use of a fallback model is disclosed in the interface.' },
+      { h: 'Answer', p: 'The model answers only from retrieved passages, in the language of the question, and lists the knowledge-base sources it retrieved, each of which can be opened and checked. Counts that contradict the knowledge graph trigger an appended correction; use of a fallback model is disclosed in the interface.' },
     ],
   },
   kb: {
@@ -303,17 +303,17 @@ const ja: Copy = {
     kbCta: 'ナレッジベースを見る',
     qaTag: 'sdtm-rag · sdtm.bojiang.org',
     qaH: '出典付き Q&A',
-    qaP: '任意の言語による質問に対し、同じ言語で回答します。各回答には参照したナレッジベースのファイルが明示され、原文と照合できます。ドメインコード、変数名、コードリスト番号などの SDTM 識別子は英語の原形のまま保持します。',
+    qaP: '任意の言語による質問に対し、同じ言語で回答します。各回答には検索したナレッジベースの出典を示し、該当するナレッジベースのファイルを開いて確認できます。ドメインコード、変数名、コードリスト番号などの SDTM 識別子は英語の原形のまま保持します。',
     qaCta: 'Q&A サイトへ',
   },
   how: {
     kicker: '方法',
     h2: '3 層構成、各層に検証の記録',
-    p: 'まず標準を検証可能な Markdown に分解し、次に関連箇所を検索し、最後に出典を明示した回答を生成します。',
+    p: 'まず標準を検証可能な Markdown に分解し、次に関連箇所を検索します。各回答には検索したナレッジベースの出典を示し、該当するファイルを開いて確認できます。',
     cards: [
       { h: 'ナレッジベース', p: 'xlsx の仕様と用語はプログラムで変換しました。PDF の内容は AI の支援のもと 11 バッチに分けて抽出し、バッチごとに検証しています。12,487 の PDF アトムを逐語照合し、カバー率は 99.02%（調整後分母）、捏造（HALLUCINATED）と判定されたアトムは 0 件です。個別裁定を行っていない 437 件と、不適合 2 件（NCR-001、NCR-002）は公開しています。' },
       { h: '検索', p: 'ベクトル検索と BM25 によるハイブリッド検索に加え、埋め込みでは捉えにくい CT コードや「変数→ドメイン」の対応を決定的な表引きで補完します。ナレッジベースまたは検索処理の変更後には、140 問のゴールドセットを再実行します。' },
-      { h: '回答', p: 'モデルは検索された箇所のみに基づき、質問と同じ言語で回答し、出典を明示します。件数がナレッジグラフと矛盾する場合は訂正を追記し、代替モデルを使用した場合は画面上に明示します。' },
+      { h: '回答', p: 'モデルは検索された箇所のみに基づき、質問と同じ言語で回答します。検索したナレッジベースの出典を示し、該当するファイルを開いて確認できます。件数がナレッジグラフと矛盾する場合は訂正を追記し、代替モデルを使用した場合は画面上に明示します。' },
     ],
   },
   kb: {

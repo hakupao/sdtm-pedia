@@ -11,7 +11,7 @@ Detailed material moved out of the README on 2026-12-10, unchanged in substance:
 | **Knowledge base** | [`knowledge_base/`](../knowledge_base/) (this repo) | 293 content files + 3 navigation indexes — the product |
 | **Knowledge base site** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/) (also [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)) | Primary entry: project overview, the 63 domains, evaluation, documentation and the archived four-platform bundles (Chinese / English / Japanese; the browser language is selected by default). Built from [`web/`](../web/) |
 | **Release bundles** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) — v1.0, v1.1, v1.4 | Per-platform zips (Claude Projects, ChatGPT GPTs, Gemini Gems, NotebookLM); sources in [`releases/`](../releases/) |
-| **Q&A service** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | RAG + knowledge-graph Q&A built on this knowledge base (pins it as a git submodule). Q&A site: [sdtm.bojiang.org](https://sdtm.bojiang.org) — questions in any language, source-cited answers in the same language. |
+| **Q&A service** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | RAG + knowledge-graph Q&A built on this knowledge base (pins it as a git submodule). Q&A site: [sdtm.bojiang.org](https://sdtm.bojiang.org) — questions in any language, answered in the same language; every answer lists the knowledge-base sources it retrieved. |
 
 **How the two repos stay in sync**
 
@@ -217,7 +217,7 @@ sdtm-pedia/
 
 ### Ask a question (no setup)
 
-Open the Q&A site **[sdtm.bojiang.org](https://sdtm.bojiang.org)** and ask in any language, for example *"What is the difference between AESER and AESEV?"* or *「AESER と AESEV の違いは何ですか？」*. The answer is returned in the same language, together with the knowledge-base files it cites. To browse the knowledge base itself, start at **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**.
+Open the Q&A site **[sdtm.bojiang.org](https://sdtm.bojiang.org)** and ask in any language, for example *"What is the difference between AESER and AESEV?"* or *「AESER と AESEV の違いは何ですか？」*. The answer is returned in the same language and lists the knowledge-base sources it retrieved, each of which can be opened and checked. To browse the knowledge base itself, start at **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**.
 
 ### Use the hosted platform instances (archived, no setup)
 

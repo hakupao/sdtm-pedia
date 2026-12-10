@@ -28,7 +28,7 @@
 
 **SDTM Pedia** 将以英文长篇 PDF 与规格表形式发布的 CDISC SDTM（Study Data Tabulation Model，研究数据制表模型）标准，整理为结构化、可导航的 Markdown 知识库：涵盖 63 个域、完整的受控术语、SDTM 模型及实施指南各章，每个文件均可追溯至 CDISC 官方原文。
 
-知识库可直接阅读，可作为普通文件交给任意 AI 工具使用，也可在知识库站按观察类检索 63 个域，并跳转至 GitHub 查看对应文件。它同时是可溯源问答服务 [sdtm-rag](https://github.com/hakupao/sdtm-rag) 的语料：sdtm-rag 以提问所用的语言作答，并标注所引用的文件。内容变更以 `kb-YYYY.MM.DD` 标签发布（当前为 `kb-2026.11.28`），sdtm-rag 的每次部署都固定在其中一个标签上。
+知识库可直接阅读，可作为普通文件交给任意 AI 工具使用，也可在知识库站按观察类检索 63 个域，并跳转至 GitHub 查看对应文件。它同时是可溯源问答服务 [sdtm-rag](https://github.com/hakupao/sdtm-rag) 的语料：sdtm-rag 以提问所用的语言作答，并列出所检索的知识库来源，可打开对应知识库文件核对。内容变更以 `kb-YYYY.MM.DD` 标签发布（当前为 `kb-2026.11.28`），sdtm-rag 的每次部署都固定在其中一个标签上。
 
 ## 解决的问题
 
@@ -52,7 +52,7 @@ SDTM Pedia 把标准整理成一套结构统一的文件：每个问题都能落
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/kb-site-zh-dark.png">
-  <img src="docs/assets/screenshots/kb-site-zh-light.png" width="100%" alt="知识库站 sdtm.bojiangz.com：项目概览与一则附出处的示例回答">
+  <img src="docs/assets/screenshots/kb-site-zh-light.png" width="100%" alt="知识库站 sdtm.bojiangz.com：项目概览与一则示例回答及其所检索的知识库来源">
 </picture>
 
 - **知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com/zh/)**，包含项目概览、按观察类浏览的 63 个域、构建方法、评测结果与文档。
@@ -70,7 +70,7 @@ SDTM Pedia 把标准整理成一套结构统一的文件：每个问题都能落
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-site-zh-dark.png">
-        <img src="docs/assets/screenshots/qa-site-zh-light.png" width="100%" alt="问答站 sdtm.bojiang.org：任意语言提问，回答附出处">
+        <img src="docs/assets/screenshots/qa-site-zh-light.png" width="100%" alt="问答站 sdtm.bojiang.org：任意语言提问，回答列出所检索的知识库来源">
       </picture>
       <p align="center"><sub>基于本知识库的可溯源问答</sub></p>
     </td>
@@ -112,7 +112,7 @@ flowchart LR
 
 ## 快速开始
 
-**直接提问，无需部署。** 打开 [sdtm.bojiang.org](https://sdtm.bojiang.org)，以任意语言提问，例如「AE 域中 AESER 与 AESEV 的区别是什么？」。回答以同一语言给出，并附所引用的知识库文件。
+**直接提问，无需部署。** 打开 [sdtm.bojiang.org](https://sdtm.bojiang.org)，以任意语言提问，例如「AE 域中 AESER 与 AESEV 的区别是什么？」。回答以同一语言给出，并列出所检索的知识库来源，可打开对应知识库文件核对。
 
 **交给 AI 工具使用。** 克隆仓库，让 Claude Code、Cursor 或任意可读文件的模型读取 `knowledge_base/`：
 
