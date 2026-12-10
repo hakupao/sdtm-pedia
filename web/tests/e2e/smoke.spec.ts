@@ -21,7 +21,7 @@ test.describe('landing', () => {
       await expect(page.locator('body')).not.toContainText('V1.0 RELEASE');
       await expect(page.locator('body')).not.toContainText('内部发布版');
       await expect(page.locator('body')).not.toContainText('Internal release');
-      await expect(page.locator(`a[href="/${lang}/guide/user-guide/"]`).first()).toBeVisible();
+      await expect(page.locator(`main a[href="/${lang}/guide/user-guide/"]`).first()).toBeVisible();
       await expect(page.locator(`main a[href="/${lang}/platforms/"]`)).toHaveCount(1);
       // Landing weight reset must not flatten the buttons.
       await expect(page.locator('main .hero .btn.primary')).toHaveCSS('font-weight', '600');

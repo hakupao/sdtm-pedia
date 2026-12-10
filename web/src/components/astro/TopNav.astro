@@ -116,7 +116,10 @@ const links = [
     font-size: calc(14px * var(--ui-font-scale)); font-weight: 600; margin-top: 4px;
   }
   .try:hover { filter: brightness(0.92); }
-  @media (min-width: 1100px) {
+  /* Inline nav needs ~1255px at the XL font tier in English; below this the
+     hamburger menu is used (checked 1000-1440px x zh/en/ja x md/xl tiers). */
+  @media (min-width: 1360px) {
+    .bar { max-width: 1280px; }
     .menu-btn { display: none; }
     .nav, .nav.hidden {
       display: flex; position: static; flex-direction: row; align-items: center; gap: 18px;

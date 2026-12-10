@@ -6,7 +6,7 @@ async function computedFontSizePx(locator: Locator) {
 }
 
 test('font-size tiers enlarge UI text without resizing containers or markdown prose', async ({ page }) => {
-  await page.setViewportSize({ width: 1254, height: 720 });
+  await page.setViewportSize({ width: 1440, height: 720 });
   await page.goto('/zh/');
 
   const heroInner = page.locator('main .hero-grid');

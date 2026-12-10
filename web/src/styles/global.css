@@ -31,7 +31,7 @@
 }
 
 /* Palette — mockup A (clean product docs): white, slate ink, indigo accent.
-   Mirrored in sdtm-rag webchat/style.css; keep the two in sync. */
+   The sdtm-rag Q&A site (webchat/) is to adopt the same values; keep them in sync once it does. */
 :root, [data-theme="light"] {
   --bg:         #ffffff;
   --bg-alt:     #f6f7fb;

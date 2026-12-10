@@ -5,6 +5,10 @@ import { test, expect } from '@playwright/test';
 // against built assets that include the SearchOverlay islanded as expected.
 // Control+k chosen over Meta+k for cross-platform CI (Linux runner has no Meta
 // key); SearchOverlay listener accepts either ctrlKey or metaKey + 'k'.
+// The inline nav (with the search button) shows at >= 1360px; below that it is
+// inside the hamburger menu.
+test.use({ viewport: { width: 1440, height: 900 } });
+
 test('search opens via Cmd/Ctrl+K and finds AESER', async ({ page }) => {
   await page.goto('/zh/guide/user-guide/');
   // Hydration completion proxy: wait for the search button (rendered by
