@@ -15,7 +15,7 @@ describe('platform metrics', () => {
       expect(m.core).toBeLessThanOrEqual(GROUP_TOTALS.core);
       expect(m.premise).toBeLessThanOrEqual(GROUP_TOTALS.premise);
       expect(m.extended).toBeLessThanOrEqual(GROUP_TOTALS.extended);
-      if (m.check !== null) expect(m.check).toBeLessThanOrEqual(CHECK_TOTAL);
+      expect(m.check).toBeLessThanOrEqual(CHECK_TOTAL);
     }
   });
 
@@ -32,8 +32,11 @@ describe('platform metrics', () => {
         expect(f).toContain(String(m.files));
         expect(f).toContain(`${m.sizeMB} MB`);
         const c = check.values[m.key as keyof typeof check.values][lang];
-        if (m.check !== null) expect(c).toBe(`${m.check}/${CHECK_TOTAL}`);
-        else expect(c).toBe(METRICS[lang].notVerified);
+        if (m.checkStale) {
+          expect(c).toContain(`${m.check}/${CHECK_TOTAL}`);
+          expect(c).toContain(METRICS[lang].staleCheck);
+        }
+        else expect(c).toBe(`${m.check}/${CHECK_TOTAL}`);
       }
     }
   });

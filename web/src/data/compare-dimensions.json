@@ -68,9 +68,9 @@
   {
     "key": "regression-check",
     "label": {
-      "zh": "v1.4 回归抽检（4 题）",
-      "en": "v1.4 regression check (4 questions)",
-      "ja": "v1.4 回帰確認（4 問）"
+      "zh": "v1.4 改版后复查（4 题）",
+      "en": "Post-v1.4 follow-up check (4 questions)",
+      "ja": "v1.4 改版後の確認（4 問）"
     },
     "values": {
       "claude": {
@@ -84,9 +84,9 @@
         "ja": "4/4"
       },
       "gemini": {
-        "zh": "未复测",
-        "en": "Not re-tested",
-        "ja": "未再テスト"
+        "zh": "3/4（其后调整指令，未复测）",
+        "en": "3/4 (instructions changed afterwards; not re-tested)",
+        "ja": "3/4（その後指示文を変更、再テストなし）"
       },
       "notebooklm": {
         "zh": "4/4",
@@ -105,7 +105,7 @@
     "label": {
       "zh": "部署资料（v1.4）",
       "en": "Deployed material (v1.4)",
-      "ja": "配置資料（v1.4）"
+      "ja": "デプロイ資料（v1.4）"
     },
     "values": {
       "claude": {
@@ -173,9 +173,9 @@
     },
     "values": {
       "claude": {
-        "zh": "清晰",
-        "en": "Clear",
-        "ja": "明確"
+        "zh": "严格",
+        "en": "Strict",
+        "ja": "厳格"
       },
       "chatgpt": {
         "zh": "适中",
@@ -183,9 +183,9 @@
         "ja": "標準"
       },
       "gemini": {
-        "zh": "适中",
-        "en": "Moderate",
-        "ja": "標準"
+        "zh": "较严格（修订指令后）",
+        "en": "Fairly strict (after instruction revision)",
+        "ja": "やや厳格（指示文改訂後）"
       },
       "notebooklm": {
         "zh": "最严格",
@@ -268,19 +268,19 @@
     },
     "values": {
       "claude": {
-        "zh": "实时联网",
-        "en": "Real-time web access",
-        "ja": "リアルタイム Web アクセス"
+        "zh": "实时信息需另行核对",
+        "en": "Real-time information must be checked separately",
+        "ja": "最新情報は別途確認が必要"
       },
       "chatgpt": {
-        "zh": "长尾术语",
-        "en": "Long-tail terminology",
-        "ja": "長尾用語"
+        "zh": "长表格中段内容可能遗漏",
+        "en": "May miss content deep in long tables",
+        "ja": "長い表の中ほどの内容を見落とすことがある"
       },
       "gemini": {
-        "zh": "团队共享(非Workspace)",
-        "en": "Team sharing outside Workspace",
-        "ja": "Workspace 外のチーム共有"
+        "zh": "非 Workspace 账号无法直接共享",
+        "en": "No direct sharing outside Workspace",
+        "ja": "Workspace 外では直接共有できない"
       },
       "notebooklm": {
         "zh": "资料范围以外的问题",

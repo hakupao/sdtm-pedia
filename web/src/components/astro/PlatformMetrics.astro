@@ -12,9 +12,15 @@ const { lang, soft = false } = Astro.props;
 const c = METRICS[lang];
 const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 const top = Math.max(...PLATFORM_METRICS.map((m) => m.score));
+// "Best" mark: the top value in a row, unless every platform ties, and never on a
+// score obtained after instructions were tuned for those very questions.
 const groupRows = (['core', 'premise', 'extended'] as const).map((k) => {
-  const best = Math.max(...PLATFORM_METRICS.map((m) => m[k]));
-  return { k, total: GROUP_TOTALS[k], best };
+  const vals = PLATFORM_METRICS.map((m) => m[k]);
+  const best = Math.max(...vals);
+  const allTie = vals.every((v) => v === best);
+  const win = (m: (typeof PLATFORM_METRICS)[number]) =>
+    !allTie && m[k] === best && !(k === 'premise' && m.premiseTuned);
+  return { k, total: GROUP_TOTALS[k], win };
 });
 ---
 <section id="metrics" class:list={['p-sec', { soft }]}>
@@ -40,27 +46,27 @@ const groupRows = (['core', 'premise', 'extended'] as const).map((k) => {
     <div class="p-table-wrap">
       <table class="p-table metrics-table">
         <thead>
-          <tr><th></th>{PLATFORM_METRICS.map((m) => <th>{NAMES[m.key]}</th>)}</tr>
+          <tr><th scope="col"><span class="sr-only">{c.srHeader}</span></th>{PLATFORM_METRICS.map((m) => <th scope="col">{NAMES[m.key]}</th>)}</tr>
         </thead>
         <tbody>
           {groupRows.map((g) => (
             <tr>
-              <td>{c.rows[g.k]}<span class="hint">{c.rowHints[g.k]}</span></td>
+              <th scope="row">{c.rows[g.k]}<span class="hint">{c.rowHints[g.k]}</span></th>
               {PLATFORM_METRICS.map((m) => (
-                <td class={m[g.k] === g.best ? 'win' : ''}>{fmt(m[g.k])} / {g.total}</td>
+                <td class={g.win(m) ? 'win' : ''}>{fmt(m[g.k])} / {g.total}{g.win(m) && <span class="sr-only"> ({c.best})</span>}</td>
               ))}
             </tr>
           ))}
           <tr>
-            <td>{c.rows.check}<span class="hint">{c.rowHints.check}</span></td>
+            <th scope="row">{c.rows.check}<span class="hint">{c.rowHints.check}</span></th>
             {PLATFORM_METRICS.map((m) => (
-              m.check === null
-                ? <td class="na">{c.notVerified}</td>
-                : <td class={m.check === CHECK_TOTAL ? 'win' : ''}>{m.check} / {CHECK_TOTAL}</td>
+              m.checkStale
+                ? <td>{m.check} / {CHECK_TOTAL}<span class="sub">{c.staleCheck}</span></td>
+                : <td>{m.check} / {CHECK_TOTAL}</td>
             ))}
           </tr>
           <tr>
-            <td>{c.rows.bundle}<span class="hint">{c.rowHints.bundle}</span></td>
+            <th scope="row">{c.rows.bundle}<span class="hint">{c.rowHints.bundle}</span></th>
             {PLATFORM_METRICS.map((m) => (
               <td>{c.files(m.files, m.key === 'notebooklm')}<span class="sub">{m.sizeMB} MB</span></td>
             ))}
@@ -93,10 +99,11 @@ const groupRows = (['core', 'premise', 'extended'] as const).map((k) => {
   .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
   .tbl-h { margin: 32px 0 14px; }
   .metrics-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .metrics-table td:first-child { white-space: normal; min-width: 210px; }
+  .metrics-table tbody th { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); font-weight: 600; font-size: 14.5px; white-space: normal; min-width: 210px; }
+  .metrics-table tr:last-child th { border-bottom: 0; }
+  .sub { white-space: normal; max-width: 150px; }
   .hint { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--ink-faint); line-height: 1.5; }
   .sub { display: block; font-size: 12.5px; color: var(--ink-faint); }
-  .na { color: var(--ink-faint); font-style: normal; }
   .m-notes { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; max-width: 880px; }
   .m-notes li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.65; color: var(--ink-mute); }
   .m-notes :global(.icon) { flex: none; margin-top: 4px; color: var(--ink-faint); }
