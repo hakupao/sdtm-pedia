@@ -18,3 +18,4 @@
 {"ts":"2026-12-10T19:40:00+09:00","step":16,"event":"step_done","agent":"main","verdict":"PASS","note":"retro written, final commit"}
 {"ts":"2026-12-10T20:00:00+09:00","step":16,"event":"step_fail","agent":"main","attempt":1,"note":"Gemini KB date wrong (v1.3 files); fixed in s16"}
 {"ts":"2026-12-10T20:10:00+09:00","step":11,"event":"step_done","agent":"main","attempt":4,"verdict":"PASS","note":"mutation 3/3 caught; vitest 65/65, e2e 31/31, build 52, live docs 42 at 81b1124d"}
+{"ts":"2026-12-10T20:20:00+09:00","step":19,"event":"step_done","agent":"main","verdict":"PASS","note":"merged to main; Release v1.5 (4 ZIPs) at 7a148406; downloads published 436ba509; live site shows 4 links on en/zh/ja; phase closed"}

@@ -17,7 +17,7 @@
 | `phase_07_release.md` | 07 Release v1.0 + v1.1 (公司发布版 release/) | (new) | 2026-05-15 | release cut 时 append |
 | `phase_jp_delivery.md` | docs/jp/ iTMS 様 納品 (Chain J) | 98 | 2026-06-15 | **FROZEN** — 线 CLOSED 冻结, 不再 append |
 | `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | (new) | 2026-11-26 | T 阶段 close 时 append |
-| `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻) | (new) | 2026-12-10 | 阶段 close 时 append |
+| `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | (new) | 2026-12-10 | 后续工作 (重生四包 / Claude Skills) 时 append |
 | `phase_meta_refactor.md` | refactor v1 段 1/2/3 (Chain REFACTOR-v1) | (生成) | 2026-05-06 | 段 close 时 append, 段 3 close 后可归档 |
 
 ## 按 Phase 反向查找

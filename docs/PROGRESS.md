@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-10 (07 / 11 已上线; 13 多平台部署刷新 v1.5 在分支 `hakupao/docs-multi-platform-web`, 未推送)
+> 最后更新: 2026-12-10 (07 / 11 已上线; 13 多平台部署刷新 v1.5 已上线, Release v1.5 已发布)
 
 ---
 
@@ -22,7 +22,7 @@
 | **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 说 "KB 更新" (钉 `kb-2026.11.28`); 待主人 (不挡): M-11 追认; 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
 | **11 旁枝** README 作品展示改版 | ✅ 已上线 (2026-12-10) | README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 已合入 main | GitHub 设置 (topics / 社交预览) 主人手动; 记录 `.work/11_readme_redesign/README.md` |
 | **12 旁枝** 对外内容审查 | 🟢 本仓条目已改, 待合入 | 2026-12-10 审查清单中属于本仓的条目已改 (分支 `hakupao/content-polish-pedia`, 本地提交, **未推送**) | 合入 main → 「网站更新」; 待主人决定的事项见审查清单「需要主人决定」节 |
-| **13 旁枝** 多平台部署刷新 (v1.5) | 🟢 待验收 | 2026-12-10: 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 站点平台 / 对比页更新; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布; 已 rebase 到 main, 分支 `hakupao/docs-multi-platform-web` 本地提交, **未推送** | 剩余主人项见 `.work/13_platforms_refresh/OWNER_CHECKLIST.md` → 合入 main → 建 GitHub Release v1.5 并把 `web/src/data/downloads.json` `published` 改 true; 后续: 按当前 KB 重生四平台包; Claude Skills 待知识库合并到 ≤200 文件后再上 |
+| **13 旁枝** 多平台部署刷新 (v1.5) | ✅ 已上线 (2026-12-10) | 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 已合入 main; GitHub Release v1.5 (标签指 `7a148406`, 4 个 ZIP); 站点平台页 4 个下载链接已上线; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布 | 主人可选: OWNER_CHECKLIST C5 / D5 / E2-E4、F3 是否另打 tag; 后续: 按当前 KB 重生四平台包; Claude Skills 待 KB 合并到 ≤200 文件; GPT→plugin 另开任务; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞

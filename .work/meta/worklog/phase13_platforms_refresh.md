@@ -36,3 +36,17 @@
 - 发布: `claude_skill/` 与 `tools/build_claude_skill.py` 保留; `web/scripts/build-bundles.sh` 默认不打包 (INCLUDE_CLAUDE_SKILL=1 才打); KB_VERSIONS / BUILD_MANIFEST 只列 4 个资产, skill 记在 `unpublished`;
   CHANGELOG / KNOWN_LIMITATIONS / README / USER_GUIDE / PLATFORM_COMPARISON 三语、REFERENCE{,_CN}、README{,_CN}、PROGRESS 同步; 四份教程的「最新内容用 Claude Skills」改指 GitHub `knowledge_base/`。
 - 测试: build 49 页; vitest 65/65; e2e 31/31 (系统 Chrome 临时配置, 未提交); check_links live docs 42。
+
+## 2026-12-10 (续 3) — 合入 main + Release v1.5 + 站点上线 (阶段收口)
+
+- 主人决定 (12-10): 多平台部署全面更新 (四种部署教程三语重写 + `releases/v1.5/`); Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录与脚本保留不发布;
+  GPT → ChatGPT plugin 迁移另开任务, 不在 v1.5; Gemini 自动转换出的 skill 不保留, 不作试用入口。
+- 协调方代测结果见 `.work/13_platforms_refresh/TEST_RESULTS_2026-12-10.md`: B / C1-C4 / D1-D4 / E1 通过; A 主人本人实测失败 (上传超 200 文件); C5 / D5 / E2-E4 未测 (无第二账号 / 系统文件选择框)。
+- 合入 main 后按 OWNER_CHECKLIST F1-F2 执行:
+  - `7a148406` 在 main `3362bc2a` 上重建四个 ZIP, 更新 `releases/v1.5/BUILD_MANIFEST.json` 的哈希与 git_commit; 标签 `v1.5` 指向此提交。
+  - GitHub Release「v1.5 — Platform refresh: four deployment bundles」2026-12-10T11:03:15Z 发布, 4 个资产: claude 0.80 / chatgpt 1.55 / gemini 0.53 / notebooklm 1.63 MB (字节数见 `gh release view v1.5 --json assets`); 未设为 Latest (Latest 仍为 `kb-2026.11.28`)。
+  - `436ba509` `web/src/data/downloads.json` `published: true` (平台页出现 4 个下载链接); `d1c80711` e2e 断言改为期望 4 个 v1.5 下载链接。
+- 线上核对 (2026-12-10 20:06 JST): `curl -s https://sdtm.bojiangz.com/{en,zh,ja}/platforms/ | grep -o 'releases/download/v1.5/[^"]*' | sort -u` 各 4 条, 页面无 `claude-skill`;
+  `curl -sIL -o /dev/null -w '%{http_code}' https://github.com/hakupao/sdtm-pedia/releases/download/v1.5/gemini_bundle_v1.5.zip` → 200。
+- F3 (是否另打 `v1.5-company-release`) 未执行, 保留给主人; 主人账号内的测试残留 (ChatGPT / Claude 项目、Gemini 技能) 待主人按需删除。
+- 阶段收口: `_progress.json` status=done; PROGRESS 13 行改为已上线; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` 改为终版。
