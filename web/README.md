@@ -3,7 +3,7 @@
 Showcase + documentation site for the SDTM Pedia knowledge base, deployed to
 Cloudflare Pages (`https://sdtm-pedia.pages.dev/`, custom domain `https://sdtm.bojiangz.com/`).
 The landing page (2026-12 redesign, mockup A) presents the knowledge base, the
-sdtm-rag Q&A demo (`https://sdtm.itms.work`), architecture, evaluation and author.
+sdtm-rag Q&A demo (`https://sdtm.bojiang.org`), architecture, evaluation and author.
 The frozen four-platform bundles (Claude / ChatGPT / Gemini / NotebookLM) live
 on `/[lang]/platforms/` with tutorials, comparison and downloads, across `zh / en / ja`.
 

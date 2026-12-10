@@ -16,7 +16,7 @@
 [![Codelists](https://img.shields.io/badge/Codelists-1%2C005-orange.svg)](knowledge_base/terminology/)
 [![Terms](https://img.shields.io/badge/Terms-37%2C939-orange.svg)](knowledge_base/terminology/)
 [![知识库站](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-4f46e5.svg)](https://sdtm.bojiangz.com/)
-[![问答站](https://img.shields.io/badge/Q%26A-sdtm.itms.work-0891b2.svg)](https://sdtm.itms.work)
+[![问答站](https://img.shields.io/badge/Q%26A-sdtm.bojiang.org-0891b2.svg)](https://sdtm.bojiang.org)
 [![问答服务](https://img.shields.io/badge/Q%26A_service-sdtm--rag-8a2be2.svg)](https://github.com/hakupao/sdtm-rag)
 
 [English](README.md) | [中文](README_CN.md)
@@ -34,7 +34,7 @@ CDISC SDTM 官方文档篇幅浩繁且仅有英文版本。**SDTM Pedia** 将其
 | 组成部分 | 说明 | 访问方式 |
 |---|---|---|
 | **sdtm-pedia**（本仓库） | 结构化知识库：**293 个 Markdown 内容文件**（另含 `INDEX.md` / `ROUTING.md` / `VARIABLE_INDEX.md` 3 个导航索引），覆盖 63 个域、受控术语、SDTM 模型及实施指南章节。内容经原文核验（PDF 内容原子级逐字对账覆盖率 99.02%，详见 [METHODOLOGY.md](METHODOLOGY.md)）。 | 知识库站 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**（主入口）· [`knowledge_base/`](knowledge_base/) |
-| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的可溯源问答：混合检索与知识图谱。支持以任意语言提问，以同一语言作答，并标注所引用的知识库文件。 | 问答站 **[sdtm.itms.work](https://sdtm.itms.work)** — 每日 10 次免费提问，亦可使用自有 API key；界面提供中文、日文与英文 |
+| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的可溯源问答：混合检索与知识图谱。支持以任意语言提问，以同一语言作答，并标注所引用的知识库文件。 | 问答站 **[sdtm.bojiang.org](https://sdtm.bojiang.org)** — 每日 10 次免费提问，亦可使用自有 API key；界面提供中文、日文与英文 |
 
 知识库由普通文件构成，可直接阅读，也可供任意 AI 工具使用，无需向量数据库。问答站的回答由大模型生成，请以 CDISC 原文为准。本项目为个人开源项目，并非 CDISC 产品。
 
@@ -109,7 +109,7 @@ graph LR
 | **知识库** | [`knowledge_base/`](knowledge_base/)（本仓） | 293 个内容文件 + 3 个导航索引——本项目的成果本体 |
 | **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目概述、63 个域、评测、使用文档及已存档的四平台部署包（中文 / 英文 / 日文，默认按浏览器语言显示），由 [`web/`](web/) 构建 |
 | **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4 | 按平台打包的 zip（Claude Projects、ChatGPT GPTs、Gemini Gems、NotebookLM）；源文件在 [`releases/`](releases/) |
-| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.itms.work](https://sdtm.itms.work) — 支持以任意语言提问，并以同一语言给出标注出处的回答。 |
+| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org) — 支持以任意语言提问，并以同一语言给出标注出处的回答。 |
 
 **两个仓库如何保持同步**
 
@@ -315,7 +315,7 @@ sdtm-pedia/
 
 ### 直接提问（无需部署）
 
-访问问答站 **[sdtm.itms.work](https://sdtm.itms.work)**，以任意语言提问，例如「AESER 与 AESEV 有何区别？」或 *"What is the difference between AESER and AESEV?"*。回答以同一语言给出，并列出所引用的知识库文件。如需直接查阅知识库，请访问 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**。
+访问问答站 **[sdtm.bojiang.org](https://sdtm.bojiang.org)**，以任意语言提问，例如「AESER 与 AESEV 有何区别？」或 *"What is the difference between AESER and AESEV?"*。回答以同一语言给出，并列出所引用的知识库文件。如需直接查阅知识库，请访问 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**。
 
 ### 使用四平台在线实例（已存档，无需部署）
 

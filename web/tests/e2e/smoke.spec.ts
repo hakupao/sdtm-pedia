@@ -26,7 +26,7 @@ test.describe('landing', () => {
       await expect(page.locator('main .hero .btn.primary')).toHaveCSS('font-weight', '600');
       // Header and footer carry the author and both sites.
       await expect(page.locator('footer a[href="https://bojiang.org"]')).toHaveCount(1);
-      await expect(page.locator('footer a[href="https://sdtm.itms.work"]').first()).toBeVisible();
+      await expect(page.locator('footer a[href="https://sdtm.bojiang.org"]').first()).toBeVisible();
     });
 
     test(`/${lang}/platforms/ keeps the frozen four-platform content and downloads`, async ({ page }) => {
