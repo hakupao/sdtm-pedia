@@ -1,0 +1,8 @@
+{
+  "note": "Knowledge base version per bundle. The four bundles carried over from v1.4 do not yet include the 194 files revised in kb-2026.11.28; claude_skill is the most current.",
+  "claude":       { "deployment": "Claude Projects (classic)",            "kb": "2026-05-22 (files generated for v1.4, byte-identical)" },
+  "claude_skill": { "deployment": "Claude Skills (sdtm-pedia)",           "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)" },
+  "chatgpt":      { "deployment": "ChatGPT Projects",                     "kb": "2026-05-22 (files generated for v1.4, byte-identical)" },
+  "gemini":       { "deployment": "Gemini Skills (sdtm-pedia)",           "kb": "2026-05-22 (files generated for v1.4, byte-identical)" },
+  "notebooklm":   { "deployment": "Gemini Notebook (formerly NotebookLM)", "kb": "2026-05-22 (files generated for v1.4, byte-identical)" }
+}

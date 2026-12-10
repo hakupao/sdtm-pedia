@@ -1,0 +1,24 @@
+{
+  "version": "v1.5",
+  "built_at": "2026-12-10T09:36:39Z",
+  "git_commit": "aad9a73272cdc836e8914034736f137d8978b2de",
+  "source_md_count": 417,
+  "kb_versions": {
+  "note": "Knowledge base version per bundle. The four bundles carried over from v1.4 do not yet include the 194 files revised in kb-2026.11.28; claude_skill is the most current.",
+  "claude":       { "deployment": "Claude Projects (classic)",            "kb": "2026-05-22 (files generated for v1.4, byte-identical)" },
+  "claude_skill": { "deployment": "Claude Skills (sdtm-pedia)",           "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)" },
+  "chatgpt":      { "deployment": "ChatGPT Projects",                     "kb": "2026-05-22 (files generated for v1.4, byte-identical)" },
+  "gemini":       { "deployment": "Gemini Skills (sdtm-pedia)",           "kb": "2026-05-22 (files generated for v1.4, byte-identical)" },
+  "notebooklm":   { "deployment": "Gemini Notebook (formerly NotebookLM)", "kb": "2026-05-22 (files generated for v1.4, byte-identical)" }
+},
+  "artifacts": [
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.5.zip", "size": 1545412, "sha256": "4f81e790c56d8f48dec8ba781bdbf1a1e0a8e35feeb1e8c10fa7aa36e856e1da"},
+    {"path": "web/dist-bundles/claude_bundle_v1.5.zip", "size": 802940, "sha256": "47a2ca0b855e9ef4c817ef959f634d930d4ec85435c12755a72b3abd60d488ec"},
+    {"path": "web/dist-bundles/claude_skill_bundle_v1.5.zip", "size": 1860846, "sha256": "ef99e04b6ea85a6f8ac714448022fe715357273011675fe25849dfae8affff0f"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.5.zip", "size": 528673, "sha256": "2615c7e6fc9a15567b453923316ff31072b2b48c424d2ca02f75479b01d4d5f7"},
+    {"path": "web/dist-bundles/notebooklm_bundle_v1.5.zip", "size": 1628331, "sha256": "a7bdb25551de9af784c2780577d3d1f47e8bcd94063888508921efc94201aafd"},
+    {"path": "web/dist-bundles/sdtm-pedia-skill_v1.5.zip", "size": 1842841, "sha256": "34d7157f9263417ef9b5ef5edd5ede432d936d1dff403650588a481035f2928f"},
+    {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
+    {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
+  ]
+}

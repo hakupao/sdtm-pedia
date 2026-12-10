@@ -65,6 +65,9 @@ echo "→ writing $MANIFEST"
   echo "  \"built_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\","
   echo "  \"git_commit\": \"$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || echo unknown)\","
   echo "  \"source_md_count\": $(find "$RELEASE_DIR" -name '*.md' | wc -l | tr -d ' '),"
+  if [[ -f "$RELEASE_DIR/self_deploy/KB_VERSIONS.json" ]]; then
+    echo "  \"kb_versions\": $(cat "$RELEASE_DIR/self_deploy/KB_VERSIONS.json"),"
+  fi
   echo "  \"artifacts\": ["
   FIRST=1
   for f in "$REPO_ROOT/web/dist-bundles"/*.zip "$REPO_ROOT/archive/jp_delivery/deliverable"/*.zip; do

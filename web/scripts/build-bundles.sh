@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# web/scripts/build-bundles.sh — produces 4 platform zip bundles in web/dist-bundles/
+# web/scripts/build-bundles.sh — produces the platform zip bundles in web/dist-bundles/
+# (v1.5+: also claude_skill, plus the importable skill ZIP sdtm-pedia-skill_$VERSION.zip)
 set -euo pipefail
 
 VERSION="${1:-v1.0}"
@@ -9,16 +10,26 @@ OUT_DIR="$(cd "$(dirname "$0")/.." && pwd)/dist-bundles"
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR"/*.zip
 
-for PLATFORM in claude chatgpt gemini notebooklm; do
+PLATFORMS="claude chatgpt gemini notebooklm"
+[[ -d "$SRC_ROOT/claude_skill" ]] && PLATFORMS="$PLATFORMS claude_skill"
+
+for PLATFORM in $PLATFORMS; do
   SRC="$SRC_ROOT/$PLATFORM"
   if [[ ! -d "$SRC" ]]; then
     echo "ERROR: $SRC not found" >&2
     exit 1
   fi
   OUT="$OUT_DIR/${PLATFORM}_bundle_${VERSION}.zip"
-  ( cd "$SRC_ROOT" && zip -rq "$OUT" "$PLATFORM/" )
+  ( cd "$SRC_ROOT" && zip -rqX "$OUT" "$PLATFORM/" -x "*.DS_Store" -x "*/.omc/*" )
   echo "✓ $OUT  ($(du -h "$OUT" | cut -f1))"
 done
+
+# Importable Claude skill: the skill folder must be the ZIP root.
+if [[ -d "$SRC_ROOT/claude_skill/sdtm-pedia" ]]; then
+  OUT="$OUT_DIR/sdtm-pedia-skill_${VERSION}.zip"
+  ( cd "$SRC_ROOT/claude_skill" && zip -rqX "$OUT" "sdtm-pedia/" -x "*.DS_Store" -x "*/.omc/*" )
+  echo "✓ $OUT  ($(du -h "$OUT" | cut -f1))"
+fi
 
 echo ""
 echo "Done. Upload to GH Release: gh release create $VERSION $OUT_DIR/*.zip"
