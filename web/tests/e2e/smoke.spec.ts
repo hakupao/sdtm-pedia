@@ -84,6 +84,8 @@ test('mobile menu closes after following an in-page link', async ({ page }) => {
   await toggle.click();
   await expect(menu).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  // Below 1360px the search entry lives inside the menu.
+  await expect(menu.getByRole('button', { name: '搜索' })).toBeVisible();
   await menu.locator('a[href="/zh/#kb"]').click();
   await expect(menu).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
