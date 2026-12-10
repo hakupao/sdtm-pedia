@@ -1,80 +1,83 @@
 <a id="top"></a>
 
 <div align="center">
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-zh-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/banner-zh-light.svg">
-    <img alt="sdtm-pedia — 面向 CDISC SDTM 标准的多语言知识库与可溯源问答" src="docs/assets/brand/banner-zh-light.svg" width="100%">
-  </picture>
-</p>
 
-[![知识库站](https://img.shields.io/badge/site-sdtm.bojiangz.com-4f46e5?style=flat-square)](https://sdtm.bojiangz.com/zh/)
-[![问答站](https://img.shields.io/badge/Q%26A-sdtm.bojiang.org-0891b2?style=flat-square)](https://sdtm.bojiang.org)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-zh-dark.svg">
+  <img src="docs/assets/brand/banner-zh-light.svg" width="100%" alt="sdtm-pedia：面向 CDISC SDTM 标准的多语言知识库与可溯源问答">
+</picture>
+
+<br>
+
+[![知识库站](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-4f46e5?style=flat-square)](https://sdtm.bojiangz.com/zh/)
+[![问答站](https://img.shields.io/badge/Q%26A_site-sdtm.bojiang.org-0891b2?style=flat-square)](https://sdtm.bojiang.org)
+[![知识库版本](https://img.shields.io/badge/KB-kb--2026.11.28-0f172a?style=flat-square)](https://github.com/hakupao/sdtm-pedia/tree/kb-2026.11.28)
 [![SDTMIG v3.4](https://img.shields.io/badge/SDTM_IG-v3.4-0f172a?style=flat-square)](https://www.cdisc.org/standards/foundational/sdtmig)
 [![SDTM v2.0](https://img.shields.io/badge/SDTM-v2.0-0f172a?style=flat-square)](https://www.cdisc.org/standards/foundational/sdtm)
-[![知识库版本](https://img.shields.io/badge/KB-kb--2026.11.28-0f172a?style=flat-square)](https://github.com/hakupao/sdtm-pedia/releases/tag/kb-2026.11.28)
-[![站点: Astro](https://img.shields.io/badge/built_with-Astro_6-0f172a?style=flat-square)](web/)
-[![关联仓库: sdtm-rag](https://img.shields.io/badge/related-sdtm--rag-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-rag)
-[![许可证: CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-475569?style=flat-square)](LICENSE)
+[![技术栈](https://img.shields.io/badge/Stack-Markdown_%C2%B7_Astro_6-0f172a?style=flat-square&logo=astro&logoColor=white)](web/)
+[![界面语言](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87_%7C_English_%7C_%E6%97%A5%E6%9C%AC%E8%AA%9E-0f172a?style=flat-square)](https://sdtm.bojiangz.com/zh/)
+[![许可证: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-475569?style=flat-square)](LICENSE)
 
-[English](README.md) · **中文**
+**[浏览知识库](https://sdtm.bojiangz.com/zh/)** · **[在线问答](https://sdtm.bojiang.org)** · [构建方法](METHODOLOGY.md) · [English](README.md)
 
 </div>
 
-SDTM Pedia 将以英文长篇 PDF 与规格表形式发布的 CDISC SDTM 标准，整理为结构化、可导航的 Markdown 知识库：涵盖 63 个域、完整的受控术语、SDTM 模型及实施指南各章，每个文件均可追溯至 CDISC 官方原文。它是可溯源问答服务 [sdtm-rag](https://github.com/hakupao/sdtm-rag) 的语料来源，也可直接阅读，或以普通文件的形式交给任意 AI 工具使用。
+---
+
+## 概述
+
+**SDTM Pedia** 将以英文长篇 PDF 与规格表形式发布的 CDISC SDTM（Study Data Tabulation Model，研究数据制表模型）标准，整理为结构化、可导航的 Markdown 知识库：涵盖 63 个域、完整的受控术语、SDTM 模型及实施指南各章，每个文件均可追溯至 CDISC 官方原文。
+
+知识库可直接阅读，可作为普通文件交给任意 AI 工具使用，也可在知识库站上浏览。它同时是可溯源问答服务 [sdtm-rag](https://github.com/hakupao/sdtm-rag) 的语料：sdtm-rag 以提问所用的语言作答，并标注所引用的文件。内容变更以 `kb-YYYY.MM.DD` 标签发布（当前为 `kb-2026.11.28`），sdtm-rag 的每次部署都固定在其中一个标签上。
 
 ## 解决的问题
 
 SDTMIG v3.4 与 SDTM v2.0 模型合计 535 页 PDF，CDISC 受控术语另含 1,005 个码表、37,939 个术语。日常的问题——某个变量属于哪个域、是否必填、适用哪个码表——通常需要在多份 PDF 与表格之间交叉查阅；对非英语母语的使用者而言，查阅成本更高。
 
+SDTM Pedia 把标准整理成一套结构统一的文件：每个问题都能落到具体文件上查到答案，并可对照原文核实。
+
 ## 亮点
 
-| 亮点 | 说明 |
-|---|---|
-| **完整覆盖** | SDTMIG v3.4 全部 63 个域，每个域含 `spec.md`（变量）、`assumptions.md`（业务规则）与 `examples.md`（数据示例）；共 1,917 条变量记录、1,523 个不重复变量名。 |
-| **完整受控术语** | 1,005 个码表、37,939 个术语，分布于 91 个文件，可按码表编码及引用该码表的变量检索。 |
-| **对照原文核验** | 独立的原子级审计将 12,487 个 PDF 原子与知识库逐一对账：覆盖率 99.02%（分母已剔除有意不纳入的内容），判定为幻觉的原子为 0；另有 437 个在 PDF 中未定位到的知识库原子尚未逐条裁定。详见 [METHODOLOGY.md](METHODOLOGY.md)。 |
-| **纯文件，零基础设施** | 293 个 Markdown 内容文件，另有 3 个导航索引（`INDEX.md`、`ROUTING.md`、`VARIABLE_INDEX.md`）。无需向量数据库或嵌入流水线。 |
-| **版本化发布** | 内容变更以 `kb-YYYY.MM.DD` 打标签（当前为 `kb-2026.11.28`）；sdtm-rag 的每次部署都钉在某个标签上。 |
-| **多语言访问** | 知识库站提供中文、英文、日文三种界面；问答站接受任意语言提问，以同一语言作答，并标注所引用的文件。 |
+| | 数据 | 说明 |
+|---|---|---|
+| **覆盖范围** | **63** 个域 · **1,917** 条变量记录（**1,523** 个不重复变量名） · **1,005** 个码表 · **37,939** 个术语 | SDTMIG v3.4 全部域，每个域含 `spec.md`（变量）、`assumptions.md`（业务规则）与 `examples.md`（数据示例），另含完整的 CDISC 受控术语 |
+| **对照原文核验** | **12,487** 个 PDF 原子的原子级覆盖率 **99.02%** · 判定为幻觉的原子为 **0** | 独立审计将知识库与 PDF 逐个原子对账；分母已剔除有意不纳入的内容，另有 437 个在 PDF 中未定位到的知识库原子尚未逐条裁定（见 [METHODOLOGY.md](METHODOLOGY.md)） |
+| **纯文件** | **293** 个 Markdown 内容文件 + **3** 个导航索引 | `INDEX.md`、`ROUTING.md`（问题 → 文件）与 `VARIABLE_INDEX.md`（变量 → 域）；无需向量数据库或嵌入流水线 |
+| **版本化发布** | `kb-YYYY.MM.DD` 标签（当前为 `kb-2026.11.28`） | 内容修正先在本仓库完成；sdtm-rag 随后将子模块更新到新标签，每次部署都对应一个明确的知识库版本 |
+| **多语言** | 站点提供中文、英文、日文界面；提问语言不限 | 知识库站跟随浏览器语言；问答站以提问所用的语言作答 |
 
-<sub>数字取自仓库本身：<code>find knowledge_base -name '*.md'</code>（296 = 293 + 3 个索引；293 = 63 个域 × 3 个文件、<code>DI</code> 研究参考数据集的 assumptions 文件、91 个术语文件、6 个模型文件与 6 个章节文件）、<code>knowledge_base/terminology/</code> 下的码表标题与术语行、<code>knowledge_base/VARIABLE_INDEX.md</code> 文件头。审计数据见 <a href="archive/deep_verification/RETROSPECTIVE.md">archive/deep_verification/RETROSPECTIVE.md</a>。</sub>
+以上数据于 2026-12-10 对照仓库核对：`find knowledge_base -name '*.md'` 得 296 = 293 个内容文件 + 3 个索引（63 个域 × 3 个文件、`DI` 研究参考数据集的 assumptions 文件、91 个术语文件、6 个模型文件与 6 个章节文件）；`knowledge_base/terminology/` 下的码表标题与术语行；`knowledge_base/VARIABLE_INDEX.md` 文件头。审计数据见 [archive/deep_verification/RETROSPECTIVE.md](archive/deep_verification/RETROSPECTIVE.md)。
 
 ## 在线体验
 
-| 站点 | 内容 |
-|---|---|
-| **知识库站** — [sdtm.bojiangz.com](https://sdtm.bojiangz.com/zh/) | 项目概览、按观察类浏览的 63 个域、构建方法、评测结果与文档。 |
-| **问答站** — [sdtm.bojiang.org](https://sdtm.bojiang.org) | 支持任意语言提问；每日 10 次免费提问，亦可使用自有 API key。 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/kb-site-zh-dark.png">
+  <img src="docs/assets/screenshots/kb-site-zh-light.png" width="100%" alt="知识库站 sdtm.bojiangz.com：项目概览与一则附出处的示例回答">
+</picture>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/kb-site-zh-dark.png">
-    <img alt="知识库站 sdtm.bojiangz.com：项目概览与一则附出处的示例回答" src="docs/assets/screenshots/kb-site-zh-light.png" width="100%">
-  </picture>
-</p>
+- **知识库站：[sdtm.bojiangz.com](https://sdtm.bojiangz.com/zh/)**，包含项目概览、按观察类浏览的 63 个域、构建方法、评测结果与文档。
+- **问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org)**，提问语言不限；每日 10 次免费提问，亦可使用自有 API key。
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/kb-domains-zh-dark.png">
-        <img alt="知识库站上的 63 个域，可按观察类筛选" src="docs/assets/screenshots/kb-domains-zh-light.png" width="100%">
+        <img src="docs/assets/screenshots/kb-domains-zh-light.png" width="100%" alt="知识库站上的 63 个域，可按观察类筛选">
       </picture>
       <p align="center"><sub>63 个域，可按观察类筛选</sub></p>
     </td>
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/qa-site-zh-dark.png">
-        <img alt="问答站 sdtm.bojiang.org：任意语言提问，回答附出处" src="docs/assets/screenshots/qa-site-zh-light.png" width="100%">
+        <img src="docs/assets/screenshots/qa-site-zh-light.png" width="100%" alt="问答站 sdtm.bojiang.org：任意语言提问，回答附出处">
       </picture>
       <p align="center"><sub>基于本知识库的可溯源问答</sub></p>
     </td>
   </tr>
 </table>
 
-问答站的回答由大模型生成，请以 CDISC 原文为准。
+问答站的回答由模型生成，可能有误，请以 CDISC 发布的原文为准。
 
 ## 架构
 
@@ -125,31 +128,26 @@ cd sdtm-pedia/knowledge_base
 
 ## 相关项目
 
-| 仓库 | 角色 |
-|---|---|
-| **sdtm-pedia**（本仓库） | 知识库本体：内容、核验与知识库站。 |
-| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 问答服务：混合检索、知识图谱与附出处的回答，基于本知识库构建（以 git 子模块引用）。 |
+| 仓库 | 定位 | 站点 |
+|---|---|---|
+| **hakupao/sdtm-pedia**（本仓库） | 知识库：将 SDTM 与 SDTMIG 转换为结构化 Markdown，并与原始文档核对 | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/zh/) |
+| **[hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的问答服务（以 git 子模块引用本仓库） | [sdtm.bojiang.org](https://sdtm.bojiang.org) |
 
-SDTM 内容的修正先在本仓库完成，并以 `kb-*` 标签发布；sdtm-rag 随后将子模块更新到该标签。内容问题请提交至[本仓库 issues](https://github.com/hakupao/sdtm-pedia/issues)，检索或回答问题请提交至 [sdtm-rag issues](https://github.com/hakupao/sdtm-rag/issues)。
+知识库内容方面的问题请提交到 [sdtm-pedia issues](https://github.com/hakupao/sdtm-pedia/issues)；检索、排序或回答生成方面的问题请提交到 [sdtm-rag issues](https://github.com/hakupao/sdtm-rag/issues)。
 
 ## 文档
 
-| 文档 | 内容 |
-|---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | 数据来源、构建流程、可追溯性，以及如何对照 PDF 原文核验回答。 |
-| [docs/REFERENCE_CN.md](docs/REFERENCE_CN.md) | 两仓同步方式、使用方式、核验数据、仓库结构、域清单、已存档的平台部署、源文件、路线图。 |
-| [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | 知识库内容的变更溯源。 |
-| [DISCLAIMER.md](DISCLAIMER.md) | 与 CDISC 的关系及使用限制。 |
-| [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) · [Tags](https://github.com/hakupao/sdtm-pedia/tags) | 已存档的平台发布包（v1.0、v1.1、v1.4）；知识库版本以 `kb-*` 标签发布。 |
+- [构建方法](METHODOLOGY.md)（英文）：数据来源、构建流程、可追溯性，以及如何对照 PDF 原文核验回答
+- [参考资料](docs/REFERENCE_CN.md)：两仓同步方式、使用方式、核验数据、仓库结构、域清单、已存档的平台部署、源文件、路线图
+- [免责声明](DISCLAIMER.md)（英文）：与 CDISC 的关系及使用限制
+- [Releases](https://github.com/hakupao/sdtm-pedia/releases) 与 [标签](https://github.com/hakupao/sdtm-pedia/tags)：已存档的平台发布包（v1.0、v1.1、v1.4）与知识库版本（`kb-*`）
 
 ## 作者与许可证
 
-**Bojiang Zhang** — Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · GitHub [@hakupao](https://github.com/hakupao)
+作者：**Bojiang Zhang**，Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · [GitHub @hakupao](https://github.com/hakupao)
 
-本作品采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)（[LICENSE](LICENSE)）。该许可仅适用于原创的结构化与排版工作；标准定义本身的知识产权仍归 CDISC 所有。
+内容以 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/) 发布（[LICENSE](LICENSE)）。该许可仅适用于原创的结构化与排版工作；标准定义本身的知识产权仍归 CDISC 所有。构建过程使用 AI（Claude）辅助抽取与校验，并按 [METHODOLOGY.md](METHODOLOGY.md) 所述对照原文核验。
 
-构建过程使用 AI（Claude）辅助抽取与校验，并按 [METHODOLOGY.md](METHODOLOGY.md) 所述对照原文核验。
+内容源自 [CDISC](https://www.cdisc.org/) 发布的标准；CDISC 是 Clinical Data Interchange Standards Consortium 的注册商标。本项目为个人开源项目，与 CDISC 无隶属、赞助或背书关系。仓库不包含 CDISC 原始文件；用于监管申报时，请始终以 CDISC 官方出版物为准（见 [DISCLAIMER.md](DISCLAIMER.md)）。
 
-内容源自 [CDISC](https://www.cdisc.org/) 发布的标准。CDISC 是 Clinical Data Interchange Standards Consortium 的注册商标。本项目为独立的个人开源项目，与 CDISC **无任何隶属、认可或赞助关系**。仓库不包含 CDISC 原始文件；用于监管申报时，请始终以 CDISC 官方出版物为准。详见 [DISCLAIMER.md](DISCLAIMER.md)。
-
-<p align="right"><a href="#top">回到顶部 ↑</a></p>
+<div align="right"><a href="#top">返回顶部 ↑</a></div>

@@ -1,0 +1,11 @@
+{
+  "phase": "11_readme_redesign",
+  "tier": 1,
+  "status": "AWAITING_OWNER_REVIEW",
+  "branch": "readme-redesign",
+  "pushed": false,
+  "started": "2026-12-10",
+  "deliverables": ["README.md", "README_CN.md", "docs/REFERENCE.md", "docs/REFERENCE_CN.md", "docs/assets/brand/", "docs/assets/screenshots/"],
+  "owner_actions": ["GitHub About topics", "GitHub social preview upload (docs/assets/brand/social-preview.png)"],
+  "review": "evidence/review_round1.md, evidence/review_round2.md"
+}

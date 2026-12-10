@@ -20,6 +20,7 @@
 | **06 旁枝** Deep Verification | ✅ 完成 | P1-P7 全 PASS ★★ (coverage 99.02%, Issues 5-16 repaired, P7 content error 3.3%, RETROSPECTIVE.md 归档) | `archive/deep_verification/RETROSPECTIVE.md` |
 | **07 旁枝** Website | 🟢 改版待验收 | Phase 6-11 closed; 2026-12-10 落地页按方案 A 改版 (作品展示 + 63 域 + 评测 + 作者; 四平台降为 `/platforms/`), 主域 sdtm.bojiangz.com; 在分支 `hakupao/sdtm-pedia-web-task` 本地提交, **未推送** | 等主人看效果 → 合入 main (Pages 自动部署); 汇报 `web/qa/redesign-2026-12/REPORT.md` |
 | **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 说 "KB 更新" (钉 `kb-2026.11.28`); 待主人 (不挡): M-11 追认; 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
+| **11 旁枝** README 作品展示改版 | 🟢 改版待验收 | 2026-12-10 README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 分支 `readme-redesign` 本地提交, **未推送** | 等主人看效果 → 合入 main; GitHub 设置 (topics / 社交预览) 主人手动; 记录 `.work/11_readme_redesign/README.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞
