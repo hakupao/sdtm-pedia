@@ -29,6 +29,9 @@ export const STATS = {
   chunks: 4333,
   providers: 8,
   // sdtm-rag README 2026-12-10 (Engineering row): backend passed / skipped; frontend 161 per the later README update.
+  // Re-run 2026-12-10 in a fresh clone (no data/study, shallow submodule): 3723 passed, 63 skipped =
+  // 54 study data + 5 no index + 1 no kb tag + 3 Playwright browser gates (module-level skips,
+  // hence collect-only shows 3783/3786 = 3723 + 60 runnable + 3 slow deselected).
   backendTests: 3723,
   backendSkipped: 63,
   frontendTests: 161,

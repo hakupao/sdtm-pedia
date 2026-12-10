@@ -90,3 +90,12 @@
 - 实测: `cd web && npm ci && npm run build` → 49 页; `npx vitest run` → 64/64; e2e 28/28 (系统 Chrome 临时配置 `use.channel: 'chrome'`, 配置文件未入库);
   `python3 tools/check_links.py` → live docs 42 (= 基线).
 - 未改: deploy 页横幅、Known Limitations 移出导航、平台页 / 对比页 / releases/ (多平台线另有任务); P-11 仓库简介 (GitHub 设置, 主人手动).
+
+## 2026-12-10 — 12 追加: 回答来源口径统一、kb-site 截图重拍、P-2 测试数复核
+
+- 口径: landing qaP / how.p / 回答卡片、README{,_CN}、REFERENCE{,_CN} 统一为「列出所检索的知识库来源，可打开对应知识库文件核对」(不再说对照原文).
+- 截图: `docs/assets/screenshots/kb-site-{en,zh}-{light,dark}.png` 用本分支构建重拍 (1280×800, 系统 Chrome).
+- P-2 复核 (sdtm-rag `e63f09b`, 只读):
+  - 主仓 `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs -p no:cacheprovider` → 3783 passed, 3 skipped (Playwright), 3 deselected
+  - 新克隆 (无 data/study, 浅子模块) 同命令 → **3723 passed, 63 skipped** = 本机研究数据 54 + 无索引 5 + 无 kb tag 1 + 无 Playwright 3
+  - 差异原因: 3 个 Playwright 闸是模块级 skip, 不计入 `--collect-only` 的 3783/3786; 3723 + 60 = 3783. README 数字成立, 但「缺本地数据或 KB tag」漏了索引与 Playwright, 本站措辞已补全.
