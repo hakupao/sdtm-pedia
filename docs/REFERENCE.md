@@ -9,8 +9,8 @@ Detailed material moved out of the README on 2026-12-10, unchanged in substance:
 | Piece | Where | What it is |
 |-------|-------|------------|
 | **Knowledge base** | [`knowledge_base/`](../knowledge_base/) (this repo) | 293 content files + 3 navigation indexes — the product |
-| **Knowledge base site** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/) (also [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)) | Primary entry: project overview, the 63 domains, evaluation, documentation and the archived four-platform bundles (Chinese / English / Japanese; the browser language is selected by default). Built from [`web/`](../web/) |
-| **Release bundles** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) — v1.0, v1.1, v1.4 | Per-platform zips (Claude Projects, ChatGPT GPTs, Gemini Gems, NotebookLM); sources in [`releases/`](../releases/) |
+| **Knowledge base site** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/) (also [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)) | Primary entry: project overview, the 63 domains, evaluation, documentation and the five platform deployment options (Chinese / English / Japanese; the browser language is selected by default). Built from [`web/`](../web/) |
+| **Release bundles** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) — v1.0, v1.1, v1.4 (v1.5 to be published) | Per-platform zips (v1.5: Claude Projects, Claude Skills, ChatGPT Projects, Gemini Skills, Gemini Notebook); sources in [`releases/`](../releases/) |
 | **Q&A service** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | RAG + knowledge-graph Q&A built on this knowledge base (pins it as a git submodule). Q&A site: [sdtm.bojiang.org](https://sdtm.bojiang.org) — questions in any language, answered in the same language; every answer lists the knowledge-base sources it retrieved. |
 
 **How the two repos stay in sync**
@@ -83,7 +83,7 @@ sdtm-pedia/
 │   ├── ROUTING.md               # Query routing index (Phase 6.1)
 │   └── VARIABLE_INDEX.md        # Variable-level reverse index (Phase 6.3)
 │
-├── releases/v1.{0,1,2,3,4}/     # Self-contained platform release bundles (latest: v1.4, 2026-05-22)
+├── releases/v1.{0,1,2,3,4,5}/   # Self-contained platform release bundles (latest: v1.5, 2026-12-10)
 ├── web/                         # Astro website (prod: sdtm.bojiangz.com)
 ├── tools/                       # build_release.sh (bundles + manifest), check_links.py
 ├── docs/                        # PROGRESS.md, TRACEABILITY.md, PATH_MAP.md (old → new paths)
@@ -280,7 +280,7 @@ The knowledge base is plain Markdown — it works with any LLM that supports fil
 - [x] Phase 6.1 — Query routing index (`knowledge_base/ROUTING.md`)
 - [x] Phase 6.2 — Cross-references between domains (in `spec.md` of each domain)
 - [x] Phase 6.3 — Variable-level reverse index (`knowledge_base/VARIABLE_INDEX.md`, 1,523 variables)
-- [x] Phase 6.5 — Multi-platform AI deployment + Releases v1.0 → v1.4 (4 platforms, latest at `releases/v1.4/`; Gemini MAINTAINED_NO_SANITY_TEST from v1.4)
+- [x] Phase 6.5 — Multi-platform AI deployment + Releases v1.0 → v1.4 (4 platforms; Gemini MAINTAINED_NO_SANITY_TEST from v1.4); v1.5 refresh 2026-12-10 (5 deployment options, `releases/v1.5/`)
 - [x] Deep verification — literal-level PDF→KB atom-by-atom audit (COMPLETE: P1–P7, coverage 99.02%, see [Quality & Verification](#quality--verification))
 - [x] Phase 7 — RAG Q&A + knowledge graph service: moved to [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) (see [Ecosystem](#ecosystem))
 - [x] Tier B content repair — 174 sections, released as `kb-2026.11.28` (see [TRACEABILITY §7](TRACEABILITY.md))

@@ -4,7 +4,7 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 
 > **Platform change**: Gemini Gems have been replaced by skills. On personal Google accounts, Gems became read-only on 2026-11-17 and are removed from the Gemini app on 2026-12-17; on Workspace business, enterprise and non-profit accounts Gems remain until March 2027, and on education accounts until June 2027. The Gem deployment described in v1.4 no longer applies to personal accounts; this version uses a skill instead. The skill converted automatically from our former Gem is not offered as a demo for this project; please create your own by following this guide.
 >
-> **Knowledge base version**: the reference files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, use the Claude Skills bundle.
+> **Knowledge base version**: the reference files in this bundle were generated for v1.3 from the knowledge base as of 2026-05-20 and were not regenerated in v1.4, so they lack the v1.4 addition to the PP examples. They also do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, use the Claude Skills bundle.
 
 ## Before You Start
 

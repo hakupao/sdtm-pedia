@@ -19,7 +19,7 @@ title: "Changelog"
 | Claude | Claude Projects | Claude Projects (classic projects) | 2026-05-22 (files from v1.4, unchanged) |
 | Claude Skills | — | New: `sdtm-pedia` skill (SKILL.md + full knowledge base) | 2026-11-28 (`kb-2026.11.28`) |
 | ChatGPT | Custom GPT | ChatGPT Projects | 2026-05-22 (files from v1.4, unchanged) |
-| Gemini | Gem | Gemini skill (`sdtm-pedia` folder) | 2026-05-22 (files from v1.4, unchanged) |
+| Gemini | Gem | Gemini skill (`sdtm-pedia` folder) | 2026-05-20 (files from v1.4, generated in v1.3; unchanged) |
 | Gemini Notebook | NotebookLM | Gemini Notebook (formerly NotebookLM) | 2026-05-22 (files from v1.4, unchanged) |
 
 The four bundles built from v1.4 files do not yet include the 194 files revised in the 2026-11-28 knowledge base repair; Claude Skills is the most current bundle.

@@ -26,7 +26,7 @@ describe('data schemas', () => {
     expect(platforms.map((p) => p.key)).toEqual([...PLATFORM_KEYS]);
     for (const p of platforms) {
       for (const lang of ['zh', 'en', 'ja'] as const) {
-        expect(p.kb[lang]).toMatch(/2026-(05-22|11-28)/);
+        expect(p.kb[lang]).toMatch(/2026-(05-20|05-22|11-28)/);
         if (!p.shareUrl) expect(p.liveNote[lang]).toBeTruthy();
       }
     }

@@ -2,15 +2,15 @@
 
 [English](REFERENCE.md) · 返回 [README](../README_CN.md)
 
-以下内容于 2026-12-10 自 README 迁出，内容未作实质改动：两个仓库的同步方式、知识库的使用方式、核验数据、仓库结构、域清单、已存档的四平台部署方式、源文件与路线图。
+以下内容于 2026-12-10 自 README 迁出，内容未作实质改动：两个仓库的同步方式、知识库的使用方式、核验数据、仓库结构、域清单、平台部署方式（2026-12-10 更新为 v1.5）、源文件与路线图。
 
 ## 生态
 
 | 组成 | 位置 | 说明 |
 |------|------|------|
 | **知识库** | [`knowledge_base/`](../knowledge_base/)（本仓） | 293 个内容文件 + 3 个导航索引——本项目的成果本体 |
-| **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目概述、63 个域、评测、使用文档及已存档的四平台部署包（中文 / 英文 / 日文，默认按浏览器语言显示），由 [`web/`](../web/) 构建 |
-| **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4 | 按平台打包的 zip（Claude Projects、ChatGPT GPTs、Gemini Gems、NotebookLM）；源文件在 [`releases/`](../releases/) |
+| **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目概述、63 个域、评测、使用文档及五种平台部署方式（中文 / 英文 / 日文，默认按浏览器语言显示），由 [`web/`](../web/) 构建 |
+| **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4（v1.5 待发布） | 按平台打包的 zip（v1.5：Claude Projects、Claude Skills、ChatGPT Projects、Gemini Skills、Gemini Notebook）；源文件在 [`releases/`](../releases/) |
 | **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.bojiang.org](https://sdtm.bojiang.org) — 支持以任意语言提问，并以同一语言作答；每条回答列出所检索的知识库来源。 |
 
 **两个仓库如何保持同步**
@@ -83,7 +83,7 @@ sdtm-pedia/
 │   ├── ROUTING.md               # 问题路由索引（Phase 6.1）
 │   └── VARIABLE_INDEX.md        # 变量级反向索引（Phase 6.3）
 │
-├── releases/v1.{0,1,2,3,4}/     # 各平台自包含发布包（最新: v1.4, 2026-05-22）
+├── releases/v1.{0,1,2,3,4,5}/   # 各平台自包含发布包（最新: v1.5, 2026-12-10）
 ├── web/                         # Astro 网站（prod: sdtm.bojiangz.com）
 ├── tools/                       # build_release.sh（发布包 + 清单）、check_links.py
 ├── docs/                        # PROGRESS.md、TRACEABILITY.md、PATH_MAP.md（新旧路径对照）
@@ -280,7 +280,7 @@ SEX 绑定哪个 codelist？
 - [x] Phase 6.1 — 问题路由索引（`knowledge_base/ROUTING.md`）
 - [x] Phase 6.2 — Domain 交叉引用（写入各 domain 的 `spec.md` 末尾）
 - [x] Phase 6.3 — 变量级反向索引（`knowledge_base/VARIABLE_INDEX.md`，1,523 个变量）
-- [x] Phase 6.5 — 多平台 AI 部署 + Release v1.0 → v1.4（4 平台，最新 `releases/v1.4/`；v1.4 起 Gemini 转 MAINTAINED_NO_SANITY_TEST）
+- [x] Phase 6.5 — 多平台 AI 部署 + Release v1.0 → v1.4（4 平台；v1.4 起 Gemini 转 MAINTAINED_NO_SANITY_TEST）；2026-12-10 v1.5 刷新（5 种部署方式，`releases/v1.5/`）
 - [x] Deep Verification — PDF→KB 字面级 atom 逐条审计（已完成：P1–P7，覆盖率 99.02%，详见[质量与验证](#质量与验证)）
 - [x] Phase 7 — RAG 问答 + 知识图谱服务：已拆到 [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag)（见上文[生态](#生态)）
 - [x] Tier B 内容补修 —— 174 节，随 `kb-2026.11.28` 发布（见 [TRACEABILITY §7](TRACEABILITY.md)）

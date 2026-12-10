@@ -20,7 +20,7 @@ title: "更新日志"
 | Claude | Claude Projects | Claude Projects（经典版项目） | 2026-05-22（沿用 v1.4 文件，未改动） |
 | Claude Skills | — | 新增：`sdtm-pedia` skill（SKILL.md + 完整知识库） | 2026-11-28（`kb-2026.11.28`） |
 | ChatGPT | 自定义 GPT | ChatGPT Projects | 2026-05-22（沿用 v1.4 文件，未改动） |
-| Gemini | Gem | Gemini skill（`sdtm-pedia` 文件夹） | 2026-05-22（沿用 v1.4 文件，未改动） |
+| Gemini | Gem | Gemini skill（`sdtm-pedia` 文件夹） | 2026-05-20（沿用 v1.4 文件，该文件生成于 v1.3；未改动） |
 | Gemini Notebook | NotebookLM | Gemini Notebook（原 NotebookLM） | 2026-05-22（沿用 v1.4 文件，未改动） |
 
 沿用 v1.4 文件的四个部署包尚未包含 2026-11-28 知识库补修的 194 个文件；Claude Skills 为最新版本。

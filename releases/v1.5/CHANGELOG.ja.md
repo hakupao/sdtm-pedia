@@ -20,7 +20,7 @@ title: "変更履歴"
 | Claude | Claude Projects | Claude Projects（従来版プロジェクト） | 2026-05-22（v1.4 のファイルを変更なしで使用） |
 | Claude Skills | — | 新規：`sdtm-pedia` skill（SKILL.md + 完全なナレッジベース） | 2026-11-28（`kb-2026.11.28`） |
 | ChatGPT | カスタム GPT | ChatGPT Projects | 2026-05-22（v1.4 のファイルを変更なしで使用） |
-| Gemini | Gem | Gemini skill（`sdtm-pedia` フォルダ） | 2026-05-22（v1.4 のファイルを変更なしで使用） |
+| Gemini | Gem | Gemini skill（`sdtm-pedia` フォルダ） | 2026-05-20（v1.4 のファイルを変更なしで使用。生成は v1.3） |
 | Gemini Notebook | NotebookLM | Gemini Notebook（旧 NotebookLM） | 2026-05-22（v1.4 のファイルを変更なしで使用） |
 
 v1.4 のファイルを使用する 4 パッケージには、2026-11-28 のナレッジベース補修で改訂された 194 ファイルはまだ反映されていません。最新の内容は Claude Skills 用パッケージです。
