@@ -1,6 +1,6 @@
 # 13 多平台部署内容全面更新 (Release v1.5) — PLAN
 
-> 状态: 执行中 (2026-12-10 启动)
+> 状态: **已完成** (2026-12-10), 待主人实测 (OWNER_CHECKLIST.md) 与合入
 > Tier: 3 (>15 step, 对外发布内容, 多平台)
 > 分支: `hakupao/docs-multi-platform-web` (本地提交, 不 push / 不合并 / 不打 tag / 不部署)
 > 依据: 主人 2026-12-10 决定 (经协调者派单); 平台现状调查 `coelacanth/.work/12_content_polish/PLATFORMS_2026-12.md` (只读);

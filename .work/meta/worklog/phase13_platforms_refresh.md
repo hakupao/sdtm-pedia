@@ -14,3 +14,5 @@
 - 站点: 内容源切 v1.5; 第 5 个部署目标 `/deploy/claude-skill/`; 平台卡片显示 KB 版本与「历史测试得分」; 对比表 9→11 行 5 列;
   量化区加测试时间与平台变更说明; 删 GPT / Gem 试用链接; 冻结横幅改为解冻说明; 下载区在 v1.5 Release 上传前显示待发布提示。
 - 解冻记录: PROGRESS / AGENT_GUIDE / MANIFEST / CLAUDE.md 冻结线 / archive/ai_platforms/README.md。
+- 审阅: 规则 A 15 条 14 CONFIRMED + 1 PARTLY; R1 (critic) PASS-WITH-FIXES 4 MAJOR / 8 MINOR 全修; R2 (verifier) PASS。
+- 测试: vitest 65/65; build 52 页; e2e 31/31 (系统 Chrome 临时配置); check_links live docs 42。复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md`。

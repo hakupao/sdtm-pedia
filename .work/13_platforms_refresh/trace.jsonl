@@ -14,3 +14,5 @@
 {"ts":"2026-12-10T19:10:00+09:00","step":15,"event":"subagent_done","agent":"web-fetch","verdict":"PASS","note":"5 disputed facts re-fetched"}
 {"ts":"2026-12-10T19:15:00+09:00","step":15,"event":"step_done","agent":"main","verdict":"PASS","note":"R1 fixes applied; skill + zips rebuilt"}
 {"ts":"2026-12-10T19:19:00+09:00","step":11,"event":"step_done","agent":"main","attempt":3,"verdict":"PASS","note":"vitest 65/65, build 52, e2e 31/31 (system Chrome), live docs 42"}
+{"ts":"2026-12-10T19:35:00+09:00","step":15,"event":"subagent_done","agent":"oh-my-claudecode:verifier","verdict":"PASS","note":"R2 PASS, 2 nits fixed"}
+{"ts":"2026-12-10T19:40:00+09:00","step":16,"event":"step_done","agent":"main","verdict":"PASS","note":"retro written, final commit"}

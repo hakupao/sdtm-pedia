@@ -221,7 +221,7 @@ Open the Q&A site **[sdtm.bojiang.org](https://sdtm.bojiang.org)** and ask in an
 
 ### Use the hosted instance (no setup)
 
-The ChatGPT GPT and Gemini Gem instances were withdrawn when those platforms retired GPTs (2026-12-11) and replaced Gems with skills. The Gemini Notebook (formerly NotebookLM) instance remains, built from the v1.4 bundle (knowledge base as of 2026-05-22); a Google sign-in is required.
+The ChatGPT GPT and Gemini Gem instances were withdrawn ahead of the scheduled retirement of GPTs (2026-12-11) and the replacement of Gems with skills. The Gemini Notebook (formerly NotebookLM) instance remains, built from the v1.4 bundle (knowledge base as of 2026-05-22); a Google sign-in is required.
 
 | Platform | Direct link |
 |----------|-------------|
