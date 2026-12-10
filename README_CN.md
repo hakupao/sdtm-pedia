@@ -34,7 +34,7 @@ CDISC SDTM 官方文档篇幅浩繁且仅有英文版本。**SDTM Pedia** 将其
 | 组成部分 | 说明 | 访问方式 |
 |---|---|---|
 | **sdtm-pedia**（本仓库） | 结构化知识库：**293 个 Markdown 内容文件**（另含 `INDEX.md` / `ROUTING.md` / `VARIABLE_INDEX.md` 3 个导航索引），覆盖 63 个域、受控术语、SDTM 模型及实施指南章节。内容经原文核验（PDF 内容原子级逐字对账覆盖率 99.02%，详见 [METHODOLOGY.md](METHODOLOGY.md)）。 | 知识库站 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**（主入口）· [`knowledge_base/`](knowledge_base/) |
-| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的可溯源问答：混合检索与知识图谱。支持以任意语言提问，以同一语言作答，并标注所引用的知识库文件。 | 问答站 **[sdtm.itms.work](https://sdtm.itms.work)** — 每日 10 次免费提问，亦可使用自有 API key；界面提供中文与英文 |
+| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的可溯源问答：混合检索与知识图谱。支持以任意语言提问，以同一语言作答，并标注所引用的知识库文件。 | 问答站 **[sdtm.itms.work](https://sdtm.itms.work)** — 每日 10 次免费提问，亦可使用自有 API key；界面提供中文、日文与英文 |
 
 知识库由普通文件构成，可直接阅读，也可供任意 AI 工具使用，无需向量数据库。问答站的回答由大模型生成，请以 CDISC 原文为准。本项目为个人开源项目，并非 CDISC 产品。
 
