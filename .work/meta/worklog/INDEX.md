@@ -13,7 +13,7 @@
 | `_meta.md` | 恢复指引 + 项目参数 + 执行阶段总览 | 206 | (元数据) | 仅在阶段总览变化时改 |
 | `historical_2026_04.md` | Phase 0-4 + Phase 5 + Phase 6.5 + Phase 7 design (frozen) | 1738 | 2026-04-28 | **不要 append**, frozen 历史 |
 | `phase06_deep_verification.md` | 06 字面级 PDF→KB 深审 (P1 close + P2 进行中) | 448 | 2026-05-05 | 06 round/batch close 时 append |
-| `phase07_website.md` | 07 公开发布版站点 (sdtm-pedia.pages.dev) | 40 | 2026-04-28 | 07 phase close 时 append (Phase 6/7/8/9/10/11 已 closed) |
+| `phase07_website.md` | 07 公开发布版站点 (sdtm.bojiangz.com / sdtm-pedia.pages.dev) | 59 | 2026-12-10 | 07 phase close 时 append (Phase 6-11 closed; 2026-12-10 落地页改版未推送) |
 | `phase_07_release.md` | 07 Release v1.0 + v1.1 (公司发布版 release/) | (new) | 2026-05-15 | release cut 时 append |
 | `phase_jp_delivery.md` | docs/jp/ iTMS 様 納品 (Chain J) | 98 | 2026-06-15 | **FROZEN** — 线 CLOSED 冻结, 不再 append |
 | `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | (new) | 2026-11-26 | T 阶段 close 时 append |

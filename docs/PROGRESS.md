@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-11-28 (Tier B 内容补修完成, 标签 `kb-2026.11.28`)
+> 最后更新: 2026-12-10 (07 Website 落地页改版, 分支 `hakupao/sdtm-pedia-web-task`, 未推送)
 
 ---
 
@@ -18,7 +18,7 @@
 | **Phase 6.5** AI 平台部署 | ⏸ CLOSED 冻结 | 多平台部署线收口 2026-06-15 (用户决策, 以后不再更新); 终态 = Release v1.4 (tag `v1.4-company-release`) + 4 平台 signed-off + Gemini MAINTAINED_NO_SANITY_TEST | — (v1.5 候选全部放弃; 历史只读 releases/ + archive/ai_platforms/retrospectives/) |
 | **Phase 7** RAG + KG | ↗ 已拆仓 | 独立公开仓 `hakupao/sdtm-rag` | — |
 | **06 旁枝** Deep Verification | ✅ 完成 | P1-P7 全 PASS ★★ (coverage 99.02%, Issues 5-16 repaired, P7 content error 3.3%, RETROSPECTIVE.md 归档) | `archive/deep_verification/RETROSPECTIVE.md` |
-| **07 旁枝** Website | ✅ 完成 | Phase 6/7/8/9/10/11 全 closed; prod sdtm-pedia.pages.dev | — |
+| **07 旁枝** Website | 🟢 改版待验收 | Phase 6-11 closed; 2026-12-10 落地页按方案 A 改版 (作品展示 + 63 域 + 评测 + 作者; 四平台降为 `/platforms/`), 主域 sdtm.bojiangz.com; 在分支 `hakupao/sdtm-pedia-web-task` 本地提交, **未推送** | 等主人看效果 → 合入 main (Pages 自动部署); 汇报 `web/qa/redesign-2026-12/REPORT.md` |
 | **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 说 "KB 更新" (钉 `kb-2026.11.28`); 待主人 (不挡): M-11 追认; 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
@@ -45,7 +45,7 @@ RAG 问答服务已拆到独立的公开仓 [hakupao/sdtm-rag](https://github.co
 | 06 累计 pdf_atoms | 12487 | P1 CLOSURE (2026-04-29) |
 | Phase 6.5 Claude v2.6 | 24/24 A/B PASS, 0 衰减, capacity 77% | `archive/ai_platforms/claude_projects/dev/test_results.md` |
 | Phase 6.5 NotebookLM smoke v4 R1 | 15/17 strict PASS (88.2%) | `archive/ai_platforms/notebooklm/dev/evidence/smoke_v4_results.md` |
-| 07 Website prod | sdtm-pedia.pages.dev | Phase 7 closed |
+| 07 Website prod | sdtm.bojiangz.com (同一构建也在 sdtm-pedia.pages.dev) | 主域 2026-12-10 定 |
 ---
 
 ## 详细子板

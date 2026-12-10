@@ -51,3 +51,12 @@
 - build 46 页不变; vitest 57/57; e2e 两次全量: 9/10 与 8/10 — smoke.spec.ts:49 (期望 "既知の制約", 实为 "既知の制限事項") 在干净 HEAD 上同样失败, 既有; search.spec.ts:8 时过时不过 (单跑通过), 不稳定
 - e2e 跑法: 本机 `npx playwright install` 两次卡在解压, 改用临时配置 `use.channel: 'chrome'` (系统 Chrome) 跑 `npx playwright test -c <临时配置>`
 - 未 push (等主人确认)
+
+## 2026-12-10 — 落地页改版 (作品展示, 方案 A) 完成, 未推送
+- 依据: sdtm-rag `.work/11_showcase_redesign/` (proposal / inventory / mockups); 主人定: 方案 A、主推 sdtm.bojiangz.com、四平台降子页保留下载、作者 Bojiang Zhang (bojiang.org / GitHub hakupao)
+- 分支 `hakupao/sdtm-pedia-web-task`, 本地提交 `94ad366` `c34a856` `ef17cae` `85b4c41` `2aa3630` + 本条文档提交; **未 push / 未合并 / 未部署, 等主人看效果**
+- 内容: 新落地页 (`web/src/components/astro/Landing.astro`, 三语文案 `web/src/i18n/landing.ts`, 数字 `web/src/data/showcase.ts`, 63 域 `domains.json`, 作者 `author.ts`); 四平台 → `/[lang]/platforms/`; 全站换 A 配色 (含深色); 删 6 个 fontsource 包 (dist 70M → 2.7M); OG 图 / favicon 重做; `site:` = https://sdtm.bojiangz.com (canonical / sitemap / robots / og 随之)
+- 审阅 (规则 D): code-reviewer COMMENT (2H/6M/11L, 已修 2H 5M + LOW) → verifier APPROVE (2 处小问题已修)
+- 实测: build 49 页 (原 46 + platforms×3); vitest 60/60; e2e 14/14 (系统 Chrome 临时配置 `use.channel: 'chrome'`); 导航 1000–1920 × 三语 × 4 字号档 108 组无横向溢出; `tools/check_links.py` live docs 42 (= 基线)
+- 复跑: `cd web && npm ci && npm run build && npx vitest run`; 截图 `PW_CHANNEL=chrome node qa/redesign-2026-12/shots.mjs qa/redesign-2026-12 /zh/,/en/,/ja/` (需先 `npx astro preview --port 4321`)
+- 汇报与待拍板: `web/qa/redesign-2026-12/REPORT.md`; 交接 `.work/meta/website_redesign_handoff_2026-12-10.md`

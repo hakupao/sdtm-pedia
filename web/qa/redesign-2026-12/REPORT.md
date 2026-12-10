@@ -99,8 +99,8 @@
 
 ## 8. 需要主人拍板 / 本回合没做
 
-1. **`web/astro.config.mjs` 的 `site:` 仍是 `https://sdtm-pedia.pages.dev`**, 它决定 canonical 地址和 sitemap 用哪个域名。主推入口定为 sdtm.bojiangz.com 后, 要不要改成这个?
-2. **示例卡片的最终说法**: 现在标注为「据真实回答整理 + 来源为示意」。等问答站的来源列表改版上线后, 可以换成逐字摘取的原文。
-3. **本回合只改 `web/`**, 所以 worklog、`docs/PROGRESS.md`、`CLAUDE.md` (里面写的生产地址还是 pages.dev) 都没有更新, 合并时请一起走「网站更新」流程。
+1. ~~`site:` 用哪个域名~~ → 已定 (2026-12-10 补充回合, 提交 `2aa3630`): `site:` = `https://sdtm.bojiangz.com`, canonical / og:url / og:image / sitemap / robots.txt 都随之改为该域名。
+2. **示例卡片的最终说法**: 已按推荐定为「据真实回答整理 + 来源为示意」。等问答站的来源列表改版上线后, 可以换成逐字摘取的原文。
+3. ~~worklog / PROGRESS / CLAUDE.md~~ → 已补记 (补充回合); 交接见 `.work/meta/website_redesign_handoff_2026-12-10.md`。合并时走「网站更新」流程。
 4. **问答站配色**: `global.css` 里只写了「问答站将采用同一套数值」, 问答站本身还没改。
 5. **e2e 用的是系统 Chrome**: Playwright 自带的 Chromium 在本机下载卡住, 我中途停掉了; 缓存目录里留了一个不完整的 `chromium-1217`, 下次 `npx playwright install chromium` 会重新下载。e2e 是用一个临时配置跑的 (继承 `playwright.config.ts`, 加 `use.channel='chrome'`, 用完已删)。CI 上用默认配置即可。

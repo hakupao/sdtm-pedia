@@ -41,7 +41,7 @@ Then summarize to the user: current status, open issues, and suggested next step
   (annotated, 同日多次加 `.N`) 并 push → 提醒用户到 sdtm-rag 仓说「KB 更新」, submodule 钉到该 tag
 - **「网站更新」** — 改 `web/` 或 `releases/v1.4/` → `cd web && npm ci && npm run build`
   (页数不应无故变化) → commit + push → 确认 Cloudflare Pages 部署成功、
-  https://sdtm-pedia.pages.dev/ 正常
+  https://sdtm.bojiangz.com/ 正常
 - **「收尾」/「wrap up」/「提交收尾」** — 见下方 Session Wrap-up
 
 ## Change Chains
@@ -56,7 +56,8 @@ Full chain definitions are in `.work/MANIFEST.md`.
 | Knowledge base (产品本体) | `knowledge_base/` |
 | Source files (PDF/xlsx, gitignored) | `source/` |
 | 发布包 v1.0-v1.4 (冻结; web 读 v1.4) | `releases/v1.{0-4}/` |
-| Web 站点 (Astro; prod sdtm-pedia.pages.dev) | `web/` |
+| Web 站点 (Astro; prod sdtm.bojiangz.com, 亦 sdtm-pedia.pages.dev) | `web/` |
+| Web 落地页数据 (数字查法 / 63 域 / 作者) | `web/src/data/{showcase.ts,domains.json,author.ts}` |
 | 构建 / 校验工具 | `tools/build_release.sh`, `tools/check_links.py` |
 | 新旧路径对照 (2026-11-25 重组) | `docs/PATH_MAP.md` |
 | 已收口工作线 (只读) | `archive/` (deep_verification / ai_platforms / jp_delivery / legacy) |
