@@ -44,6 +44,8 @@ Copy the `sdtm-pedia/` folder to `~/.claude/skills/` (available in all projects)
 
 If Claude does not invoke the skill, check that code execution is on and the skill's switch is on, and mention SDTM explicitly in the question.
 
+The answer language can follow the personal preferences in your Claude account settings: if those preferences ask for a particular language, Claude may answer in it even when you ask in another language.
+
 ## Team Sharing
 
 - **Team / Enterprise**: you can share skills you created with specific colleagues (sharing with groups is Enterprise only) or publish them to the organization (Publish to org).

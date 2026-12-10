@@ -16,3 +16,13 @@
 - 解冻记录: PROGRESS / AGENT_GUIDE / MANIFEST / CLAUDE.md 冻结线 / archive/ai_platforms/README.md。
 - 审阅: 规则 A 15 条 14 CONFIRMED + 1 PARTLY; R1 (critic) PASS-WITH-FIXES 4 MAJOR / 8 MINOR 全修; R2 (verifier) PASS。
 - 测试: vitest 65/65; build 52 页; e2e 31/31 (系统 Chrome 临时配置); check_links live docs 42。复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md`。
+
+## 2026-12-10 (续) — 按主人账号实测回改教程 + rebase 到 main
+
+- 协调方用 Chrome 在主人账号代测 (`.work/13_platforms_refresh/TEST_RESULTS_2026-12-10.md`): B (Claude Projects) / C1-C4 (ChatGPT) / D1-D4 (Gemini Skills) / E1 (Notebook 旧链接) 通过; A (claude.ai 封禁自动化) / C5 / D5 / E2-E4 未测。
+- 教程三语回改: Gemini 调用 `/`→`@`、可选文件夹或多选 5 个文件 (删 zip 写法)、创建后等几秒出现在「已安装」、说明段补 4 题冒烟结果;
+  ChatGPT 指令编辑后点 Save、来源标签上传; Claude Projects 无 coordinator 开关、知识区现名 Context (Add → Upload from device)、.md 可直传;
+  Claude Projects / Skills 加「回答语言受账号个人偏好影响」; Notebook 旧链接跳 notebook.google.com 的实测说明。
+- OWNER_CHECKLIST 对应条目标「已实测 2026-12-10」, 未测项保留并注明原因; C6 记主人决定 (不用共享链接)。
+- rebase 到 origin/main (d309d1a4): 冲突按 main 口径 + 本分支平台内容合并 (nav.guide 存档标签与 docs.archive.note 保留, 去掉「已冻结」句并指向「多平台部署」; PROGRESS 07/11/12 用 main 行 + 13 行; CLAUDE.md 用 main 的 KB 更新流程 + releases/v1.5; REFERENCE 用 main 的问答行)。
+- 测试: build 52 页; vitest 65/65; e2e 31/31 (系统 Chrome 临时配置); check_links live docs 42。

@@ -2,7 +2,7 @@
 
 本指南面向需要在 Gemini Notebook 中自行部署 SDTM Pedia 的管理员。部署方式为：新建一个 notebook，加入 42 个来源文件，并用自定义聊天设置写入指令。
 
-> **平台变更**：NotebookLM 已于 2026-07-16 更名为 **Gemini Notebook**，仍是独立产品；Google 在 Workspace 更新公告中说明，原有的共享 notebook 和链接会自动重定向。部署步骤与 v1.4 基本相同，主要变化是名称，以及免费版即可容纳本包。
+> **平台变更**：NotebookLM 已于 2026-07-16 更名为 **Gemini Notebook**，仍是独立产品；Google 在 Workspace 更新公告中说明，原有的共享 notebook 和链接会自动重定向（2026-12-10 实测：`notebooklm.google.com/notebook/…` 旧链接会跳转到 `notebook.google.com/notebook/…` 的同一 notebook）。部署步骤与 v1.4 基本相同，主要变化是名称，以及免费版即可容纳本包。
 >
 > **知识库版本**：本包的来源文件随 v1.4 生成，对应 2026-05-22 版知识库，尚未包含 2026-11-28 知识库补修（`kb-2026.11.28`，共修订 194 个文件）。需要最新内容时，请使用 Claude Skills 部署包。
 

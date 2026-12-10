@@ -25,11 +25,11 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 
 ## Deployment Steps
 
-1. Open the Gemini web app (gemini.google.com), click **Customize** in the left sidebar, then click **Skills** at the top of the page.
-2. Click **Create** and choose **Upload**.
-3. Select the `sdtm-pedia` folder from this bundle (or a `.zip` file of that folder). `SKILL.md` must be in the root of the selected folder; do not rename the folder or the files.
-4. Confirm that the skill appears as `sdtm-pedia` and is active.
-5. Start a chat, type `/` (or `@` if you have the updated shortcut), select `sdtm-pedia`, and ask your question. Gemini may also use active skills automatically. Ask the questions in Basic Verification below.
+1. Open the Gemini web app (gemini.google.com), click **Customize** in the left sidebar, then click the **Skills** tab at the top of the page.
+2. Click **Create ▾** and choose **Upload**.
+3. In the upload dialog, select the `sdtm-pedia` folder from this bundle, or open that folder and select all 5 files at once (`SKILL.md` plus the 4 reference files). `SKILL.md` must be at the root of what you select; do not rename the folder or the files.
+4. The name, description and instructions are read from `SKILL.md`. Confirm that the name shows `sdtm-pedia` and that the attachments list 5 files, then click **Create**. It takes a few seconds before the skill appears under **Installed**.
+5. Start a chat and type `@` (Gemini has replaced `/` with `@` for skills), for example `@sdtm`, select `sdtm-pedia`, and ask your question. Gemini may also use installed skills automatically. Ask the questions in Basic Verification below.
 
 ## Basic Verification
 
@@ -37,7 +37,7 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 - Ask when to use the `LB`, `MB` and `IS` domains. The answer should distinguish them.
 - Ask about a variable that does not exist, such as `AESEVGR`. The answer should state that it is not a standard variable rather than invent attributes.
 
-Note: this bundle does not include the full controlled terminology values; for specific term values, the answer directs you to the NCI EVS Browser. This platform has had no regression testing since v1.4, and Google does not document how a skill reads its reference files, so please verify the deployment yourself.
+Note: this bundle does not include the full controlled terminology values; for specific term values, the answer directs you to the NCI EVS Browser. This platform has had no 17-question regression test since v1.4. On 2026-12-10 the bundle was deployed with a personal account following this guide and given a 4-question smoke test (the three questions above plus one AE example question): the answers were correct and quoted details from the examples in `03_domains_examples.md`. Google does not document how a skill reads its reference files, so please verify the deployment yourself.
 
 ## Team Sharing
 

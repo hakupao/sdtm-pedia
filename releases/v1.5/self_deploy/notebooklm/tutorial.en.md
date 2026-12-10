@@ -2,7 +2,7 @@
 
 This guide is for administrators who deploy SDTM Pedia in Gemini Notebook themselves. You create a notebook, add 42 source files, and set the instructions through the custom chat configuration.
 
-> **Platform change**: NotebookLM was renamed **Gemini Notebook** on 2026-07-16 and remains a standalone product; Google's Workspace update notes that existing shared notebooks and links redirect automatically. The deployment steps are largely the same as in v1.4. The main changes are the name and the fact that the free plan can hold this bundle.
+> **Platform change**: NotebookLM was renamed **Gemini Notebook** on 2026-07-16 and remains a standalone product; Google's Workspace update notes that existing shared notebooks and links redirect automatically (tested on 2026-12-10: an old `notebooklm.google.com/notebook/…` link opens the same notebook at `notebook.google.com/notebook/…`). The deployment steps are largely the same as in v1.4. The main changes are the name and the fact that the free plan can hold this bundle.
 >
 > **Knowledge base version**: the source files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, use the Claude Skills bundle.
 

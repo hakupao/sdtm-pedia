@@ -44,6 +44,8 @@
 
 如 Claude 未调用 skill，请确认代码执行已开启、skill 开关为开启状态，并在提问中写明 SDTM。
 
+回答语言可能受 Claude 账号个人偏好设置影响：如个人偏好要求用某种语言作答，用其他语言提问时也可能按该语言回答。
+
 ## 团队共享
 
 - **Team / Enterprise**：可将自己创建的 skill 共享给指定同事（按群组共享仅限 Enterprise），或发布到组织（Publish to org）。

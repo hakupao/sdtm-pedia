@@ -28,8 +28,8 @@
 
 1. 在 ChatGPT 网页版左侧边栏，将鼠标移到 **Projects** 上，点击 **+**（New project）。
 2. 输入项目名称，例如 `SDTM Pedia - Internal Reference`，点击 **Create project**。
-3. 在项目右上角点击 **•••**，选择 **Project settings**，将 `system_prompt.md` 的全部内容粘贴到 **Instructions** 字段并保存。
-4. 在项目页面点击 **Add files**，上传 `uploads/` 下的全部 9 个文件。文件名请保持不变，指令中按文件名引用各文件。
+3. 在项目右上角点击 **•••**，选择 **Project settings**（中文界面为「项目设置」），将 `system_prompt.md` 的全部内容粘贴到 **Instructions**（「指令」）字段。编辑后才会出现 **Save**（「保存」）按钮，请点击保存。
+4. 在项目页面打开 **Sources**（「来源」）标签，点击 **Add sources**（「添加来源」）并选择上传，一次选中 `uploads/` 下的全部 9 个文件。文件名请保持不变，指令中按文件名引用各文件。
 5. 在项目内新建对话，按下方「基础验证」提问，确认回答正常。
 
 ## 基础验证

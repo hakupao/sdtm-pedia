@@ -20,14 +20,14 @@ This guide is for administrators who deploy SDTM Pedia in Claude themselves. The
 | --- | --- |
 | Project files up to 30 MB each | Largest file about 1.0 MB |
 | No limit on file count, but content must fit the context window; RAG activates automatically near the limit and expands capacity by up to about 10 times | 19 files, about 1.28 million tokens (estimated); relies on RAG |
-| The official file-type list does not include `.md` | `.md` uploads worked in April 2026; if an upload is rejected, rename the extension to `.txt` and upload again |
+| The official file-type list does not include `.md` | Tested on 2026-12-10: `.md` files upload directly (all 19 in one go); if an upload is rejected, rename the extension to `.txt` and upload again |
 
 ## Deployment Steps
 
-1. Open Claude, go to Projects and create a new project. If the creation screen shows a **Project coordinator** switch, turn it off to create a classic project.
+1. Open Claude, go to Projects and create a new project (claude.ai/projects/create). In a test on 2026-12-10 the creation screen had only the name and goal fields and no **Project coordinator** switch, and the result was a classic project. If your screen does show that switch, turn it off.
 2. Enter a project name such as `SDTM Pedia - Internal Reference` and create the project.
-3. Open the project instructions, paste the full contents of `system_prompt.md`, and save.
-4. In the project knowledge area, click **+** and upload all 19 files from `uploads/`. Keep the file names unchanged; the instructions refer to the files by name.
+3. In the project's right-hand panel, click **Add** next to **Instructions**, paste the full contents of `system_prompt.md`, and click **Save instructions**.
+4. In the same panel, click **Add** next to **Context** (the current name of the project knowledge area), choose **Upload from device**, and select all 19 files from `uploads/` at once. The panel should then show "Context · 19 files". Keep the file names unchanged; the instructions refer to the files by name.
 5. Start a conversation in the project and ask the questions in Basic Verification below.
 
 ## Basic Verification
@@ -37,6 +37,8 @@ This guide is for administrators who deploy SDTM Pedia in Claude themselves. The
 - Ask about a variable that does not exist, such as `AESEVGR`. The answer should state that it is not a standard variable rather than invent attributes.
 
 If answers are clearly off, check that the instructions were pasted in full, that all 19 files were uploaded, and that the project was not created on the new version.
+
+The answer language can follow the personal preferences in your Claude account settings: if those preferences ask for a particular language, Claude may answer in it even when you ask in another language.
 
 ## Team Sharing
 

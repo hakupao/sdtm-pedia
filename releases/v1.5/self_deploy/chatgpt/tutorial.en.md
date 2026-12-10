@@ -28,8 +28,8 @@ This guide is for administrators who deploy SDTM Pedia in ChatGPT themselves. Th
 
 1. In the ChatGPT web app, hover over **Projects** in the left sidebar and click **+** (New project).
 2. Enter a project name such as `SDTM Pedia - Internal Reference` and click **Create project**.
-3. Click **•••** in the upper-right corner of the project, choose **Project settings**, paste the full contents of `system_prompt.md` into the **Instructions** field, and save.
-4. On the project page, click **Add files** and upload all 9 files from `uploads/`. Keep the file names unchanged; the instructions refer to the files by name.
+3. Click **•••** in the upper-right corner of the project, choose **Project settings**, and paste the full contents of `system_prompt.md` into the **Instructions** field. A **Save** button appears only after you edit the field; click it.
+4. On the project page, open the **Sources** tab, click **Add sources**, choose upload, and select all 9 files from `uploads/` at once. Keep the file names unchanged; the instructions refer to the files by name.
 5. Start a conversation in the project and ask the questions in Basic Verification below.
 
 ## Basic Verification

@@ -1,11 +1,13 @@
 # 需主人实测 / 操作清单 (v1.5 多平台部署刷新)
 
-> 状态: 待主人执行 (2026-12-10 列出)
+> 状态: 部分已实测 (2026-12-10 协调方用 Chrome 在主人账号代测, 结果见 `TEST_RESULTS_2026-12-10.md`; 教程已按结果回改); A / C5 / D5 / E2-E4 / F 仍待主人
 > 原因: 以下步骤需要登录主人的平台账号或 GitHub, 代理无法实测。教程按 2026-12-10 官方说明编写, 实际界面以账号所见为准;
 > 发现不一致时记在本文件对应条目下, 再回改 `releases/v1.5/self_deploy/<平台>/tutorial.*.md`。
 > 文件位置: 部署资料在 `releases/v1.5/self_deploy/`, 打好的 ZIP 用 `bash tools/build_release.sh v1.5 --skip-jp` 生成到 `web/dist-bundles/`。
 
 ## A. Claude Skills (新增, 优先)
+
+> 2026-12-10 未测: claude.ai 的 Settings / Customize / Plugins 页对浏览器自动化封禁, A1-A7 需主人本人操作。
 
 > 顺序提示: Claude Skills 教程指向发布页的 `sdtm-pedia-skill_v1.5.zip`, 该文件在 F1 之后才存在; 实测 A 时用本地 `web/dist-bundles/` 里的同名 ZIP。
 
@@ -23,37 +25,37 @@
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
-| B1 | claude.ai 付费账号 | Projects > 新建; 看创建界面是否有 **Project coordinator** 开关 | 有则关闭后创建的是经典版 (有项目知识区); 无则记录界面 |
-| B2 | 同上 | 项目知识区 + 上传 `releases/v1.5/self_deploy/claude/uploads/` 19 个 `.md` | 全部上传成功 (官方类型表未列 .md); 若被拒, 改 .txt 后成功 → 回改教程 |
-| B3 | 同上 | 粘贴 `system_prompt.md` 后问教程「基础验证」三题 | 回答正常, 不存在的变量被指出 |
+| B1 | claude.ai 付费账号 | Projects > 新建; 看创建界面是否有 **Project coordinator** 开关 | **已实测 2026-12-10**: 创建页 (claude.ai/projects/create) 只有名称 + 目标两栏, **无** Project coordinator 开关; 建成后右栏为 Instructions / Context / Memory / Scheduled, 知识区现名 **Context** (Add → Upload from device) → 教程第 1、4 步已改 |
+| B2 | 同上 | 项目知识区 + 上传 `releases/v1.5/self_deploy/claude/uploads/` 19 个 `.md` | **已实测 2026-12-10**: 一次选 19 个 .md 全部接受, 显示「Context · 19 files」; .md 可直接上传, 不用改 .txt → 教程上限表已改 |
+| B3 | 同上 | 粘贴 `system_prompt.md` 后问教程「基础验证」三题 | **已实测 2026-12-10**: Instructions → Add 粘贴 (10,130 字符) → Save instructions; 日文问三题内容全对 (AESER Exp / C66742 / Y-N; LB/MB/IS 含 CP/MS/BE 边界; AESEVGR 指出不存在)。回答用了中文而非日文, 判为账号个人偏好影响 (同 A6) → 教程加「回答语言受账号个人偏好影响」(Claude Projects + Claude Skills) |
 
 ## C. ChatGPT Projects
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
-| C1 | ChatGPT Plus (或 Go / Pro) | 侧栏 Projects 悬停 > + > 名称 > Create project | 项目建成 |
-| C2 | 同上 | 项目右上 ••• > Project settings > Instructions, 粘贴 `releases/v1.5/self_deploy/chatgpt/system_prompt.md` (6,084 字符) | 能完整保存 (社区称上限 8,000 字符) |
-| C3 | 同上 | Add files, 一次选中 `uploads/` 9 个文件 | 9 个全部进入项目来源列表 |
-| C4 | 同上 | 问「基础验证」三题 | 回答正常 |
-| C5 | 同上 | Share > 链接设为 Anyone with a link, 用另一个账号打开链接 | 另一账号可加入并提问; 确认加入后能看到什么 (对话 / 文件 / 指令), 回改教程共享段 |
-| C6 | 主人决定 | 是否用 C5 的共享项目链接作为站点「在线试用」(Plus 最多 10 个协作者, 加入者可见项目内对话) | 决定后告知; 如采用, 改 `web/src/data/platforms.json` chatgpt.shareUrl |
+| C1 | ChatGPT Plus (或 Go / Pro) | 侧栏 Projects 悬停 > + > 名称 > Create project | **已实测 2026-12-10** (Business/Team 类工作空间账号): 中文界面侧栏「项目」+ → 名称 → 创建项目, 成功 |
+| C2 | 同上 | 项目右上 ••• > Project settings > Instructions, 粘贴 `releases/v1.5/self_deploy/chatgpt/system_prompt.md` (6,084 字符) | **已实测 2026-12-10**: 中文界面「项目设置」→「指令」, 6,084 字符完整保存 (重开核对首尾一致); **编辑后才出现「保存」按钮, 需点保存** → 教程第 3 步已改 |
+| C3 | 同上 | Add files, 一次选中 `uploads/` 9 个文件 | **已实测 2026-12-10**: 「来源」标签 → 添加来源 → 上传, 一次选 9 个全部进入来源列表 → 教程第 4 步已改 |
+| C4 | 同上 | 问「基础验证」三题 | **已实测 2026-12-10**: 三题全对 (AESER Exp / C66742 / Y-N; LB/MB/IS 引 IS Assumption 5/6; AESEVGR 给 AESEV/AETOXGR); 来源以 ChatGPT 引用标签显示文件名 |
+| C5 | 同上 | Share > 链接设为 Anyone with a link, 用另一个账号打开链接 | 另一账号可加入并提问; 确认加入后能看到什么 (对话 / 文件 / 指令), 回改教程共享段 (2026-12-10 未测: 无第二个账号) |
+| C6 | 主人决定 | 是否用 C5 的共享项目链接作为站点「在线试用」(Plus 最多 10 个协作者, 加入者可见项目内对话) | **已决定 2026-12-10**: 主人决定不用共享链接作在线试用, `shareUrl` 保持 null |
 
 ## D. Gemini Skills
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
-| D1 | 个人 Google 账号 (18+) | gemini.google.com > Customize > Skills > Create > Upload, 选文件夹 `releases/v1.5/self_deploy/gemini/sdtm-pedia/` | 上传成功, 名称 `sdtm-pedia`, 描述完整 (约 340 字符) |
-| D2 | 同上 | 若不能选文件夹, 把 `sdtm-pedia/` 压缩成 zip 再上传 | 上传成功 → 回改教程第 3 步写法 |
-| D3 | 同上 | 新对话输入 `/` (或 `@`) 选 sdtm-pedia, 问「基础验证」三题 | 回答引用参考文件内容; 记录 skill 是否读全 4 个文件 (例如问 03_domains_examples 中的示例) |
-| D4 | 同上 | 账号是免费还是付费 | 记录, 用于回改「账号」行 (官方未区分) |
-| D5 | 同上 | 共享: 按邮箱给另一账号 Viewer | 对方能用; Drive 中出现 skill 副本 |
+| D1 | 个人 Google 账号 (18+) | gemini.google.com > Customize > Skills > Create > Upload, 选文件夹 `releases/v1.5/self_deploy/gemini/sdtm-pedia/` | **已实测 2026-12-10** (个人账号, Gemini 显示 Pro): 中文界面路径「自定义 → 技能 → 创建 ▾ → 上传」; 对话框可拖放或选择**文件或文件夹** (PDF/CSV/PY/TXT/MD), 要求主文件夹含 SKILL.md、名称 kebab-case。一次多选 5 个文件上传成功 (文件夹方式未测), 名称 / 说明 / 指令自动从 SKILL.md 读入; 点「创建」后需等几秒才出现在「已安装」 → 教程第 1-4 步已改 |
+| D2 | 同上 | 若不能选文件夹, 把 `sdtm-pedia/` 压缩成 zip 再上传 | **已实测 2026-12-10**: 不需要 zip, 可直接多选文件 → 教程第 3 步改为「选文件夹或多选 5 个文件」, 删去 zip 写法 |
+| D3 | 同上 | 新对话输入 `/` (或 `@`) 选 sdtm-pedia, 问「基础验证」三题 | **已实测 2026-12-10**: 调用方式已从「/」改为「**@**」(输入框提示「/ 现已改为 @」), 输入 @sdtm 选中; 四题全对, AE Example 1 讲出 3 条记录 / AEMODIFY / AEENRF, 说明读到 03_domains_examples.md → 教程第 5 步改为 @, 说明段补冒烟验证结果 |
+| D4 | 同上 | 账号是免费还是付费 | **已实测 2026-12-10**: 测试账号为付费 (Pro); 免费账号未测, 「账号」行保持「官方未区分」 |
+| D5 | 同上 | 共享: 按邮箱给另一账号 Viewer | 对方能用; Drive 中出现 skill 副本 (2026-12-10 未测: 无第二个账号) |
 
 ## E. Gemini Notebook (原 NotebookLM)
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
-| E1 | 任意浏览器 (不登录也可) | 打开站点保留的试用链接 `https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060` | 跳转到 Gemini Notebook 的同一 notebook, 登录后可提问; **若失效, 删除 `web/src/data/platforms.json` notebooklm.shareUrl** |
-| E2 | 免费 Google 账号 | notebook.google.com 新建 notebook, Add sources 上传 42 个来源 (不含 MANIFEST.md) | 42 个全部处理完成 (免费档 50 上限) |
+| E1 | 任意浏览器 (不登录也可) | 打开站点保留的试用链接 `https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060` | **已实测 2026-12-10** (主人账号已登录): 旧链接自动跳转到 `https://notebook.google.com/notebook/2cebc5cb-…`, 同一 notebook (SDTM Knowledge Base, 43 个来源) 正常打开 → shareUrl 保留, 教程平台变更段补实测说明; **未登录访客的可见性未测** |
+| E2 | 免费 Google 账号 | notebook.google.com 新建 notebook, Add sources 上传 42 个来源 (不含 MANIFEST.md) | 42 个全部处理完成 (免费档 50 上限) (2026-12-10 未测: 上传需系统文件选择框, 自动化无法操作) |
 | E3 | 同上 | Chat > Configure Chat > Custom, 粘贴 `instructions.md` (8,098 字符) | 能完整保存 |
 | E4 | 同上 | 「基础验证」三题 | 回答带来源引用 |
 
@@ -65,3 +67,9 @@
 | F2 | 本仓 | 把 `web/src/data/downloads.json` 的 `"published": false` 改为 `true`, 提交并「网站更新」 | 平台页下载区出现 6 个下载链接, 均可下载 |
 | F3 | 本仓 | 是否打 tag (例如 `v1.5-company-release`) | 主人决定 |
 | F4 | 浏览器 | https://sdtm.bojiangz.com/zh/platforms/ 及 en / ja | 五张卡片、横幅、对比表与本地截图一致 |
+
+## 2026-12-10 实测留在主人账号里的测试项 (可按需删除)
+
+- ChatGPT: 项目「SDTM Pedia v1.5 test」(9 个文件、1 段对话)
+- Gemini: 技能「sdtm-pedia」(已安装)、对话「SDTMIG 基础问答」
+- Claude: 项目「SDTM Pedia v1.5 test」(19 个文件、指令、1 段对话)
