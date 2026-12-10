@@ -223,6 +223,8 @@ body {
 .p-table td { padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-mute); }
 .p-table tr:last-child td { border-bottom: 0; }
 .p-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.p-table tbody th { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); font-weight: 600; font-size: 14.5px; white-space: nowrap; background: none; }
+.p-table tr:last-child th { border-bottom: 0; }
 .p-table td.win { color: var(--accent); font-weight: 600; }
 .p-table td.win::before { content: '★ '; font-size: 12px; }
 @media (max-width: 480px) { .sub-hero h1 { font-size: 30px; } .p-sec { padding: 44px 0; } .p-sec-h h2 { font-size: 23px; } }

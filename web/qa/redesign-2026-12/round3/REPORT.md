@@ -31,7 +31,7 @@
 | 首轮总分、逐题结果 | `sed -n 1053,1092p archive/ai_platforms/SMOKE_V4.md` |
 | Gemini 复测 16/17、分项 9.5 / 3 / 3.5 | `sed -n 9,20p archive/ai_platforms/retrospectives/R2_RETROSPECTIVE.md` |
 | 复测指令针对错误前提题 | `sed -n 145,192p archive/ai_platforms/gemini_gems/dev/archive/drafts/v6_draft/system_prompt_v6.md` |
-| 测试时可联网 | `sed -n 109,112p archive/ai_platforms/SMOKE_V4.md` |
+| 测试时可联网 | `sed -n 109,112p archive/ai_platforms/SMOKE_V4.md; sed -n 874p archive/ai_platforms/SMOKE_V4.md; sed -n 1142,1146p archive/ai_platforms/SMOKE_V4.md` |
 | v1.4 复查 | `sed -n 10,18p .work/07_release_v1_4/b1_sanity/b1_UI_aggregate.md` |
 | Gemini 停测、复查后重建未复查 | `python3 -c "import json;d=json.load(open('releases/v1.4/BUILD_MANIFEST.json'));print(d['platforms']['gemini']['sanity_status']);print(d['verification']['phase_q_s2_post_rebuild_recheck'])"` |
 | 文件数 / 体积 | `for p in claude chatgpt gemini notebooklm; do ls releases/v1.4/self_deploy/$p/uploads \| grep -v MANIFEST \| wc -l; done; python3 -c "import json;d=json.load(open('releases/v1.4/BUILD_MANIFEST.json'));print({k:v['size_approx'] for k,v in d['platforms'].items()})"` |
@@ -44,7 +44,7 @@
 - 平台卡片：测试集得分（含进度条、复测标记）+ 部署资料。
 - `compare-dimensions.json`：得分、复查、部署资料改为数字；删「文件数上限」；更正联网、最弱场景、来源边界；比较预览 4 行改为 最强场景 / 得分 / 部署资料 / 来源边界。
 - `.p-table-wrap` 加 `position: relative`（表内隐藏文字曾撑出手机页面宽度，e2e 抓到）。
-- 问答站地址：全仓 `sdtm.itms.work` → `sdtm.bojiang.org`（提交 70ab3ee）。
+- 问答站地址：全仓旧公司域名 → `sdtm.bojiang.org`，全仓 git grep 查无旧域名（提交 70ab3ee）。
 
 ## 5. 验证（`cd web`）
 
@@ -59,6 +59,7 @@
 文件名 `{zh,en,ja}_{platforms,compare}_{desktop,mobile}_{light,dark}_{cards,metrics,full}.jpg`，共 60 张，无横向溢出。
 整页图（`_full`）中吸顶导航会压在页面中段，是整页截图方式所致，视口图正常。
 
-## 7. 独立审阅
+## 7. 独立审阅（规则 D）
 
-见第 4 节之后的提交说明与 worker 汇报。
+1. `oh-my-claudecode:critic`（opus）：ITERATE。数字三语全部核对一致；要求披露 Gemini 复测指令针对错误前提题（H1）、NotebookLM 失分原因、测试时可联网、Gemini v1.4 复查 3/4、比较表按 v1.0 原文更正、ja 用「デプロイ」及若干无障碍项。已全部修改（8cbdc3d）。
+2. `oh-my-claudecode:verifier`（opus）：PASS WITH NITS（建议 APPROVE），0 阻断项。按其意见又修了：说明第 2 条措辞（错误前提一行四家持平，均不标最高）、比较表与预览表的行标题改为 `th scope=row` 并给 ★ 加屏幕阅读器文字、体积注明为约数、本报告来源命令补行号、手机上分项表行标题列变窄、重复 CSS 合并。

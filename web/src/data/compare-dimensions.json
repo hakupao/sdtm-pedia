@@ -94,11 +94,7 @@
         "ja": "4/4"
       }
     },
-    "winners": [
-      "claude",
-      "chatgpt",
-      "notebooklm"
-    ]
+    "winners": []
   },
   {
     "key": "footprint",

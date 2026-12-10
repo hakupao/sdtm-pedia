@@ -3,6 +3,7 @@ import { useState } from 'react';
 import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { Icon } from './Icon';
+import { METRICS } from '../../i18n/metrics';
 
 interface Dim {
   key: string;
@@ -39,7 +40,7 @@ export function CompareFilter({ dims, lang }: Props) {
         <table className="p-table">
           <thead>
             <tr>
-              <th>{t['table.dimension']}</th>
+              <th scope="col">{t['table.dimension']}</th>
               {platforms.map((p) => (
                 <th key={p.key}>{NAMES[p.key] ?? p.name}</th>
               ))}
@@ -48,10 +49,11 @@ export function CompareFilter({ dims, lang }: Props) {
           <tbody>
             {filtered.map((d) => (
               <tr key={d.key}>
-                <td>{d.label[lang]}</td>
+                <th scope="row">{d.label[lang]}</th>
                 {platforms.map((p) => (
                   <td key={p.key} className={d.winners.includes(p.key) ? 'win' : ''}>
                     {d.values[p.key][lang]}
+                    {d.winners.includes(p.key) && <span className="sr-only"> ({METRICS[lang].best})</span>}
                   </td>
                 ))}
               </tr>

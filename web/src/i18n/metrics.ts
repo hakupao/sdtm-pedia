@@ -50,10 +50,10 @@ export const METRICS: Record<Lang, MetricsCopy> = {
     cardBundle: '部署资料',
     notes: [
       '测试集：本项目自建的 17 题 SDTM 问答测试集；每题回答完全正确计 1 分，部分正确计 0.5 分，错误计 0 分。',
-      'Claude、ChatGPT、NotebookLM 为首轮成绩（2026-04-22）。Gemini 首轮得分为 12/17，其中 3 道错误前提题全部答错；修订后的指令针对这 3 道题加入了专门规则，2026-04-23 复测得分为 16/17。因此 Gemini 的复测结果并非独立测试，其错误前提识别得分不标示为最高。',
+      'Claude、ChatGPT、NotebookLM 为首轮成绩（2026-04-22）。Gemini 首轮得分为 12/17，其中 3 道错误前提题全部答错；修订后的指令针对这 3 道题加入了专门规则，2026-04-23 复测得分为 16/17。因此 Gemini 的复测结果并非独立测试；错误前提识别一行四个平台得分相同，均不标示最高。',
       '测试时 Claude、ChatGPT、Gemini 可使用联网检索和模型自身知识；NotebookLM 仅依据已上传资料作答，对资料范围以外的问题会说明无法回答，因此在 1 道核心问题和 2 道扩展主题上失分。',
       'v1.4（2026-05）重写了各平台指令，此后未重新进行 17 题全量测试，仅于 2026-05-20 做 4 题针对性复查；复查后资料包又重新生成过一次，未再复查。Gemini 复查得分为 3/4，其后指令再次调整，未再复测。',
-      '部署资料取自 v1.4 发布包。平台套餐、团队共享、联网与上传条件为部署时（2026-04 至 2026-05）的情况，请以各平台现行说明为准。',
+      '部署资料取自 v1.4 发布包，体积为四舍五入后的约数。平台套餐、团队共享、联网与上传条件为部署时（2026-04 至 2026-05）的情况，请以各平台现行说明为准。',
     ],
   },
   en: {
@@ -85,10 +85,10 @@ export const METRICS: Record<Lang, MetricsCopy> = {
     cardBundle: 'Deployed material',
     notes: [
       'Test set: the project’s own 17-question SDTM test set. A fully correct answer scores 1, a partly correct answer 0.5, and an incorrect answer 0.',
-      'Claude, ChatGPT and NotebookLM scores are from the first round (2026-04-22). Gemini scored 12/17 in the first round, answering all three false-premise questions incorrectly; its revised instructions added rules aimed at those three questions, and it scored 16/17 when re-tested on 2026-04-23. Gemini’s re-test is therefore not an independent result, and its false-premise score is not marked as a top score.',
+      'Claude, ChatGPT and NotebookLM scores are from the first round (2026-04-22). Gemini scored 12/17 in the first round, answering all three false-premise questions incorrectly; its revised instructions added rules aimed at those three questions, and it scored 16/17 when re-tested on 2026-04-23. Gemini’s re-test is therefore not an independent result. All four platforms score the same on false-premise detection, so no top score is marked in that row.',
       'During testing, Claude, ChatGPT and Gemini could use web search and the model’s own knowledge. NotebookLM answers only from the uploaded material and states when a question falls outside it, which cost it points on one core question and two extended topics.',
       'Release v1.4 (2026-05) rewrote the instructions for every platform. The full 17-question test was not repeated; a 4-question follow-up check was run on 2026-05-20, and the bundles were regenerated once more afterwards without a further check. Gemini scored 3/4 in that check; its instructions were then changed again and it was not re-tested.',
-      'Deployed material is taken from the v1.4 release bundles. Plan, team-sharing, web-access and upload conditions are as they stood at deployment (April–May 2026); consult each platform’s current documentation.',
+      'Deployed material is taken from the v1.4 release bundles; sizes are rounded approximations. Plan, team-sharing, web-access and upload conditions are as they stood at deployment (April–May 2026); consult each platform’s current documentation.',
     ],
   },
   ja: {
@@ -120,10 +120,10 @@ export const METRICS: Record<Lang, MetricsCopy> = {
     cardBundle: 'デプロイ資料',
     notes: [
       'テストセット：本プロジェクトで作成した 17 問の SDTM 質問セットです。回答が完全に正しい場合は 1 点、部分的に正しい場合は 0.5 点、誤りの場合は 0 点としています。',
-      'Claude、ChatGPT、NotebookLM は初回の得点です（2026-04-22）。Gemini は初回 12/17 で、誤った前提を含む 3 問はすべて誤答でした。改訂した指示文にはこの 3 問を対象とする規則を加えており、2026-04-23 の再テストで 16/17 となりました。したがって Gemini の再テスト結果は独立したテスト結果ではなく、誤った前提の検出の得点は最高点として表示していません。',
+      'Claude、ChatGPT、NotebookLM は初回の得点です（2026-04-22）。Gemini は初回 12/17 で、誤った前提を含む 3 問はすべて誤答でした。改訂した指示文にはこの 3 問を対象とする規則を加えており、2026-04-23 の再テストで 16/17 となりました。したがって Gemini の再テスト結果は独立したテスト結果ではありません。誤った前提の検出は 4 プラットフォームとも同点のため、最高点の表示はしていません。',
       'テスト時、Claude、ChatGPT、Gemini は Web 検索とモデル自身の知識を利用できました。NotebookLM はアップロード済みの資料のみに基づいて回答し、資料の範囲外の質問には回答できない旨を示すため、基本問題 1 問と発展テーマ 2 問で失点しています。',
       'v1.4（2026-05）で各プラットフォームの指示文を書き直しました。その後 17 問の全数テストは実施しておらず、2026-05-20 に 4 問の重点確認のみを行いました。確認後に資料パッケージを再生成しましたが、再確認は行っていません。Gemini はこの確認で 3/4 となり、その後指示文を再度変更したため、再テストは行っていません。',
-      'デプロイ資料は v1.4 リリースパッケージに基づきます。プランの条件、チーム共有、Web 検索、アップロード上限はデプロイ時（2026 年 4～5 月）の状況です。最新の条件は各プラットフォームの公式説明をご確認ください。',
+      'デプロイ資料は v1.4 リリースパッケージに基づき、サイズは四捨五入した概数です。プランの条件、チーム共有、Web 検索、アップロード上限はデプロイ時（2026 年 4～5 月）の状況です。最新の条件は各プラットフォームの公式説明をご確認ください。',
     ],
   },
 };

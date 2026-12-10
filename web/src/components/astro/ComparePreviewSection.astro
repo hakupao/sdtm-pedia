@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import dims from '../../data/compare-dimensions.json';
 import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
+import { METRICS } from '../../i18n/metrics';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getUIStrings(lang);
@@ -28,9 +29,9 @@ const previewDims = PREVIEW_KEYS
         <tbody>
           {previewDims.map((d) => (
             <tr>
-              <td>{d.label[lang]}</td>
+              <th scope="row">{d.label[lang]}</th>
               {platforms.map((p) => (
-                <td class={d.winners.includes(p.key) ? 'win' : ''}>{d.values[p.key as keyof typeof d.values][lang]}</td>
+                <td class={d.winners.includes(p.key) ? 'win' : ''}>{d.values[p.key as keyof typeof d.values][lang]}{d.winners.includes(p.key) && <span class="sr-only"> ({METRICS[lang].best})</span>}</td>
               ))}
             </tr>
           ))}
