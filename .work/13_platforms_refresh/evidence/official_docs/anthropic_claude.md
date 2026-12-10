@@ -1,4 +1,4 @@
-# Claude 官方文档复核 (web-fetch 代理报告原文, 2026-12-10)
+# Claude 官方文档复核 (web-fetch 代理报告摘录, 非逐字全文, 2026-12-10)
 
 页面 Updated 标签: 12512180 "Updated today"; 12512198 "October 30, 2026"; 9517075 "Updated today"; 9519177 "Updated this week"; 11473015 "October 30, 2026"; 8241126 "Updated yesterday"。
 docs.claude.com/.../agent-skills/overview 302 → platform.claude.com/docs/en/agents-and-tools/agent-skills/overview (+ best-practices)。

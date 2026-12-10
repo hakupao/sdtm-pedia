@@ -1,4 +1,4 @@
-# Google 官方文档复核 (web-fetch 代理报告原文, 2026-12-10)
+# Google 官方文档复核 (web-fetch 代理报告摘录, 非逐字全文, 2026-12-10)
 
 ## Gemini skills
 来源: [S1] support.google.com/gemini/answer/17094296 (Create & manage skills); [S2] 18560919 (Gems → skills); [S3] 17102773 (Write effective skills); [S4] 18977944 (Transfer skills)。S1/S3/S4 无日期标签。

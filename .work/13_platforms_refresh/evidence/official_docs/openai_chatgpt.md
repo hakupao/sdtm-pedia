@@ -1,4 +1,4 @@
-# ChatGPT 官方文档复核 (web-fetch 代理报告原文, 2026-12-10)
+# ChatGPT 官方文档复核 (web-fetch 代理报告摘录, 非逐字全文, 2026-12-10)
 
 页面: 10169521 Projects ("2 days ago"); 20001519 GPT 退役 FAQ ("7 days ago"); 8554407 GPTs ("8 hours ago"); 8555545 上传 ("5 days ago"); 20001256 Plugins ("5 days ago")。
 

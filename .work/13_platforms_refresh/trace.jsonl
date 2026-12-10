@@ -16,3 +16,5 @@
 {"ts":"2026-12-10T19:19:00+09:00","step":11,"event":"step_done","agent":"main","attempt":3,"verdict":"PASS","note":"vitest 65/65, build 52, e2e 31/31 (system Chrome), live docs 42"}
 {"ts":"2026-12-10T19:35:00+09:00","step":15,"event":"subagent_done","agent":"oh-my-claudecode:verifier","verdict":"PASS","note":"R2 PASS, 2 nits fixed"}
 {"ts":"2026-12-10T19:40:00+09:00","step":16,"event":"step_done","agent":"main","verdict":"PASS","note":"retro written, final commit"}
+{"ts":"2026-12-10T20:00:00+09:00","step":16,"event":"step_fail","agent":"main","attempt":1,"note":"Gemini KB date wrong (v1.3 files); fixed in s16"}
+{"ts":"2026-12-10T20:10:00+09:00","step":11,"event":"step_done","agent":"main","attempt":4,"verdict":"PASS","note":"mutation 3/3 caught; vitest 65/65, e2e 31/31, build 52, live docs 42 at 81b1124d"}

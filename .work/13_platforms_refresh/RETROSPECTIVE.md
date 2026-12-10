@@ -24,6 +24,9 @@
 - **钩子副作用**: OMC 钩子在 shell 当前目录建 `.omc/`, 一度被打进发布 ZIP (failures/step_09_attempt_1.md); 打包脚本已排除, 以后命令一律在仓库根执行。
 - **e2e 环境**: 共享 Playwright 缓存缺 headless shell 且被其他工作区加锁, 只能用系统 Chrome 临时配置跑; 建议主人在本机补装 `npx playwright install chromium`。
 - **未改的旧文案**: `claude/system_prompt.md` 内「19 compressed files (~190K tokens)」为 v1.4 原文, 与教程的 128 万 tokens 估算不一致; 本次为保持指令不变未动, 重生四平台包时一并修。
+- **每包 KB 日期**: 「2026-05-22」取自 v1.4 发布日, R1/R2 只核对了跨文件一致, 未核对真假; Gemini 实为 v1.3 生成 (2026-05-20), 收尾前才发现 (failures/step_16_attempt_1.md)。版本说法要用内容 grep 证明, 不能用发布日期推断。
+- **Tier 3 记录**: 子代理 prompt 是事后补写进 subagent_prompts/ 的; 以后派单前先落盘再调用。
+- **共享机器副作用**: 按命令行 `pkill` 终止 playwright 安装, 可能波及其他工作区的同名进程; 事后检查未见残留锁。
 - **未测项**: claude.ai 上传 skill、Gemini skill 读取参考文件方式、ChatGPT Projects 指令长度、Notebook 旧链接重定向 — 全部在 OWNER_CHECKLIST。
 
 ## 关键决策复盘

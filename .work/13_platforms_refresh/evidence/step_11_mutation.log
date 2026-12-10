@@ -1,0 +1,30 @@
+## M1 vitest: gemini kb date removed
+MUTATION APPLIED: src/data/platforms.json '"zh": "知识库 2026-05-20 版（未含 11-28 补修）"' -> '"zh": "知识库版本未知"'
+EXIT 1
+ ❯ src/data/schemas.test.ts (5 tests | 1 failed) 6ms
+     × platforms.json lists the five deployment options in order, each with a KB version 2ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '知识库版本未知' to match /2026-(05-20|05-22|11-28)/
+- Expected:
++ Received:
+RESTORED sha256 ok
+## M2 e2e: downloads published=true
+MUTATION APPLIED: src/data/downloads.json '"published": false' -> '"published": true'
+EXIT 1
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+    Expected: [32m0[39m
+    Received: [31m6[39m
+    [2m    9 × locator resolved to 6 elements[22m
+[1A[2K  1 failed
+RESTORED sha256 ok
+## M3 e2e: chatgpt GPT link restored
+MUTATION APPLIED: src/data/platforms.json '"key": "chatgpt",\n    "name": "ChatGPT Projects",\n' -> '"key": "chatgpt",\n    "name": "ChatGPT Projects",\n'
+EXIT 1
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    [2m    9 × locator resolved to 1 element[22m
+[1A[2K  1 failed
+RESTORED sha256 ok

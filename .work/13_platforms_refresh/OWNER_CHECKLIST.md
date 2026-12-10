@@ -7,6 +7,8 @@
 
 ## A. Claude Skills (新增, 优先)
 
+> 顺序提示: Claude Skills 教程指向发布页的 `sdtm-pedia-skill_v1.5.zip`, 该文件在 F1 之后才存在; 实测 A 时用本地 `web/dist-bundles/` 里的同名 ZIP。
+
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
 | A1 | claude.ai 个人账号 (当前套餐) | Settings > Capabilities, 打开 "Code execution and file creation" (或 "Create and edit files") | 开关可打开 |
@@ -59,7 +61,7 @@
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
-| F1 | GitHub (hakupao) | `bash tools/build_release.sh v1.5 --skip-jp`, 然后 `gh release create v1.5 web/dist-bundles/*.zip` (6 个 ZIP) | Release v1.5 有 6 个资产 |
+| F1 | GitHub (hakupao) | 合入 main 后 `bash tools/build_release.sh v1.5 --skip-jp` (会改写 `releases/v1.5/BUILD_MANIFEST.json` 的 git_commit 与哈希, **随后提交它**), 然后 `gh release create v1.5 web/dist-bundles/*.zip` (6 个 ZIP) | Release v1.5 有 6 个资产 |
 | F2 | 本仓 | 把 `web/src/data/downloads.json` 的 `"published": false` 改为 `true`, 提交并「网站更新」 | 平台页下载区出现 6 个下载链接, 均可下载 |
 | F3 | 本仓 | 是否打 tag (例如 `v1.5-company-release`) | 主人决定 |
 | F4 | 浏览器 | https://sdtm.bojiangz.com/zh/platforms/ 及 en / ja | 五张卡片、横幅、对比表与本地截图一致 |
