@@ -1,17 +1,13 @@
 {
   "version": "v1.5",
-  "built_at": "2026-12-10T10:30:12Z",
-  "git_commit": "81b1124dac209779b5346cbe16dca442792736e6",
+  "built_at": "2026-12-10T10:55:39Z",
+  "git_commit": "87fccc4637c5962aa2dd4b4f14f78866291fbd8c",
   "source_md_count": 417,
   "kb_versions": {
-  "note": "Knowledge base version per bundle. The four bundles carried over from v1.4 do not yet include the 194 files revised in kb-2026.11.28; claude_skill is the most current.",
+  "note": "Knowledge base version per published bundle. All four bundles carry files from v1.4 and do not yet include the 194 files revised in kb-2026.11.28.",
   "claude": {
     "deployment": "Claude Projects (classic)",
     "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
-  },
-  "claude_skill": {
-    "deployment": "Claude Skills (sdtm-pedia)",
-    "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)"
   },
   "chatgpt": {
     "deployment": "ChatGPT Projects",
@@ -24,15 +20,20 @@
   "notebooklm": {
     "deployment": "Gemini Notebook (formerly NotebookLM)",
     "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+  },
+  "unpublished": {
+    "claude_skill": {
+      "deployment": "Claude Skills (sdtm-pedia)",
+      "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)",
+      "reason": "Not a v1.5 release asset: claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
+    }
   }
 },
   "artifacts": [
-    {"path": "web/dist-bundles/chatgpt_bundle_v1.5.zip", "size": 1545545, "sha256": "fbb27161197acb791c92d885ccce5de35f5fb11ea34a62058f6c6a0633200986"},
-    {"path": "web/dist-bundles/claude_bundle_v1.5.zip", "size": 803116, "sha256": "b91833cd08d490875e64b24b8b0b33d173d6b23f6e4806677ec2b7b3b484e7e4"},
-    {"path": "web/dist-bundles/claude_skill_bundle_v1.5.zip", "size": 1861263, "sha256": "7a1982e7b5023415bd4e0fa7709875e8eb3a53185cd8707ae092b5a349a7bfb0"},
-    {"path": "web/dist-bundles/gemini_bundle_v1.5.zip", "size": 528865, "sha256": "e0e1212944cebd8877e6f41ddfd32c7c59780895bbf355e0da7a124fdb562fad"},
-    {"path": "web/dist-bundles/notebooklm_bundle_v1.5.zip", "size": 1628602, "sha256": "b5db3140723dfd5420bb9e08ea4a701c2aa6647a88108e3f7cd74a38da8c0d78"},
-    {"path": "web/dist-bundles/sdtm-pedia-skill_v1.5.zip", "size": 1842847, "sha256": "41a1bed8175c855a329593dd135d5de8b2da97435a7de82c4988bda192412de8"},
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.5.zip", "size": 1545883, "sha256": "f9e4667bd22c23ac09d5cbb65e561169e554718441d724716c5b8ad8e0628315"},
+    {"path": "web/dist-bundles/claude_bundle_v1.5.zip", "size": 803933, "sha256": "0cccea9ffe1169047f446529ec93029edf8a02dc36fd7d02c32badce595c8d87"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.5.zip", "size": 529643, "sha256": "aa171504e8ffd72fcf768e4c921e55c63fc275efcca8867d2f06bc0312acae44"},
+    {"path": "web/dist-bundles/notebooklm_bundle_v1.5.zip", "size": 1628820, "sha256": "aa55acd739dce4d0eb39af2734c7ee3554ea2fd62b35c3dbf62d006a84ad871e"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
     {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
   ]

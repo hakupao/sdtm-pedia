@@ -8,26 +8,25 @@ title: "Changelog"
 
 > Version: v1.5 (prepared 2026-12-10; not yet tagged or published)
 > Previous release: `v1.4-company-release` (2026-05-22)
-> Driver: platform deployment methods changed in 2026 (ChatGPT custom GPTs scheduled to retire on 2026-12-11, Gemini Gems replaced by skills, NotebookLM renamed Gemini Notebook); Claude Skills added.
+> Driver: platform deployment methods changed in 2026 (ChatGPT custom GPTs scheduled to retire on 2026-12-11, Gemini Gems replaced by skills, NotebookLM renamed Gemini Notebook).
 
-## v1.5 — Platform refresh + Claude Skills
+## v1.5 — Platform refresh
 
 ### Deployment methods
 
 | Bundle | v1.4 | v1.5 | Knowledge base |
 | --- | --- | --- | --- |
 | Claude | Claude Projects | Claude Projects (classic projects) | 2026-05-22 (files from v1.4, unchanged) |
-| Claude Skills | — | New: `sdtm-pedia` skill (SKILL.md + full knowledge base) | 2026-11-28 (`kb-2026.11.28`) |
 | ChatGPT | Custom GPT | ChatGPT Projects | 2026-05-22 (files from v1.4, unchanged) |
 | Gemini | Gem | Gemini skill (`sdtm-pedia` folder) | 2026-05-20 (files from v1.4, generated in v1.3; unchanged) |
 | Gemini Notebook | NotebookLM | Gemini Notebook (formerly NotebookLM) | 2026-05-22 (files from v1.4, unchanged) |
 
-The four bundles built from v1.4 files do not yet include the 194 files revised in the 2026-11-28 knowledge base repair; Claude Skills is the most current bundle.
+All four bundles are built from v1.4 files and do not yet include the 194 files revised in the 2026-11-28 knowledge base repair.
 
 ### Changes
 
-- All 15 administrator guides (5 deployments x zh / en / ja) rewritten for the current platform screens, plans, limits and sharing options (official documentation checked 2026-12-10).
-- Claude Skills bundle added: `SKILL.md` plus the knowledge base at `kb-2026.11.28` (296 files) under `kb/`; importable ZIP `sdtm-pedia-skill_v1.5.zip` built by `tools/build_claude_skill.py`.
+- All 12 administrator guides (4 deployments x zh / en / ja) rewritten for the current platform screens, plans, limits and sharing options (official documentation checked 2026-12-10).
+- Claude Skills is not part of this release: the `claude_skill/` folder (`SKILL.md` plus the `kb-2026.11.28` knowledge base, 296 files) and `tools/build_claude_skill.py` stay in the repository but are not release assets. Uploading to claude.ai on 2026-12-10 failed with "Zip contains too many files (maximum 200)"; the ZIP holds 297 files. Next step: merge the knowledge base into 200 files or fewer, then publish it.
 - Gemini bundle restructured as a skill folder: `sdtm-pedia/SKILL.md` (former instructions with skill frontmatter) plus the 4 reference files.
 - Instructions: platform names updated in the ChatGPT, Gemini and Gemini Notebook instructions; the Gemini instructions no longer assume full-context injection. Content rules unchanged.
 - Knowledge files of the four carried-over bundles are byte-identical to v1.4.
@@ -35,8 +34,9 @@ The four bundles built from v1.4 files do not yet include the 194 files revised 
 
 ### Verification
 
-- Claude Skills: 3-question local self-test in Claude Code 2.1.341, 3/3 correct with the skill invoked automatically. Not tested on claude.ai.
-- No other platform was re-tested for v1.5; earlier scores remain historical records of the former deployment methods.
+- On 2026-12-10, Claude Projects, ChatGPT Projects and Gemini Skills were deployed in the owner's accounts following the guides and given a smoke test with the Basic Verification questions (3 to 4 questions); all answers were correct. For Gemini Notebook, only the redirect of the old shared link to the new domain was checked. This is not a re-run of the 17-question test set.
+- The 17-question test set was not re-run for v1.5; earlier scores remain historical records of the former deployment methods.
+- Claude Skills (not released): 3-question local self-test in Claude Code 2.1.341, 3/3 correct; the claude.ai upload failed on the file-count limit (see above).
 
 ---
 

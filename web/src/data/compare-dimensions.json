@@ -12,11 +12,6 @@
         "en": "Precise variables + reasoning",
         "ja": "精密な変数 + 推論"
       },
-      "claude-skill": {
-        "zh": "完整定义与术语取值（未测）",
-        "en": "Full definitions and term values (not tested)",
-        "ja": "完全な定義と用語の値（未テスト）"
-      },
       "chatgpt": {
         "zh": "团队协作",
         "en": "Team collaboration",
@@ -49,11 +44,6 @@
         "zh": "17/17（100%）",
         "en": "17/17 (100%)",
         "ja": "17/17（100%）"
-      },
-      "claude-skill": {
-        "zh": "未测（仅本机自测 3 题）",
-        "en": "Not tested (3-question local self-test only)",
-        "ja": "未テスト（3 問の自己テストのみ）"
       },
       "chatgpt": {
         "zh": "16.5/17（97%，GPT 时期）",
@@ -88,11 +78,6 @@
         "en": "4/4",
         "ja": "4/4"
       },
-      "claude-skill": {
-        "zh": "未做",
-        "en": "Not run",
-        "ja": "未実施"
-      },
       "chatgpt": {
         "zh": "4/4",
         "en": "4/4",
@@ -123,11 +108,6 @@
         "zh": "19 个文件 · 4.6 MB",
         "en": "19 files · 4.6 MB",
         "ja": "19 ファイル · 4.6 MB"
-      },
-      "claude-skill": {
-        "zh": "297 个文件 · 约 9.5 MB（ZIP 1.8 MB）",
-        "en": "297 files · about 9.5 MB (ZIP 1.8 MB)",
-        "ja": "297 ファイル · 約 9.5 MB（ZIP 1.8 MB）"
       },
       "chatgpt": {
         "zh": "9 个文件 · 9.3 MB",
@@ -160,11 +140,6 @@
         "en": "2026-05-22 (without the 11-28 repair)",
         "ja": "2026-05-22（11-28 の補修は未反映）"
       },
-      "claude-skill": {
-        "zh": "2026-11-28（最新）",
-        "en": "2026-11-28 (latest)",
-        "ja": "2026-11-28（最新）"
-      },
       "chatgpt": {
         "zh": "2026-05-22（未含 11-28 补修）",
         "en": "2026-05-22 (without the 11-28 repair)",
@@ -181,9 +156,7 @@
         "ja": "2026-05-22（11-28 の補修は未反映）"
       }
     },
-    "winners": [
-      "claude-skill"
-    ]
+    "winners": []
   },
   {
     "key": "limits",
@@ -197,11 +170,6 @@
         "zh": "每个文件 30 MB；超出上下文时启用 RAG（仅付费版）",
         "en": "30 MB per file; RAG beyond the context window (paid plans only)",
         "ja": "1 ファイル 30 MB。コンテキスト超過時は RAG（有料プランのみ）"
-      },
-      "claude-skill": {
-        "zh": "ZIP 大小上限未公开；描述 ≤200 字符",
-        "en": "ZIP size limit not published; description ≤200 characters",
-        "ja": "ZIP サイズ上限は非公開。説明は 200 文字以内"
       },
       "chatgpt": {
         "zh": "每个项目 25 个文件（Go / Plus）；每个文件 200 万 tokens",
@@ -234,11 +202,6 @@
         "en": "Within the organization on Team / Enterprise",
         "ja": "Team / Enterprise で組織内共有"
       },
-      "claude-skill": {
-        "zh": "Team / Enterprise 共享或发布到组织",
-        "en": "Share or publish to the organization on Team / Enterprise",
-        "ja": "Team / Enterprise で共有・組織に公開"
-      },
       "chatgpt": {
         "zh": "邀请或链接加入（Plus 最多 10 人）",
         "en": "Invite or join by link (up to 10 on Plus)",
@@ -269,11 +232,6 @@
         "zh": "严格",
         "en": "Strict",
         "ja": "厳格"
-      },
-      "claude-skill": {
-        "zh": "未测",
-        "en": "Not tested",
-        "ja": "未テスト"
       },
       "chatgpt": {
         "zh": "适中",
@@ -308,11 +266,6 @@
         "en": "Pro / Max / Ultra / Team / Ent",
         "ja": "Pro / Max / Ultra / Team / Ent"
       },
-      "claude-skill": {
-        "zh": "帮助中心列为全部套餐；须开启代码执行",
-        "en": "All plans per Help Center; code execution required",
-        "ja": "ヘルプセンターでは全プラン。コード実行が必要"
-      },
       "chatgpt": {
         "zh": "Go / Plus 及以上",
         "en": "Go / Plus or higher",
@@ -344,11 +297,6 @@
         "en": "Available when tested (2026-04)",
         "ja": "テスト時（2026-04）は利用可"
       },
-      "claude-skill": {
-        "zh": "未测",
-        "en": "Not tested",
-        "ja": "未テスト"
-      },
       "chatgpt": {
         "zh": "测试时（2026-04，GPT）可联网",
         "en": "Available when tested (2026-04, as a GPT)",
@@ -379,11 +327,6 @@
         "zh": "实时信息需另行核对",
         "en": "Real-time information must be checked separately",
         "ja": "最新情報は別途確認が必要"
-      },
-      "claude-skill": {
-        "zh": "须开启代码执行；claude.ai 上未实测",
-        "en": "Needs code execution; not tested on claude.ai",
-        "ja": "コード実行が必要。claude.ai では未テスト"
       },
       "chatgpt": {
         "zh": "长表格中段内容可能遗漏（GPT 测试时）",

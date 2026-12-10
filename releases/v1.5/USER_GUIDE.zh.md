@@ -39,7 +39,6 @@ SDTM Pedia 是面向 CDISC SDTM 的 AI 辅助知识库。它把 SDTMIG、SDTM Mo
 | 需求 | 推荐平台 | 理由 |
 | --- | --- | --- |
 | 复杂标准问题和跨域推理 | Claude Projects | 适合较长解释和多步推理；组织内共享需 Team / Enterprise。 |
-| 完整变量定义与受控术语取值 | Claude Skills | 收录最新版完整知识库（`kb-2026.11.28`），按需读取原始文件。 |
 | 团队日常查询和共享 | ChatGPT Projects | 入口熟悉；可邀请协作者或通过链接加入（Plus 最多 10 人）。 |
 | 较大范围的资料综合和开放式比较 | Gemini Skills | 以 Gem（全量载入）测试时的特点；skill 方式下是否保持尚未验证，自 v1.4 起未做回归测试。 |
 | 严格来源边界和引用回查 | Gemini Notebook（原 NotebookLM） | 回答严格基于已上传来源；免费版即可部署。 |

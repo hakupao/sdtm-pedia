@@ -8,7 +8,7 @@ export async function getStaticPaths() {
   // Inlined inside getStaticPaths because Astro hoists this function into its
   // own module scope — module-level consts above the frontmatter aren't in
   // scope here (would throw ReferenceError at build/dev time).
-  const PLATFORMS = ['claude', 'claude-skill', 'chatgpt', 'gemini', 'notebooklm'] as const;
+  const PLATFORMS = ['claude', 'chatgpt', 'gemini', 'notebooklm'] as const;
   const all = await getCollection('deploy');
   const byId = new Map(all.map((entry) => [entry.id, entry]));
   return supportedLangs.flatMap((lang) =>

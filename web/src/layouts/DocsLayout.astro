@@ -15,8 +15,8 @@ const t = getUIStrings(lang);
 const isDeploy = slug.startsWith('deploy-');
 const section = isDeploy ? t['deploy.label'] : t['docs.sidebar.label'];
 const sectionHref = isDeploy ? `/${lang}/platforms/` : `/${lang}/guide/user-guide/`;
-// Guide and changelog pages render the frozen v1.4 bundle docs as published;
-// say so above the content. Deploy pages belong to the platform line and are
+// Guide and changelog pages render the v1.5 bundle docs; say so above the
+// content and point to the README / METHODOLOGY for the knowledge base itself. Deploy pages belong to the platform line and are
 // left to it.
 const readmeHref = `${REPO_KB}/blob/main/${lang === 'zh' ? 'README_CN.md' : 'README.md'}`;
 ---

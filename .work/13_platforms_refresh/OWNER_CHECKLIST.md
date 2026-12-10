@@ -1,15 +1,18 @@
 # 需主人实测 / 操作清单 (v1.5 多平台部署刷新)
 
-> 状态: 部分已实测 (2026-12-10 协调方用 Chrome 在主人账号代测, 结果见 `TEST_RESULTS_2026-12-10.md`; 教程已按结果回改); A / C5 / D5 / E2-E4 / F 仍待主人
+> 状态: 部分已实测 (2026-12-10 协调方用 Chrome 在主人账号代测, 结果见 `TEST_RESULTS_2026-12-10.md`; 教程已按结果回改); A 已失败并撤出 v1.5; C5 / D5 / E2-E4 / F 仍待主人
 > 原因: 以下步骤需要登录主人的平台账号或 GitHub, 代理无法实测。教程按 2026-12-10 官方说明编写, 实际界面以账号所见为准;
 > 发现不一致时记在本文件对应条目下, 再回改 `releases/v1.5/self_deploy/<平台>/tutorial.*.md`。
 > 文件位置: 部署资料在 `releases/v1.5/self_deploy/`, 打好的 ZIP 用 `bash tools/build_release.sh v1.5 --skip-jp` 生成到 `web/dist-bundles/`。
 
-## A. Claude Skills (新增, 优先)
+## A. Claude Skills — 已撤出 v1.5 (2026-12-10 主人决定)
 
-> 2026-12-10 未测: claude.ai 的 Settings / Customize / Plugins 页对浏览器自动化封禁, A1-A7 需主人本人操作。
+> **已实测 2026-12-10 (主人本人)**: claude.ai 上传 `sdtm-pedia-skill_v1.5.zip` 报错「Zip contains too many files (maximum 200)」(本包 297 个文件)。主人决定「这个先不做了」:
+> 站点 / 对比页 / 下载区 / 发布文档撤下 Claude Skills; `releases/v1.5/self_deploy/claude_skill/`、`tools/build_claude_skill.py` 保留在仓库但不进发布资产
+> (`web/scripts/build-bundles.sh` 默认不打包, `INCLUDE_CLAUDE_SKILL=1` 才打); 原因写入 CHANGELOG 三语。
+> **后续方向**: 把知识库合并到 200 个文件以内 (含 SKILL.md) 后重做 A1-A7。以下 A1-A7 保留为下次的检查项; 浏览器自动化无法操作 claude.ai 设置 / 插件页, 需主人本人做。
 
-> 顺序提示: Claude Skills 教程指向发布页的 `sdtm-pedia-skill_v1.5.zip`, 该文件在 F1 之后才存在; 实测 A 时用本地 `web/dist-bundles/` 里的同名 ZIP。
+> 重做时用 `INCLUDE_CLAUDE_SKILL=1 bash web/scripts/build-bundles.sh v1.5` 在本地 `web/dist-bundles/` 生成 ZIP。
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
@@ -63,10 +66,10 @@
 
 | # | 账号 | 操作 | 预期 |
 |---|---|---|---|
-| F1 | GitHub (hakupao) | 合入 main 后 `bash tools/build_release.sh v1.5 --skip-jp` (会改写 `releases/v1.5/BUILD_MANIFEST.json` 的 git_commit 与哈希, **随后提交它**), 然后 `gh release create v1.5 web/dist-bundles/*.zip` (6 个 ZIP) | Release v1.5 有 6 个资产 |
-| F2 | 本仓 | 把 `web/src/data/downloads.json` 的 `"published": false` 改为 `true`, 提交并「网站更新」 | 平台页下载区出现 6 个下载链接, 均可下载 |
+| F1 | GitHub (hakupao) | 合入 main 后 `bash tools/build_release.sh v1.5 --skip-jp` (会改写 `releases/v1.5/BUILD_MANIFEST.json` 的 git_commit 与哈希, **随后提交它**), 然后 `gh release create v1.5 web/dist-bundles/*.zip` (4 个 ZIP; 不含 Claude Skills) | Release v1.5 有 4 个资产 |
+| F2 | 本仓 | 把 `web/src/data/downloads.json` 的 `"published": false` 改为 `true`, 提交并「网站更新」 | 平台页下载区出现 4 个下载链接, 均可下载 |
 | F3 | 本仓 | 是否打 tag (例如 `v1.5-company-release`) | 主人决定 |
-| F4 | 浏览器 | https://sdtm.bojiangz.com/zh/platforms/ 及 en / ja | 五张卡片、横幅、对比表与本地截图一致 |
+| F4 | 浏览器 | https://sdtm.bojiangz.com/zh/platforms/ 及 en / ja | 四张卡片 (无 Claude Skills)、横幅、对比表正常 |
 
 ## 2026-12-10 实测留在主人账号里的测试项 (可按需删除)
 

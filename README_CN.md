@@ -124,7 +124,7 @@ cd sdtm-pedia/knowledge_base
 
 **自行阅读。** 每个域目录（例如 [`knowledge_base/domains/AE/`](knowledge_base/domains/AE/)）都包含 `spec.md`、`assumptions.md` 与 `examples.md`。
 
-面向 Claude Projects、Claude Skills、ChatGPT Projects、Gemini Skills 与 Gemini Notebook 的部署包（[`releases/v1.5/`](releases/v1.5/)，ChatGPT GPT 与 Gemini Gem 下线后于 2026-12-10 更新），见 [docs/REFERENCE_CN.md](docs/REFERENCE_CN.md#快速开始)。
+面向 Claude Projects、ChatGPT Projects、Gemini Skills 与 Gemini Notebook 的部署包（[`releases/v1.5/`](releases/v1.5/)，ChatGPT GPT 与 Gemini Gem 下线后于 2026-12-10 更新），见 [docs/REFERENCE_CN.md](docs/REFERENCE_CN.md#快速开始)。
 
 ## 相关项目
 

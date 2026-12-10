@@ -150,7 +150,7 @@ const zh: Copy = {
     homepage: '个人主页',
     contact: 'GitHub',
   },
-  platformsLink: '多平台部署：Claude、ChatGPT、Gemini 等五种方式（v1.5）',
+  platformsLink: '多平台部署：Claude、ChatGPT、Gemini 共四种方式（v1.5）',
 };
 
 const en: Copy = {
@@ -258,7 +258,7 @@ const en: Copy = {
     homepage: 'Homepage',
     contact: 'GitHub',
   },
-  platformsLink: 'Platform deployments: five options across Claude, ChatGPT and Gemini (v1.5)',
+  platformsLink: 'Platform deployments: four options across Claude, ChatGPT and Gemini (v1.5)',
 };
 
 const ja: Copy = {
@@ -366,7 +366,7 @@ const ja: Copy = {
     homepage: 'ホームページ',
     contact: 'GitHub',
   },
-  platformsLink: 'マルチプラットフォーム展開：Claude、ChatGPT、Gemini の 5 つの方法（v1.5）',
+  platformsLink: 'マルチプラットフォーム展開：Claude、ChatGPT、Gemini の 4 つの方法（v1.5）',
 };
 
 export const LANDING: Record<Lang, Copy> = { zh, en, ja };

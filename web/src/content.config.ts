@@ -34,17 +34,17 @@ const guide = defineCollection({
 });
 
 // Per-platform deployment tutorials, sourced from
-// releases/v1.5/self_deploy/<folder>/tutorial.<lang>.md (folder claude_skill → key claude-skill). These markdown files
+// releases/v1.5/self_deploy/<folder>/tutorial.<lang>.md (claude_skill is kept in the repo but not published: claude.ai caps a skill ZIP at 200 files). These markdown files
 // ship verbatim inside the user-facing release zip and intentionally carry no
 // frontmatter — platform/lang are derived from the file path instead.
 const deploy = defineCollection({
   loader: glob({
-    pattern: '{chatgpt,claude,claude_skill,gemini,notebooklm}/tutorial.{zh,en,ja}.md',
+    pattern: '{chatgpt,claude,gemini,notebooklm}/tutorial.{zh,en,ja}.md',
     base: path.join(RELEASE_DIR, 'self_deploy'),
     // Compose id as `${lang}-${platform}` so the page route can look up an
     // entry by composing the same key from URL params.
     generateId: ({ entry }) => {
-      const m = entry.match(/^(chatgpt|claude|claude_skill|gemini|notebooklm)\/tutorial\.(zh|en|ja)\.md$/);
+      const m = entry.match(/^(chatgpt|claude|gemini|notebooklm)\/tutorial\.(zh|en|ja)\.md$/);
       if (!m) throw new Error(`deploy collection: unexpected entry path "${entry}"`);
       return `${m[2]}-${m[1].replace('_', '-')}`;
     },

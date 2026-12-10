@@ -6,7 +6,7 @@ import ja from './ui.ja.json';
 
 describe('i18n.getUIStrings', () => {
   it('returns zh dictionary', () => {
-    expect(getUIStrings('zh')['nav.guide']).toBe('部署包文档（存档）');
+    expect(getUIStrings('zh')['nav.guide']).toBe('部署包文档');
   });
   it('returns en dictionary', () => {
     expect(getUIStrings('en')['nav.guide']).toBeTruthy();

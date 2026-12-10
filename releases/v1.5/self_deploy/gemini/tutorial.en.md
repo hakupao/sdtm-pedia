@@ -4,7 +4,7 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 
 > **Platform change**: Gemini Gems have been replaced by skills. On personal Google accounts, Gems became read-only on 2026-11-17 and are removed from the Gemini app on 2026-12-17; on Workspace business, enterprise and non-profit accounts Gems remain until March 2027, and on education accounts until June 2027. The Gem deployment described in v1.4 no longer applies to personal accounts; this version uses a skill instead. The skill converted automatically from our former Gem is not offered as a demo for this project; please create your own by following this guide.
 >
-> **Knowledge base version**: the reference files in this bundle were generated for v1.3 from the knowledge base as of 2026-05-20 and were not regenerated in v1.4, so they lack the v1.4 addition to the PP examples. They also do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, use the Claude Skills bundle.
+> **Knowledge base version**: the reference files in this bundle were generated for v1.3 from the knowledge base as of 2026-05-20 and were not regenerated in v1.4, so they lack the v1.4 addition to the PP examples. They also do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, see `knowledge_base/` in this project's GitHub repository.
 
 ## Before You Start
 
@@ -26,9 +26,9 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 ## Deployment Steps
 
 1. Open the Gemini web app (gemini.google.com), click **Customize** in the left sidebar, then click the **Skills** tab at the top of the page.
-2. Click **Create ▾** and choose **Upload**.
+2. Click **Create** and choose **Upload**.
 3. In the upload dialog, select the `sdtm-pedia` folder from this bundle, or open that folder and select all 5 files at once (`SKILL.md` plus the 4 reference files). `SKILL.md` must be at the root of what you select; do not rename the folder or the files.
-4. The name, description and instructions are read from `SKILL.md`. Confirm that the name shows `sdtm-pedia` and that the attachments list 5 files, then click **Create**. It takes a few seconds before the skill appears under **Installed**.
+4. The name, description and instructions are read from `SKILL.md`. Confirm that the name shows `sdtm-pedia` and that the attachments list 5 files, then click **Create**. It takes a few seconds before the skill appears in the list of installed skills.
 5. Start a chat and type `@` (Gemini has replaced `/` with `@` for skills), for example `@sdtm`, select `sdtm-pedia`, and ask your question. Gemini may also use installed skills automatically. Ask the questions in Basic Verification below.
 
 ## Basic Verification

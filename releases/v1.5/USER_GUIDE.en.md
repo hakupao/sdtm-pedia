@@ -39,7 +39,6 @@ You can ask in Chinese, English, or Japanese. For variable names, domain codes, 
 | Need | Recommended Platform | Why |
 | --- | --- | --- |
 | Complex standards reasoning and cross-domain explanation | Claude Projects | Strong fit for longer explanations and multi-step reasoning; sharing within an organization requires Team / Enterprise. |
-| Full variable definitions and controlled terminology values | Claude Skills | Contains the latest complete knowledge base (`kb-2026.11.28`) and reads the original files as needed. |
 | Team sharing and everyday lookup | ChatGPT Projects | Familiar entry point; invite collaborators or let them join by link (up to 10 on Plus). |
 | Broader synthesis and open comparison | Gemini Skills | A strength observed when tested as a Gem (full-context loading); not verified for skills, and not regression-tested since v1.4. |
 | Strict source boundary and citation review | Gemini Notebook (formerly NotebookLM) | Answers stay within the uploaded sources; the free plan is sufficient. |

@@ -1,12 +1,11 @@
-// Display names of the five v1.5 deployment options, plus the names under which the four
+// Display names of the four v1.5 deployment options, plus the names under which the four
 // original deployments were tested in 2026-04/05 (Claude Projects, ChatGPT GPT, Gemini Gem,
 // NotebookLM). The test scores belong to those historical deployments, not to the v1.5 ones.
-export const PLATFORM_KEYS = ['claude', 'claude-skill', 'chatgpt', 'gemini', 'notebooklm'] as const;
+export const PLATFORM_KEYS = ['claude', 'chatgpt', 'gemini', 'notebooklm'] as const;
 export type DeployKey = (typeof PLATFORM_KEYS)[number];
 
 export const PLATFORM_NAMES: Record<DeployKey, string> = {
   claude: 'Claude Projects',
-  'claude-skill': 'Claude Skills',
   chatgpt: 'ChatGPT Projects',
   gemini: 'Gemini Skills',
   notebooklm: 'Gemini Notebook',

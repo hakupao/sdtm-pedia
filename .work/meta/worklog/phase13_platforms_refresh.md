@@ -26,3 +26,13 @@
 - OWNER_CHECKLIST 对应条目标「已实测 2026-12-10」, 未测项保留并注明原因; C6 记主人决定 (不用共享链接)。
 - rebase 到 origin/main (d309d1a4): 冲突按 main 口径 + 本分支平台内容合并 (nav.guide 存档标签与 docs.archive.note 保留, 去掉「已冻结」句并指向「多平台部署」; PROGRESS 07/11/12 用 main 行 + 13 行; CLAUDE.md 用 main 的 KB 更新流程 + releases/v1.5; REFERENCE 用 main 的问答行)。
 - 测试: build 52 页; vitest 65/65; e2e 31/31 (系统 Chrome 临时配置); check_links live docs 42。
+- rebase 提交号对照 (旧→新): 110c66cb→b9208c92, 16a057a8→4ae7c08b, 2690c34b→058c7eec, 81b1124d→f4f1bb41, 8aafef7c→aac3cf03; 旧链备份分支 `backup/pre-rebase-13-1946`。REPORT / evidence 中的旧提交号未改写 (历史记录)。
+- guide 页提示条: main 的「v1.4 存档」口径与本分支内容源 (`releases/v1.5/`) 不符, 改为「v1.5 部署包随包文档」+ README / METHODOLOGY 指引; nav.guide 去掉「存档」。
+
+## 2026-12-10 (续 2) — Claude Skills 撤出 v1.5 (主人决定)
+
+- 主人在 claude.ai 上传 `sdtm-pedia-skill_v1.5.zip` 报「Zip contains too many files (maximum 200)」(297 个文件), 决定「这个先不做了」。
+- 站点: 平台页 / 对比页 / 下载区 / 部署路由 / 文案撤下 Claude Skills (四种部署); `/deploy/claude-skill/` 不再生成 (52→49 页); 无指向 skill 的链接 (e2e 断言)。
+- 发布: `claude_skill/` 与 `tools/build_claude_skill.py` 保留; `web/scripts/build-bundles.sh` 默认不打包 (INCLUDE_CLAUDE_SKILL=1 才打); KB_VERSIONS / BUILD_MANIFEST 只列 4 个资产, skill 记在 `unpublished`;
+  CHANGELOG / KNOWN_LIMITATIONS / README / USER_GUIDE / PLATFORM_COMPARISON 三语、REFERENCE{,_CN}、README{,_CN}、PROGRESS 同步; 四份教程的「最新内容用 Claude Skills」改指 GitHub `knowledge_base/`。
+- 测试: build 49 页; vitest 65/65; e2e 31/31 (系统 Chrome 临时配置, 未提交); check_links live docs 42。

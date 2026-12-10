@@ -22,7 +22,7 @@ describe('data schemas', () => {
     for (const b of d.bundles) expect(b.filename.endsWith(`_${d.tag}.zip`)).toBe(true);
   });
 
-  it('platforms.json lists the five deployment options in order, each with a KB version', () => {
+  it('platforms.json lists the four deployment options in order, each with a KB version', () => {
     expect(platforms.map((p) => p.key)).toEqual([...PLATFORM_KEYS]);
     for (const p of platforms) {
       for (const lang of ['zh', 'en', 'ja'] as const) {

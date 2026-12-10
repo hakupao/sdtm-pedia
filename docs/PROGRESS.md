@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-10 (07 / 11 已上线; 12 对外内容审查已合入; 13 多平台部署刷新 v1.5 在分支 `hakupao/docs-multi-platform-web`, 未推送)
+> 最后更新: 2026-12-10 (07 / 11 已上线; 13 多平台部署刷新 v1.5 在分支 `hakupao/docs-multi-platform-web`, 未推送)
 
 ---
 
@@ -15,14 +15,14 @@
 | **Phase 3-4** PDF 提取 | ✅ 完成 | 293 md / 63 域 | — |
 | **Phase 5** 全量验证 | ✅ 完成 | Step 0-4 全过 | — |
 | **Phase 6** 检索优化 | ✅ 完成 (P0-P2) | — | P3 → 已合并到 Phase 7 |
-| **Phase 6.5** AI 平台部署 | ⏸→🟢 2026-12-10 解冻 | 2026-06-15 冻结 (终态 v1.4); 2026-12-10 主人决定解冻: ChatGPT GPT 退役 / Gemini Gems 由 skills 取代 / NotebookLM 更名, 原教程失效, 并新增 Claude Skills → 见 13 旁枝 | 历史只读 `archive/ai_platforms/` + `releases/v1.{0-4}/` |
+| **Phase 6.5** AI 平台部署 | ⏸→🟢 2026-12-10 解冻 | 2026-06-15 冻结 (终态 v1.4); 2026-12-10 主人决定解冻: ChatGPT GPT 退役 / Gemini Gems 由 skills 取代 / NotebookLM 更名, 原教程失效 → 见 13 旁枝 | 历史只读 `archive/ai_platforms/` + `releases/v1.{0-4}/` |
 | **Phase 7** RAG + KG | ↗ 已拆仓 | 独立公开仓 `hakupao/sdtm-rag` | — |
 | **06 旁枝** Deep Verification | ✅ 完成 | P1-P7 全 PASS ★★ (coverage 99.02%, Issues 5-16 repaired, P7 content error 3.3%, RETROSPECTIVE.md 归档) | `archive/deep_verification/RETROSPECTIVE.md` |
 | **07 旁枝** Website | ✅ 已上线 (2026-12-10) | Phase 6-11 closed; 2026-12-10 落地页按方案 A 改版两轮 (作品展示 + 63 域 + 评测 + 作者; 四平台降为 `/platforms/`), 已合入 main, Cloudflare Pages 上线, 主域 sdtm.bojiangz.com | 12 对外内容审查的修改待合入后走「网站更新」; 记录 `.work/meta/worklog/phase07_website.md` |
 | **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 说 "KB 更新" (钉 `kb-2026.11.28`); 待主人 (不挡): M-11 追认; 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
 | **11 旁枝** README 作品展示改版 | ✅ 已上线 (2026-12-10) | README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 已合入 main | GitHub 设置 (topics / 社交预览) 主人手动; 记录 `.work/11_readme_redesign/README.md` |
 | **12 旁枝** 对外内容审查 | 🟢 本仓条目已改, 待合入 | 2026-12-10 审查清单中属于本仓的条目已改 (分支 `hakupao/content-polish-pedia`, 本地提交, **未推送**) | 合入 main → 「网站更新」; 待主人决定的事项见审查清单「需要主人决定」节 |
-| **13 旁枝** 多平台部署刷新 (v1.5) | 🟢 待验收 | 2026-12-10: 五种部署 (Claude Projects / Claude Skills 新增 / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写; `releases/v1.5/` (四平台沿用 v1.4 文件 = KB 2026-05-22, Claude Skill = `kb-2026.11.28`); 站点平台 / 对比页更新; 分支 `hakupao/docs-multi-platform-web` 本地提交, **未推送** | 主人实测 `.work/13_platforms_refresh/OWNER_CHECKLIST.md` → 合入 main → 建 GitHub Release v1.5 并把 `web/src/data/downloads.json` `published` 改 true; 后续: 按当前 KB 重生四平台包 |
+| **13 旁枝** 多平台部署刷新 (v1.5) | 🟢 待验收 | 2026-12-10: 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 站点平台 / 对比页更新; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布; 已 rebase 到 main, 分支 `hakupao/docs-multi-platform-web` 本地提交, **未推送** | 剩余主人项见 `.work/13_platforms_refresh/OWNER_CHECKLIST.md` → 合入 main → 建 GitHub Release v1.5 并把 `web/src/data/downloads.json` `published` 改 true; 后续: 按当前 KB 重生四平台包; Claude Skills 待知识库合并到 ≤200 文件后再上 |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞
@@ -47,7 +47,7 @@ RAG 问答服务已拆到独立的公开仓 [hakupao/sdtm-rag](https://github.co
 | 06 P2 domain coverage | **63/63 = 100%** ★★ | P2 B-03c CLOSED 2026-05-11 |
 | 06 累计 pdf_atoms | 12487 | P1 CLOSURE (2026-04-29) |
 | Phase 6.5 Claude v2.6 | 24/24 A/B PASS, 0 衰减, capacity 77% (历史) | `archive/ai_platforms/claude_projects/dev/test_results.md` |
-| 13 Claude Skill 本机自测 | 3/3 (Claude Code 2.1.341, 2026-12-10) | `.work/13_platforms_refresh/evidence/step_07_skill_selftest.md` |
+| 13 Claude Skill 本机自测 (未发布) | 3/3 (Claude Code 2.1.341, 2026-12-10); claude.ai 上传超 200 文件上限失败 | `.work/13_platforms_refresh/evidence/step_07_skill_selftest.md` |
 | Phase 6.5 NotebookLM smoke v4 R1 | 15/17 strict PASS (88.2%) | `archive/ai_platforms/notebooklm/dev/evidence/smoke_v4_results.md` |
 | 07 Website prod | sdtm.bojiangz.com (同一构建也在 sdtm-pedia.pages.dev) | 主域 2026-12-10 定 |
 ---

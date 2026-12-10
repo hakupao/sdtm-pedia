@@ -1,12 +1,8 @@
 {
-  "note": "Knowledge base version per bundle. The four bundles carried over from v1.4 do not yet include the 194 files revised in kb-2026.11.28; claude_skill is the most current.",
+  "note": "Knowledge base version per published bundle. All four bundles carry files from v1.4 and do not yet include the 194 files revised in kb-2026.11.28.",
   "claude": {
     "deployment": "Claude Projects (classic)",
     "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
-  },
-  "claude_skill": {
-    "deployment": "Claude Skills (sdtm-pedia)",
-    "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)"
   },
   "chatgpt": {
     "deployment": "ChatGPT Projects",
@@ -19,5 +15,12 @@
   "notebooklm": {
     "deployment": "Gemini Notebook (formerly NotebookLM)",
     "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+  },
+  "unpublished": {
+    "claude_skill": {
+      "deployment": "Claude Skills (sdtm-pedia)",
+      "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)",
+      "reason": "Not a v1.5 release asset: claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
+    }
   }
 }

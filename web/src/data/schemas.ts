@@ -12,7 +12,7 @@
 // is left as a deliberate v1.1+ move when the JSON drift surface widens.
 import { z } from 'zod';
 
-const platformKeys = z.enum(['claude', 'claude-skill', 'chatgpt', 'gemini', 'notebooklm']);
+const platformKeys = z.enum(['claude', 'chatgpt', 'gemini', 'notebooklm']);
 const versionRe = /^v\d+\.\d+(\.\d+)?$/;
 
 // `published` = the GitHub Release for `tag` exists with every asset uploaded. While false the

@@ -12,7 +12,7 @@ const t = getUIStrings(lang);
 // Deploy slugs use the namespaced shape `deploy-<platform>`; route prev/next
 // across the platforms.json list so deploy pages get the same
 // continuous navigation footer as guide pages.
-const deployMatch = currentSlug.match(/^deploy-(claude|claude-skill|chatgpt|gemini|notebooklm)$/);
+const deployMatch = currentSlug.match(/^deploy-(claude|chatgpt|gemini|notebooklm)$/);
 
 let prevHref: string | null = null;
 let prevLabel: string | null = null;

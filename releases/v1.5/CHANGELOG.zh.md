@@ -9,26 +9,25 @@ title: "更新日志"
 
 > 版本：v1.5（2026-12-10 准备，尚未打标签或发布）
 > 上一版：`v1.4-company-release`（2026-05-22）
-> 起因：2026 年各平台部署方式变化（ChatGPT 自定义 GPT 定于 2026-12-11 退役、Gemini Gems 由 skills 取代、NotebookLM 更名 Gemini Notebook）；新增 Claude Skills。
+> 起因：2026 年各平台部署方式变化（ChatGPT 自定义 GPT 定于 2026-12-11 退役、Gemini Gems 由 skills 取代、NotebookLM 更名 Gemini Notebook）。
 
-## v1.5 — 平台更新 + Claude Skills
+## v1.5 — 平台更新
 
 ### 部署方式
 
 | 部署包 | v1.4 | v1.5 | 知识库版本 |
 | --- | --- | --- | --- |
 | Claude | Claude Projects | Claude Projects（经典版项目） | 2026-05-22（沿用 v1.4 文件，未改动） |
-| Claude Skills | — | 新增：`sdtm-pedia` skill（SKILL.md + 完整知识库） | 2026-11-28（`kb-2026.11.28`） |
 | ChatGPT | 自定义 GPT | ChatGPT Projects | 2026-05-22（沿用 v1.4 文件，未改动） |
 | Gemini | Gem | Gemini skill（`sdtm-pedia` 文件夹） | 2026-05-20（沿用 v1.4 文件，该文件生成于 v1.3；未改动） |
 | Gemini Notebook | NotebookLM | Gemini Notebook（原 NotebookLM） | 2026-05-22（沿用 v1.4 文件，未改动） |
 
-沿用 v1.4 文件的四个部署包尚未包含 2026-11-28 知识库补修的 194 个文件；Claude Skills 为最新版本。
+四个部署包均沿用 v1.4 文件，尚未包含 2026-11-28 知识库补修的 194 个文件。
 
 ### 变更内容
 
-- 15 份管理员部署指南（5 种部署方式 × 中 / 英 / 日）按各平台现行界面、套餐、上限和共享方式重写（官方说明 2026-12-10 查阅）。
-- 新增 Claude Skills 包：`SKILL.md` 加 `kb/` 下的 `kb-2026.11.28` 知识库（296 个文件）；可导入的 ZIP `sdtm-pedia-skill_v1.5.zip` 由 `tools/build_claude_skill.py` 生成。
+- 12 份管理员部署指南（4 种部署方式 × 中 / 英 / 日）按各平台现行界面、套餐、上限和共享方式重写（官方说明 2026-12-10 查阅）。
+- Claude Skills 未列入本版：`claude_skill/` 目录（含 `SKILL.md` 与 `kb-2026.11.28` 知识库 296 个文件）和 `tools/build_claude_skill.py` 保留在仓库中，但不作为发布资产。2026-12-10 在 claude.ai 实测上传时提示「Zip contains too many files (maximum 200)」，本包 ZIP 含 297 个文件，超出上限。后续方向：把知识库合并到 200 个文件以内后再发布。
 - Gemini 包改为 skill 文件夹结构：`sdtm-pedia/SKILL.md`（原指令加 skill 元数据）+ 4 个参考文件。
 - 指令：ChatGPT、Gemini、Gemini Notebook 指令中的平台称呼已更新；Gemini 指令不再假定全量载入。内容规则未变。
 - 沿用的四个部署包中，知识文件与 v1.4 逐字节一致。
@@ -36,8 +35,9 @@ title: "更新日志"
 
 ### 验证
 
-- Claude Skills：在 Claude Code 2.1.341 上做 3 题本机自测，skill 均自动调用，3/3 正确；未在 claude.ai 上测试。
-- 其他平台在 v1.5 未重新测试；此前的得分保留为旧部署方式的历史记录。
+- 2026-12-10 在主人账号上按教程实际部署 Claude Projects、ChatGPT Projects、Gemini Skills，并用「基础验证」题做冒烟验证（3 至 4 题），均回答正确；Gemini Notebook 仅确认旧共享链接可跳转到新域名。这不是 17 题测试集的重新测试。
+- v1.5 未重新运行 17 题测试集；此前的得分保留为旧部署方式的历史记录。
+- Claude Skills（未发布）：在 Claude Code 2.1.341 上做过 3 题本机自测，3/3 正确；claude.ai 上传因文件数超限失败（见上）。
 
 ---
 

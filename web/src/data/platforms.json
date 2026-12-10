@@ -20,26 +20,6 @@
     }
   },
   {
-    "key": "claude-skill",
-    "name": "Claude Skills",
-    "shareUrl": null,
-    "strength": {
-      "zh": "收录最新版完整知识库，适合核对变量定义和受控术语取值",
-      "en": "Carries the latest complete knowledge base; best for checking variable definitions and controlled terminology values",
-      "ja": "最新の完全なナレッジベースを収録し、変数定義や統制用語の値の確認に適しています"
-    },
-    "kb": {
-      "zh": "知识库 2026-11-28 版（kb-2026.11.28，最新）",
-      "en": "Knowledge base 2026-11-28 (kb-2026.11.28, latest)",
-      "ja": "ナレッジベース 2026-11-28 版（kb-2026.11.28、最新）"
-    },
-    "liveNote": {
-      "zh": "需导入自己的账号使用，未提供试用",
-      "en": "Import it into your own account; no demo",
-      "ja": "ご自身のアカウントに取り込んで利用。試用窓口なし"
-    }
-  },
-  {
     "key": "chatgpt",
     "name": "ChatGPT Projects",
     "shareUrl": null,

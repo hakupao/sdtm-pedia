@@ -2,7 +2,7 @@
 
 This guide is for administrators who deploy SDTM Pedia in Claude themselves. The deployment uses a classic Claude Project: the project instructions and 19 knowledge files are added to one project.
 
-> **Knowledge base version**: the knowledge files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, use the Claude Skills bundle.
+> **Knowledge base version**: the knowledge files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, see `knowledge_base/` in this project's GitHub repository.
 
 ## Before You Start
 

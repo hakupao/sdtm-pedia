@@ -5,7 +5,7 @@
 #   releases/$VERSION/                       (the only authoritative source)
 #
 # Outputs:
-#   web/dist-bundles/*_bundle_$VERSION.zip   (4 per-platform GitHub-release zips)
+#   web/dist-bundles/*_bundle_$VERSION.zip   (4 per-platform GitHub-release zips; claude_skill only with INCLUDE_CLAUDE_SKILL=1, not a release asset)
 #   archive/jp_delivery/deliverable/*.zip   (iTMS bundle, includes releases/$VERSION copy)
 #   releases/$VERSION/BUILD_MANIFEST.json     (hash + size record, prevents drift)
 #
