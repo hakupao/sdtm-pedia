@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopNav from '../../components/astro/TopNav.astro';
 import Footer from '../../components/astro/Footer.astro';
 import Icon from '../../components/astro/Icon.astro';
+import PlatformMetrics from '../../components/astro/PlatformMetrics.astro';
 import { CompareFilter } from '../../components/react/CompareFilter';
 import dims from '../../data/compare-dimensions.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
@@ -25,8 +26,10 @@ const t = getUIStrings(lang);
         <p>{t['compare.subhead']}</p>
       </div>
     </section>
-    <section class="p-sec">
+    <PlatformMetrics lang={lang} />
+    <section class="p-sec soft" id="dimensions">
       <div class="page-wrap">
+        <div class="p-sec-h"><small class="kicker">{t['compare.dims.kicker']}</small><h2>{t['compare.dims.h2']}</h2></div>
         <CompareFilter client:load dims={dims} lang={lang} />
       </div>
     </section>

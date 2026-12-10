@@ -35,6 +35,30 @@ test.describe('landing', () => {
       await expect(page.locator('#platforms')).toHaveCount(1);
       await expect(page.locator('#downloads a[href*="/releases/download/"]')).toHaveCount(4);
       await expect(page.locator('#compare tbody tr')).toHaveCount(4);
+      // Quantified comparison: score on every card, four score bars, breakdown table.
+      await expect(page.locator('#platforms .kpi')).toHaveCount(4);
+      await expect(page.locator('#metrics .bar')).toHaveCount(4);
+      await expect(page.locator('#metrics .bar[data-platform="claude"] .val b')).toHaveText('17');
+      await expect(page.locator('#metrics .bar[data-platform="chatgpt"] .val b')).toHaveText('16.5');
+      await expect(page.locator('#metrics tbody tr')).toHaveCount(5);
+      await expect(page.locator('#compare tbody')).toContainText('17/17');
+    });
+
+    test(`/${lang}/compare/ shows the quantified comparison and the full table`, async ({ page }) => {
+      await page.goto(`/${lang}/compare/`);
+      await expect(page.locator('#metrics .bar')).toHaveCount(4);
+      await expect(page.locator('#metrics .m-notes li')).toHaveCount(5);
+      await expect(page.locator('#dimensions tbody tr')).toHaveCount(9);
+      await expect(page.locator('#dimensions tbody')).toContainText('16.5/17');
+    });
+
+    test(`/${lang}/platforms/ and /compare/ fit a phone screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 780 });
+      for (const path of ['platforms', 'compare']) {
+        await page.goto(`/${lang}/${path}/`);
+        const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(sw, `${path} scrollWidth`).toBeLessThanOrEqual(360);
+      }
     });
   }
 });

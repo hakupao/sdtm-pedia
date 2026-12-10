@@ -42,7 +42,7 @@
   "search.unavailable": "Search is currently unavailable",
   "table.dimension": "Dimension",
   "compare.title": "Multi-dimensional comparison",
-  "compare.subhead": "All four platforms compared side by side. Filter by dimension.",
+  "compare.subhead": "Test scores, deployment size and a dimension-by-dimension comparison of the four platforms. The dimension table can be filtered by keyword.",
   "compare.filter.placeholder": "Filter by dimension…",
   "compare.filter.label": "Filter by dimension",
   "nav.kb": "Knowledge base",
@@ -74,5 +74,7 @@
   "docs.prev": "Previous",
   "docs.next": "Next",
   "docs.toc.top": "Back to top",
-  "docs.breadcrumb": "Breadcrumb"
+  "docs.breadcrumb": "Breadcrumb",
+  "compare.dims.kicker": "Side by side",
+  "compare.dims.h2": "Nine dimensions compared"
 }

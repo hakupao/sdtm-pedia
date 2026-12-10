@@ -9,7 +9,7 @@ const t = getUIStrings(lang);
 const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 // The 4 dims surfaced in the preview. Keyed (not sliced) so JSON reorders or
 // front-inserts don't silently swap them out.
-const PREVIEW_KEYS = ['best-at', 'capacity', 'sharing', 'source-boundary'];
+const PREVIEW_KEYS = ['best-at', 'score', 'footprint', 'source-boundary'];
 const previewDims = PREVIEW_KEYS
   .map((k) => dims.find((d) => d.key === k))
   .filter((d): d is (typeof dims)[number] => d !== undefined);

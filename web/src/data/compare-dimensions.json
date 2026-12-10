@@ -1,100 +1,292 @@
 [
   {
     "key": "best-at",
-    "label": { "zh": "最强场景", "en": "Best at", "ja": "最も得意" },
-    "values": {
-      "claude": { "zh": "精确变量+推理", "en": "Precise variables + reasoning", "ja": "精密な変数 + 推論" },
-      "chatgpt": { "zh": "团队共享", "en": "Team sharing", "ja": "チーム共有" },
-      "gemini": { "zh": "长上下文", "en": "Long context", "ja": "長文脈" },
-      "notebooklm": { "zh": "来源边界", "en": "Source boundary", "ja": "出典境界" }
+    "label": {
+      "zh": "最强场景",
+      "en": "Best at",
+      "ja": "最も得意"
     },
-    "winners": ["claude"]
-  },
-  {
-    "key": "capacity",
-    "label": { "zh": "资料承载", "en": "Content handling", "ja": "資料の扱い" },
     "values": {
-      "claude": { "zh": "适合较完整资料", "en": "Good for fuller material", "ja": "まとまった資料に適合" },
-      "chatgpt": { "zh": "适合精简资料包", "en": "Good for compact packages", "ja": "コンパクトな資料に適合" },
-      "gemini": { "zh": "适合较长上下文", "en": "Good for longer context", "ja": "長い文脈に適合" },
-      "notebooklm": { "zh": "适合分组来源", "en": "Good for grouped sources", "ja": "分類済み出典に適合" }
+      "claude": {
+        "zh": "精确变量+推理",
+        "en": "Precise variables + reasoning",
+        "ja": "精密な変数 + 推論"
+      },
+      "chatgpt": {
+        "zh": "团队共享",
+        "en": "Team sharing",
+        "ja": "チーム共有"
+      },
+      "gemini": {
+        "zh": "长上下文",
+        "en": "Long context",
+        "ja": "長文脈"
+      },
+      "notebooklm": {
+        "zh": "来源边界",
+        "en": "Source boundary",
+        "ja": "出典境界"
+      }
     },
-    "winners": ["claude", "gemini"]
-  },
-  {
-    "key": "sharing",
-    "label": { "zh": "团队共享", "en": "Sharing", "ja": "チーム共有" },
-    "values": {
-      "claude": { "zh": "Org/Project", "en": "Org/Project", "ja": "組織/Project" },
-      "chatgpt": { "zh": "Org/Store", "en": "Org/Store", "ja": "組織/Store" },
-      "gemini": { "zh": "Workspace", "en": "Workspace", "ja": "Workspace" },
-      "notebooklm": { "zh": "Email 邀请", "en": "Email invitation", "ja": "メール招待" }
-    },
-    "winners": ["chatgpt"]
-  },
-  {
-    "key": "source-boundary",
-    "label": { "zh": "来源边界", "en": "Source boundary", "ja": "出典境界" },
-    "values": {
-      "claude": { "zh": "清晰", "en": "Clear", "ja": "明確" },
-      "chatgpt": { "zh": "适中", "en": "Moderate", "ja": "標準" },
-      "gemini": { "zh": "适中", "en": "Moderate", "ja": "標準" },
-      "notebooklm": { "zh": "最严格", "en": "Strictest", "ja": "最も厳格" }
-    },
-    "winners": ["notebooklm"]
+    "winners": [
+      "claude"
+    ]
   },
   {
     "key": "score",
-    "label": { "zh": "验证概况", "en": "Validation", "ja": "確認状況" },
-    "values": {
-      "claude": { "zh": "已覆盖复杂查询", "en": "Covers complex lookup", "ja": "複雑な照会を確認済み" },
-      "chatgpt": { "zh": "已覆盖日常查询", "en": "Covers daily lookup", "ja": "日常照会を確認済み" },
-      "gemini": { "zh": "已覆盖综合查询", "en": "Covers synthesis", "ja": "総合照会を確認済み" },
-      "notebooklm": { "zh": "已覆盖来源回查", "en": "Covers source review", "ja": "出典確認を確認済み" }
+    "label": {
+      "zh": "测试集得分（17 题）",
+      "en": "Test-set score (17 questions)",
+      "ja": "テストセット得点（17 問）"
     },
-    "winners": ["claude"]
+    "values": {
+      "claude": {
+        "zh": "17/17（100%）",
+        "en": "17/17 (100%)",
+        "ja": "17/17（100%）"
+      },
+      "chatgpt": {
+        "zh": "16.5/17（97%）",
+        "en": "16.5/17 (97%)",
+        "ja": "16.5/17（97%）"
+      },
+      "gemini": {
+        "zh": "16/17（94%，复测）",
+        "en": "16/17 (94%, re-test)",
+        "ja": "16/17（94%、再テスト）"
+      },
+      "notebooklm": {
+        "zh": "15/17（88%）",
+        "en": "15/17 (88%)",
+        "ja": "15/17（88%）"
+      }
+    },
+    "winners": [
+      "claude"
+    ]
+  },
+  {
+    "key": "regression-check",
+    "label": {
+      "zh": "v1.4 回归抽检（4 题）",
+      "en": "v1.4 regression check (4 questions)",
+      "ja": "v1.4 回帰確認（4 問）"
+    },
+    "values": {
+      "claude": {
+        "zh": "4/4",
+        "en": "4/4",
+        "ja": "4/4"
+      },
+      "chatgpt": {
+        "zh": "4/4",
+        "en": "4/4",
+        "ja": "4/4"
+      },
+      "gemini": {
+        "zh": "未复测",
+        "en": "Not re-tested",
+        "ja": "未再テスト"
+      },
+      "notebooklm": {
+        "zh": "4/4",
+        "en": "4/4",
+        "ja": "4/4"
+      }
+    },
+    "winners": [
+      "claude",
+      "chatgpt",
+      "notebooklm"
+    ]
+  },
+  {
+    "key": "footprint",
+    "label": {
+      "zh": "部署资料（v1.4）",
+      "en": "Deployed material (v1.4)",
+      "ja": "配置資料（v1.4）"
+    },
+    "values": {
+      "claude": {
+        "zh": "19 个文件 · 4.6 MB",
+        "en": "19 files · 4.6 MB",
+        "ja": "19 ファイル · 4.6 MB"
+      },
+      "chatgpt": {
+        "zh": "9 个文件 · 9.3 MB",
+        "en": "9 files · 9.3 MB",
+        "ja": "9 ファイル · 9.3 MB"
+      },
+      "gemini": {
+        "zh": "4 个文件 · 2.2 MB",
+        "en": "4 files · 2.2 MB",
+        "ja": "4 ファイル · 2.2 MB"
+      },
+      "notebooklm": {
+        "zh": "42 个来源 · 9.4 MB",
+        "en": "42 sources · 9.4 MB",
+        "ja": "42 ソース · 9.4 MB"
+      }
+    },
+    "winners": []
+  },
+  {
+    "key": "sharing",
+    "label": {
+      "zh": "团队共享",
+      "en": "Sharing",
+      "ja": "チーム共有"
+    },
+    "values": {
+      "claude": {
+        "zh": "Org/Project",
+        "en": "Org/Project",
+        "ja": "組織/Project"
+      },
+      "chatgpt": {
+        "zh": "Org/Store",
+        "en": "Org/Store",
+        "ja": "組織/Store"
+      },
+      "gemini": {
+        "zh": "Workspace",
+        "en": "Workspace",
+        "ja": "Workspace"
+      },
+      "notebooklm": {
+        "zh": "Email 邀请",
+        "en": "Email invitation",
+        "ja": "メール招待"
+      }
+    },
+    "winners": [
+      "chatgpt"
+    ]
+  },
+  {
+    "key": "source-boundary",
+    "label": {
+      "zh": "来源边界",
+      "en": "Source boundary",
+      "ja": "出典境界"
+    },
+    "values": {
+      "claude": {
+        "zh": "清晰",
+        "en": "Clear",
+        "ja": "明確"
+      },
+      "chatgpt": {
+        "zh": "适中",
+        "en": "Moderate",
+        "ja": "標準"
+      },
+      "gemini": {
+        "zh": "适中",
+        "en": "Moderate",
+        "ja": "標準"
+      },
+      "notebooklm": {
+        "zh": "最严格",
+        "en": "Strictest",
+        "ja": "最も厳格"
+      }
+    },
+    "winners": [
+      "notebooklm"
+    ]
   },
   {
     "key": "subscription",
-    "label": { "zh": "套餐要求", "en": "Subscription", "ja": "サブスク要件" },
+    "label": {
+      "zh": "套餐要求",
+      "en": "Subscription",
+      "ja": "サブスク要件"
+    },
     "values": {
-      "claude": { "zh": "Pro/Team/Ent", "en": "Pro/Team/Ent", "ja": "Pro/Team/Ent" },
-      "chatgpt": { "zh": "Plus/Team/Ent", "en": "Plus/Team/Ent", "ja": "Plus/Team/Ent" },
-      "gemini": { "zh": "Advanced/Workspace", "en": "Advanced/Workspace", "ja": "Advanced/Workspace" },
-      "notebooklm": { "zh": "Pro/Workspace", "en": "Pro/Workspace", "ja": "Pro/Workspace" }
+      "claude": {
+        "zh": "Pro/Team/Ent",
+        "en": "Pro/Team/Ent",
+        "ja": "Pro/Team/Ent"
+      },
+      "chatgpt": {
+        "zh": "Plus/Team/Ent",
+        "en": "Plus/Team/Ent",
+        "ja": "Plus/Team/Ent"
+      },
+      "gemini": {
+        "zh": "Advanced/Workspace",
+        "en": "Advanced/Workspace",
+        "ja": "Advanced/Workspace"
+      },
+      "notebooklm": {
+        "zh": "Pro/Workspace",
+        "en": "Pro/Workspace",
+        "ja": "Pro/Workspace"
+      }
     },
     "winners": []
   },
   {
     "key": "internet",
-    "label": { "zh": "联网能力", "en": "Internet", "ja": "インターネット" },
-    "values": {
-      "claude": { "zh": "需手开", "en": "Manual enablement", "ja": "手動で有効化" },
-      "chatgpt": { "zh": "默认开", "en": "On by default", "ja": "デフォルト有効" },
-      "gemini": { "zh": "默认开", "en": "On by default", "ja": "デフォルト有効" },
-      "notebooklm": { "zh": "in-KB-only", "en": "in-KB-only", "ja": "in-KB-only" }
+    "label": {
+      "zh": "联网检索",
+      "en": "Web access",
+      "ja": "Web 検索"
     },
-    "winners": ["chatgpt", "gemini"]
-  },
-  {
-    "key": "file-limit",
-    "label": { "zh": "文件数上限", "en": "File limit", "ja": "ファイル数上限" },
     "values": {
-      "claude": { "zh": "按平台规则", "en": "Platform-dependent", "ja": "プラットフォーム依存" },
-      "chatgpt": { "zh": "按平台规则", "en": "Platform-dependent", "ja": "プラットフォーム依存" },
-      "gemini": { "zh": "无显式", "en": "No explicit file cap", "ja": "明示上限なし" },
-      "notebooklm": { "zh": "50/notebook", "en": "50/notebook", "ja": "50/notebook" }
+      "claude": {
+        "zh": "可手动开启",
+        "en": "Can be enabled manually",
+        "ja": "手動で有効化可能"
+      },
+      "chatgpt": {
+        "zh": "可手动开启",
+        "en": "Can be enabled manually",
+        "ja": "手動で有効化可能"
+      },
+      "gemini": {
+        "zh": "可手动开启",
+        "en": "Can be enabled manually",
+        "ja": "手動で有効化可能"
+      },
+      "notebooklm": {
+        "zh": "不联网，仅依据已上传资料",
+        "en": "None; uploaded material only",
+        "ja": "なし（アップロード資料のみ）"
+      }
     },
-    "winners": ["claude", "gemini"]
+    "winners": []
   },
   {
     "key": "worst-at",
-    "label": { "zh": "最弱场景", "en": "Worst at", "ja": "最も苦手" },
+    "label": {
+      "zh": "最弱场景",
+      "en": "Worst at",
+      "ja": "最も苦手"
+    },
     "values": {
-      "claude": { "zh": "实时联网", "en": "Real-time web access", "ja": "リアルタイム Web アクセス" },
-      "chatgpt": { "zh": "长尾术语", "en": "Long-tail terminology", "ja": "長尾用語" },
-      "gemini": { "zh": "团队共享(非Workspace)", "en": "Team sharing outside Workspace", "ja": "Workspace 外のチーム共有" },
-      "notebooklm": { "zh": "in-KB 外问题", "en": "Out-of-KB questions", "ja": "KB 外の質問" }
+      "claude": {
+        "zh": "实时联网",
+        "en": "Real-time web access",
+        "ja": "リアルタイム Web アクセス"
+      },
+      "chatgpt": {
+        "zh": "长尾术语",
+        "en": "Long-tail terminology",
+        "ja": "長尾用語"
+      },
+      "gemini": {
+        "zh": "团队共享(非Workspace)",
+        "en": "Team sharing outside Workspace",
+        "ja": "Workspace 外のチーム共有"
+      },
+      "notebooklm": {
+        "zh": "资料范围以外的问题",
+        "en": "Questions outside the uploaded material",
+        "ja": "資料の範囲外の質問"
+      }
     },
     "winners": []
   }

@@ -42,7 +42,7 @@
   "search.unavailable": "搜索暂不可用",
   "table.dimension": "维度",
   "compare.title": "多维度比较",
-  "compare.subhead": "四个平台横向比较，可按维度关键词筛选。",
+  "compare.subhead": "四个平台的测试得分、部署规模及各维度比较。维度表可按关键词筛选。",
   "compare.filter.placeholder": "按维度筛选…",
   "compare.filter.label": "按维度筛选",
   "nav.kb": "知识库",
@@ -74,5 +74,7 @@
   "docs.prev": "上一篇",
   "docs.next": "下一篇",
   "docs.toc.top": "回到顶部",
-  "docs.breadcrumb": "当前位置"
+  "docs.breadcrumb": "当前位置",
+  "compare.dims.kicker": "逐项比较",
+  "compare.dims.h2": "九个维度的横向比较"
 }

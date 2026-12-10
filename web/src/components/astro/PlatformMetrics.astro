@@ -1,0 +1,104 @@
+---
+// Quantified four-platform comparison: test-set score bars, per-group breakdown,
+// v1.4 check and deployed size, with the measurement notes. Static (no JS).
+import Icon from './Icon.astro';
+import {
+  PLATFORM_METRICS, SMOKE_TOTAL, GROUP_TOTALS, CHECK_TOTAL, pct, fmt,
+} from '../../data/platform-metrics';
+import { METRICS } from '../../i18n/metrics';
+import type { Lang } from '../../i18n/helpers';
+interface Props { lang: Lang; soft?: boolean; }
+const { lang, soft = false } = Astro.props;
+const c = METRICS[lang];
+const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
+const top = Math.max(...PLATFORM_METRICS.map((m) => m.score));
+const groupRows = (['core', 'premise', 'extended'] as const).map((k) => {
+  const best = Math.max(...PLATFORM_METRICS.map((m) => m[k]));
+  return { k, total: GROUP_TOTALS[k], best };
+});
+---
+<section id="metrics" class:list={['p-sec', { soft }]}>
+  <div class="page-wrap">
+    <div class="p-sec-h"><small class="kicker">{c.kicker}</small><h2>{c.h2}</h2><p class="lead">{c.lead}</p></div>
+
+    <div class="p-card scores">
+      <h3>{c.scoreH}</h3>
+      <ul class="bars">
+        {PLATFORM_METRICS.map((m) => (
+          <li class="bar" data-platform={m.key}>
+            <div class="row">
+              <span class="name">{NAMES[m.key]}{m.retest && <span class="tag">{c.retestMark}</span>}{m.score === top && <span class="tag best">★ {c.best}</span>}</span>
+              <span class="val"><b>{fmt(m.score)}</b><span class="of"> / {SMOKE_TOTAL}</span><span class="pc">{pct(m.score, SMOKE_TOTAL)}%</span></span>
+            </div>
+            <div class="track" role="img" aria-label={`${NAMES[m.key]} ${fmt(m.score)} / ${SMOKE_TOTAL}`}><div class="fill" style={`width:${(m.score / SMOKE_TOTAL) * 100}%`}></div></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <h3 class="tbl-h">{c.tableH}</h3>
+    <div class="p-table-wrap">
+      <table class="p-table metrics-table">
+        <thead>
+          <tr><th></th>{PLATFORM_METRICS.map((m) => <th>{NAMES[m.key]}</th>)}</tr>
+        </thead>
+        <tbody>
+          {groupRows.map((g) => (
+            <tr>
+              <td>{c.rows[g.k]}<span class="hint">{c.rowHints[g.k]}</span></td>
+              {PLATFORM_METRICS.map((m) => (
+                <td class={m[g.k] === g.best ? 'win' : ''}>{fmt(m[g.k])} / {g.total}</td>
+              ))}
+            </tr>
+          ))}
+          <tr>
+            <td>{c.rows.check}<span class="hint">{c.rowHints.check}</span></td>
+            {PLATFORM_METRICS.map((m) => (
+              m.check === null
+                ? <td class="na">{c.notVerified}</td>
+                : <td class={m.check === CHECK_TOTAL ? 'win' : ''}>{m.check} / {CHECK_TOTAL}</td>
+            ))}
+          </tr>
+          <tr>
+            <td>{c.rows.bundle}<span class="hint">{c.rowHints.bundle}</span></td>
+            {PLATFORM_METRICS.map((m) => (
+              <td>{c.files(m.files, m.key === 'notebooklm')}<span class="sub">{m.sizeMB} MB</span></td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="m-notes">
+      {c.notes.map((n) => <li><Icon name="info" size={14} /><span>{n}</span></li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .lead { margin-top: 10px; color: var(--ink-mute); font-size: 15px; line-height: 1.65; }
+  .scores { padding: 22px 24px; }
+  h3 { font-size: 16px; font-weight: 700; }
+  .bars { list-style: none; margin: 6px 0 0; padding: 0; }
+  .bar { margin-top: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 14.5px; }
+  .name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+  .tag { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--rule); color: var(--ink-mute); background: var(--bg-alt); }
+  .tag.best { border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); color: var(--accent); background: var(--accent-soft); }
+  .val { font-variant-numeric: tabular-nums; color: var(--ink-mute); white-space: nowrap; }
+  .val b { font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .of { font-size: 13.5px; }
+  .pc { margin-left: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .track { height: 10px; border-radius: 99px; background: var(--bg-alt); margin-top: 7px; overflow: hidden; border: 1px solid var(--rule); }
+  .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .tbl-h { margin: 32px 0 14px; }
+  .metrics-table td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .metrics-table td:first-child { white-space: normal; min-width: 210px; }
+  .hint { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--ink-faint); line-height: 1.5; }
+  .sub { display: block; font-size: 12.5px; color: var(--ink-faint); }
+  .na { color: var(--ink-faint); font-style: normal; }
+  .m-notes { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; max-width: 880px; }
+  .m-notes li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.65; color: var(--ink-mute); }
+  .m-notes :global(.icon) { flex: none; margin-top: 4px; color: var(--ink-faint); }
+  @media (max-width: 480px) { .scores { padding: 18px 16px; } .val b { font-size: 18px; } }
+</style>

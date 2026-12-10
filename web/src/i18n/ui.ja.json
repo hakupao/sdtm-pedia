@@ -42,7 +42,7 @@
   "search.unavailable": "検索を利用できません",
   "table.dimension": "観点",
   "compare.title": "多観点比較",
-  "compare.subhead": "4 プラットフォームを横並びで比較します。観点のキーワードで絞り込めます。",
+  "compare.subhead": "4 プラットフォームのテスト得点、配置規模、観点別の比較を示します。観点の表はキーワードで絞り込めます。",
   "compare.filter.placeholder": "観点で絞り込み…",
   "compare.filter.label": "観点で絞り込み",
   "nav.kb": "ナレッジベース",
@@ -74,5 +74,7 @@
   "docs.prev": "前へ",
   "docs.next": "次へ",
   "docs.toc.top": "ページ上部へ",
-  "docs.breadcrumb": "現在位置"
+  "docs.breadcrumb": "現在位置",
+  "compare.dims.kicker": "観点別の比較",
+  "compare.dims.h2": "9 つの観点による横断比較"
 }

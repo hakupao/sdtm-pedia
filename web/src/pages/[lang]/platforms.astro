@@ -4,6 +4,7 @@
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import Icon from '../../components/astro/Icon.astro';
 import PlatformsSection from '../../components/astro/PlatformsSection.astro';
+import PlatformMetrics from '../../components/astro/PlatformMetrics.astro';
 import ComparePreviewSection from '../../components/astro/ComparePreviewSection.astro';
 import DemoSection from '../../components/astro/DemoSection.astro';
 import DownloadsSection from '../../components/astro/DownloadsSection.astro';
@@ -25,6 +26,7 @@ const t = getUIStrings(lang);
     </div>
   </section>
   <PlatformsSection lang={lang} />
+  <PlatformMetrics lang={lang} />
   <ComparePreviewSection lang={lang} />
   <DemoSection lang={lang} />
   <DownloadsSection lang={lang} />
