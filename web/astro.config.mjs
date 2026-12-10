@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import remarkMdLinkRewrite from './remark-md-link-rewrite.mjs';
 
 export default defineConfig({
-  site: 'https://sdtm-pedia.pages.dev',  // replace with custom domain when set
+  site: 'https://sdtm.bojiangz.com',  // primary public entry (owner decision 2026-12-10); sdtm-pedia.pages.dev serves the same build
   integrations: [
     react(),
     sitemap(),
