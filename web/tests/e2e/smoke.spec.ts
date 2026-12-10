@@ -23,6 +23,8 @@ test.describe('landing', () => {
       await expect(page.locator('body')).not.toContainText('Internal release');
       await expect(page.locator(`a[href="/${lang}/guide/user-guide/"]`).first()).toBeVisible();
       await expect(page.locator(`main a[href="/${lang}/platforms/"]`)).toHaveCount(1);
+      // Landing weight reset must not flatten the buttons.
+      await expect(page.locator('main .hero .btn.primary')).toHaveCSS('font-weight', '600');
     });
 
     test(`/${lang}/platforms/ keeps the frozen four-platform content and downloads`, async ({ page }) => {
@@ -71,6 +73,20 @@ test('guide release docs have first-class zh/en/ja versions instead of fallback 
     await expect(page.locator('article')).not.toContainText('翻译待补');
     await expect(page.locator('article')).not.toContainText('翻訳準備中');
   }
+});
+
+test('mobile menu closes after following an in-page link', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/zh/');
+  const toggle = page.locator('#mobile-nav-toggle');
+  const menu = page.locator('#mobile-nav-content');
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await expect(menu).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await menu.locator('a[href="/zh/#kb"]').click();
+  await expect(menu).toBeHidden();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('docs reader renders user-guide in zh', async ({ page }) => {

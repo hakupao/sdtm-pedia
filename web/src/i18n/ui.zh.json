@@ -1,6 +1,5 @@
 {
   "nav.guide": "文档",
-  "nav.tryOnline": "在线试用 ↗",
   "nav.platforms": "部署包",
   "nav.demo": "在线演示",
   "nav.deploy": "部署",
@@ -61,6 +60,7 @@
   "platforms.frozen": "多平台部署线 (Claude / ChatGPT / Gemini / NotebookLM) 已于 2026-06-15 冻结, 不再更新。下面的教程、比较和下载包原样保留, 供参考。",
   "platforms.back": "← 返回首页",
   "footer.disclaimer": "内容来自 CDISC 公开发布的标准; 本站与 CDISC 无隶属、赞助或背书关系, 正式依据请查 CDISC 原文。",
-  "footer.license": "知识库 CC BY 4.0 · 问答服务代码 MIT",
-  "footer.by": "作者"
+  "footer.license": "知识库 (整理部分) CC BY 4.0 · 问答服务代码 MIT",
+  "footer.by": "作者",
+  "nav.main": "主导航"
 }

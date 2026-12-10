@@ -15,7 +15,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 const classCount = (k: string) => domains.filter((d) => d.class === k).length;
 const sources = [
   { path: 'domains/AE/spec.md', tag: 'AESEV', sub: 'Severity/Intensity · Char · Perm · C66769' },
-  { path: 'terminology/core/general_part4.md', tag: 'C66742', sub: 'No Yes Response' },
+  { path: 'domains/AE/spec.md', tag: 'AESER', sub: 'Serious Event · Char · Exp · C66742 (No Yes Response)' },
   { path: 'domains/AE/examples.md', tag: 'Example 1', sub: '' },
 ];
 const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
@@ -45,7 +45,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
         <div class="demo-body">
           <div class="q">{c.demoQ}</div>
           <div class="a">
-            <h4>{c.demoH}</h4>
+            <p class="demo-h">{c.demoH}</p>
             <p>{c.demoA.map((s, i) => <Fragment>{s}<span class="cite">{i + 1}</span></Fragment>)}{lang === 'ja' ? '。' : lang === 'en' ? '.' : '。'}</p>
           </div>
           <ol class="srcs">
@@ -165,7 +165,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
         <div class="avatar" aria-hidden="true">{initials}</div>
         <div>
           <small class="kicker">{c.author.kicker}</small>
-          <h3>{AUTHOR.name}</h3>
+          <h2 class="author-name">{AUTHOR.name}</h2>
           <p>{AUTHOR.role} · {c.author.bio}</p>
         </div>
         <div class="links-row">
@@ -206,8 +206,12 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
     line-height: 1.65;
     color: var(--ink);
   }
-  /* Neutralise global.css's blanket weight-600 on UI text inside the landing. */
-  .lp :where(p, span, div, li, dt, dd, a, small, figcaption, code) { font-weight: 400; }
+  /* Neutralise global.css's blanket weight-600 on UI text inside the landing.
+     Specificity (0,2,0): beats global.css (0,1,1); ties with the scoped class rules
+     below, which win because they come later. Sizes here deliberately skip the
+     global +3px --ui-font-bump: the landing uses mockup A's designed sizes and
+     only follows --ui-font-scale. */
+  :global(.lp.lp :where(p, span, div, li, dt, dd, a, small, figcaption, code)) { font-weight: 400; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
   code { font-family: var(--font-mono); }
 
@@ -251,7 +255,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
     border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: calc(14.5px * var(--s));
   }
   .a { margin-top: 16px; font-size: calc(14.5px * var(--s)); }
-  .a h4 { font-size: calc(15px * var(--s)); font-weight: 700; margin-bottom: 6px; }
+  .a .demo-h { font-size: calc(15px * var(--s)); font-weight: 700; margin-bottom: 6px; color: var(--ink); }
   .a p { color: var(--ink-mute); }
   .cite {
     display: inline-flex; font-size: calc(11.5px * var(--s)); font-weight: 600; color: var(--accent); background: var(--accent-soft);
@@ -350,7 +354,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
     background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 30%, var(--card)), color-mix(in srgb, var(--accent-2) 30%, var(--card)));
     color: var(--accent);
   }
-  .author h3 { font-size: calc(22px * var(--s)); font-weight: 700; margin-top: 2px; }
+  .author .author-name { font-size: calc(22px * var(--s)); font-weight: 700; margin-top: 2px; }
   .author p { color: var(--ink-mute); }
   .links-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
   .platforms-link { margin-top: 28px; font-size: calc(14px * var(--s)); }

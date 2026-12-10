@@ -23,8 +23,8 @@ const links = [
     <a href={home} class="logo" aria-label="SDTM Pedia">
       <i aria-hidden="true"></i><span>SDTM Pedia</span>
     </a>
-    <button id="mobile-nav-toggle" class="menu-btn" aria-label={t['nav.menu.open']} aria-expanded="false" aria-controls="mobile-nav-content">☰</button>
-    <nav id="mobile-nav-content" class="nav hidden" aria-label="Main">
+    <button id="mobile-nav-toggle" class="menu-btn" aria-label={t['nav.menu.open']} data-label-open={t['nav.menu.open']} data-label-close={t['nav.menu.close']} aria-expanded="false" aria-controls="mobile-nav-content">☰</button>
+    <nav id="mobile-nav-content" class="nav hidden" aria-label={t['nav.main']}>
       <div class="links">
         {links.map((l) => <a href={l.href}>{l.label}</a>)}
       </div>
@@ -59,9 +59,17 @@ const links = [
 <script>
   const btn = document.getElementById('mobile-nav-toggle');
   const nav = document.getElementById('mobile-nav-content');
-  btn?.addEventListener('click', () => {
-    const wasHidden = nav?.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!wasHidden));
+  const setOpen = (open: boolean) => {
+    if (!btn || !nav) return;
+    nav.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
+  };
+  btn?.addEventListener('click', () => setOpen(nav?.classList.contains('hidden') ?? false));
+  // Close the overlay menu after following an in-page link, or on Escape.
+  nav?.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
   });
 </script>
 

@@ -1,6 +1,5 @@
 {
   "nav.guide": "ドキュメント",
-  "nav.tryOnline": "オンラインで試す ↗",
   "nav.platforms": "配布パッケージ",
   "nav.demo": "デモ",
   "nav.deploy": "デプロイ",
@@ -61,6 +60,7 @@
   "platforms.frozen": "マルチプラットフォーム展開 (Claude / ChatGPT / Gemini / NotebookLM) は 2026-06-15 に凍結され、今後は更新しません。以下のチュートリアル・比較・ダウンロードは参考としてそのまま残しています。",
   "platforms.back": "← ホームへ戻る",
   "footer.disclaimer": "内容は CDISC が公開している標準に基づきます。本サイトは CDISC と提携・後援・承認の関係はありません。正式な根拠は CDISC の原文を確認してください。",
-  "footer.license": "知識ベース CC BY 4.0 · Q&A サービスのコード MIT",
-  "footer.by": "作者"
+  "footer.license": "知識ベース (整理部分) CC BY 4.0 · Q&A サービスのコード MIT",
+  "footer.by": "作者",
+  "nav.main": "メインナビゲーション"
 }

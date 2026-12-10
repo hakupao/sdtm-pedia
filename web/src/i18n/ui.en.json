@@ -1,6 +1,5 @@
 {
   "nav.guide": "Guide",
-  "nav.tryOnline": "Try online ↗",
   "nav.platforms": "Bundles",
   "nav.demo": "Demo",
   "nav.deploy": "Deploy",
@@ -61,6 +60,7 @@
   "platforms.frozen": "The multi-platform deployment line (Claude / ChatGPT / Gemini / NotebookLM) was frozen on 2026-06-15 and is no longer updated. The tutorials, comparison and download bundles below are kept as they were, for reference.",
   "platforms.back": "← Back to home",
   "footer.disclaimer": "Content comes from standards published by CDISC; this site is not affiliated with, sponsored or endorsed by CDISC. Check the CDISC originals for authoritative use.",
-  "footer.license": "Knowledge base CC BY 4.0 · Q&A service code MIT",
-  "footer.by": "By"
+  "footer.license": "Knowledge base (curation) CC BY 4.0 · Q&A service code MIT",
+  "footer.by": "By",
+  "nav.main": "Main"
 }
