@@ -39,7 +39,10 @@ Then summarize to the user: current status, open issues, and suggested next step
   `docs/TRACEABILITY.md` → worklog) → `tools/check_links.py` live docs 计数不升 →
   README{,_CN}.md 的 KB 徽章与「当前 kb-…」改为将打的 tag → commit →
   `git push origin main` (origin 已配两个 push URL, 一次推两处) → 打 KB tag `kb-YYYY.MM.DD`
-  (annotated, 同日多次加 `.N`) 并 push → 提醒用户到 sdtm-rag 仓说「KB 更新」, submodule 钉到该 tag
+  (annotated, 同日多次加 `.N`) 并 push → `gh release create <tag> --verify-tag --latest`, 标题「kb-… — <主题>」,
+  正文一段英文: 修复范围、改动文件数 (`git diff --shortstat <上个 kb tag> <tag> -- knowledge_base`)、
+  sdtm-rag 钉在此 tag、compare 链接 (样例: Release `kb-2026.11.28`) →
+  提醒用户到 sdtm-rag 仓说「KB 更新」, submodule 钉到该 tag
 - **「网站更新」** — 改 `web/` 或 `releases/v1.4/` → `cd web && npm ci && npm run build`
   (页数不应无故变化) → commit + push → 确认 Cloudflare Pages 部署成功、
   https://sdtm.bojiangz.com/ 正常

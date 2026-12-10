@@ -26,8 +26,8 @@ graph LR
 
 ## 如何使用知识库
 
-- **在 AI 平台上用**——直接用在线实例，或自部署发布包，见[快速开始](#快速开始)。
 - **当作纯 Markdown 用**——让 Claude Code、Cursor 或任何支持读文件的 LLM 指向 `knowledge_base/`。从 `INDEX.md` 进入，再用 `ROUTING.md`（问题 → 文件）和 `VARIABLE_INDEX.md`（变量 → domain）定位。
+- **在 AI 平台上用**——直接用在线实例，或自部署发布包，见[快速开始](#快速开始)。
 - **人工阅读**——每个 domain 目录都有 `spec.md`（变量）、`assumptions.md`（业务规则）和 `examples.md`（数据示例）。
 
 ## 质量与验证
@@ -233,7 +233,7 @@ sdtm-pedia/
 
 > Claude Projects 无法通过链接分享——如需使用，请用下方"方式 A"自行部署。
 
-### 方式 A — 在主流 AI 平台自部署（推荐）
+### 方式 A：自行部署存档的平台包（2026-06-15 冻结）
 
 [`releases/v1.4/`](../releases/v1.4/)（最新版, 2026-05-22）提供 **4 个平台**（Claude Projects / ChatGPT GPTs / Gemini Gems / NotebookLM）的开箱即用部署包。每个平台子目录自成一体：system prompt + 上传文件 + 三语教程（zh/en/ja）；同样的包也可以从 [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) 下载 zip。早期 release（`releases/v1.{0,1,2,3}/`）作为不可变历史保留。注意: **v1.4 起 Gemini 切换到 MAINTAINED_NO_SANITY_TEST 模式** — 仍交付 bundle, 但停 sanity 测试, 用户自验。
 
@@ -287,3 +287,4 @@ SEX 绑定哪个 codelist？
 - [x] Phase 6.5 — 多平台 AI 部署 + Release v1.0 → v1.4（4 平台，最新 `releases/v1.4/`；v1.4 起 Gemini 转 MAINTAINED_NO_SANITY_TEST）
 - [x] Deep Verification — PDF→KB 字面级 atom 逐条审计（已完成：P1–P7，覆盖率 99.02%，详见[质量与验证](#质量与验证)）
 - [x] Phase 7 — RAG 问答 + 知识图谱服务：已拆到 [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag)（见上文[生态](#生态)）
+- [x] Tier B 内容补修 —— 174 节，随 `kb-2026.11.28` 发布（见 [TRACEABILITY §7](TRACEABILITY.md)）

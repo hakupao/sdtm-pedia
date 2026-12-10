@@ -35,7 +35,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
         <div class="cta">
           <a class="btn primary" href={QA_URL} target="_blank" rel="noopener noreferrer"><Icon name="message" size={17} />{c.ctaAsk}<Icon name="external" size={15} /></a>
           <a class="btn ghost" href="#kb"><Icon name="layers" size={17} />{c.ctaKb}</a>
-          <a class="btn ghost" href={`/${lang}/guide/user-guide/`}><Icon name="book" size={17} />{c.ctaDocs}</a>
+          <a class="btn ghost" href={`${REPO_KB}/blob/main/${lang === 'zh' ? 'README_CN.md' : 'README.md'}`} target="_blank" rel="noopener"><Icon name="book" size={17} />{c.ctaDocs}<Icon name="external" size={15} /></a>
           <a class="btn ghost icon-only" href={REPO_KB} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" size={18} /></a>
         </div>
         <p class="trust">{c.trust}</p>
@@ -179,7 +179,7 @@ const initials = AUTHOR.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
               <div class="track"><div class="fill" style={`width:${r.pct}%`}></div></div>
             </div>
           ))}
-          <p class="note">{EVAL_DATE} {c.ev.rerun} · <code>{EVAL_CMD}</code> · {c.ev.unmet}</p>
+          <p class="note">{EVAL_DATE} {c.ev.rerun} · <code>{EVAL_CMD}</code> · <a href={`${REPO_RAG}/blob/main/docs/project_details.md#evaluation`} target="_blank" rel="noopener">{c.ev.unmet}</a></p>
         </div>
         <div class="card">
           <h3>{c.ev.kbH}</h3>

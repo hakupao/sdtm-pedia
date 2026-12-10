@@ -14,7 +14,7 @@ const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SDTM Pedia — multilingual knowledge base and source-grounded Q&A for CDISC SDTM</title>
-    <meta name="description" content="The CDISC SDTM documentation is extensive and published in English only. SDTM Pedia structures it into a navigable knowledge base; sdtm-rag answers questions in the user's language, with every answer traceable to its source." />
+    <meta name="description" content="The CDISC SDTM documentation is extensive and published in English only. SDTM Pedia structures it into a navigable knowledge base; sdtm-rag answers questions in the language in which they are asked, and every answer lists the knowledge-base sources it retrieved, each linked to the corresponding file." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={abs('/')} />
     <meta property="og:title" content="SDTM Pedia" />

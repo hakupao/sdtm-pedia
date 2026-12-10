@@ -26,8 +26,8 @@ graph LR
 
 ## How to Use the Knowledge Base
 
-- **On an AI platform** — use a hosted instance or self-deploy a release bundle; see [Quick Start](#quick-start).
 - **As plain Markdown** — point Claude Code, Cursor or any file-aware LLM at `knowledge_base/`. Start from `INDEX.md`, then `ROUTING.md` (question → file) and `VARIABLE_INDEX.md` (variable → domain).
+- **On an AI platform** — use a hosted instance or self-deploy a release bundle; see [Quick Start](#quick-start).
 - **Read it yourself** — every domain folder has `spec.md` (variables), `assumptions.md` (business rules) and `examples.md` (worked data examples).
 
 ## Quality & Verification
@@ -233,7 +233,7 @@ Pre-built instances you can open and use right away — no install, no API key. 
 
 > Claude Projects cannot be shared by link — to use it, deploy your own via Option A below.
 
-### Option A — Self-deploy on a hosted AI platform (recommended)
+### Option A — Self-deploy an archived platform bundle (frozen 2026-06-15)
 
 A turn-key release bundle for **4 platforms** (Claude Projects, ChatGPT GPTs, Gemini Gems, NotebookLM) ships at [`releases/v1.4/`](../releases/v1.4/) (latest, 2026-05-22); the same bundles are downloadable as zips from [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases). Each platform sub-directory is self-contained: system prompt + uploads + step-by-step tutorial in 3 languages (zh/en/ja). Earlier releases (`releases/v1.{0,1,2,3}/`) remain immutable for reference. Note: **Gemini is MAINTAINED_NO_SANITY_TEST from v1.4 onwards** — bundle still ships, but sanity testing was discontinued; users self-verify.
 
@@ -287,3 +287,4 @@ The knowledge base is plain Markdown — it works with any LLM that supports fil
 - [x] Phase 6.5 — Multi-platform AI deployment + Releases v1.0 → v1.4 (4 platforms, latest at `releases/v1.4/`; Gemini MAINTAINED_NO_SANITY_TEST from v1.4)
 - [x] Deep verification — literal-level PDF→KB atom-by-atom audit (COMPLETE: P1–P7, coverage 99.02%, see [Quality & Verification](#quality--verification))
 - [x] Phase 7 — RAG Q&A + knowledge graph service: moved to [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) (see [Ecosystem](#ecosystem))
+- [x] Tier B content repair — 174 sections, released as `kb-2026.11.28` (see [TRACEABILITY §7](TRACEABILITY.md))

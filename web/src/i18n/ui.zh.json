@@ -1,5 +1,6 @@
 {
-  "nav.guide": "文档",
+  "nav.guide": "部署包文档（存档）",
+  "docs.archive.note": "本页为 2026-05 发布的四平台部署包 v1.4 文档，该工作线已于 2026-06-15 冻结，内容保持发布时原样。知识库现状与核验方法请见 GitHub 上的 README 与 METHODOLOGY。",
   "nav.platforms": "四平台部署包（存档）",
   "nav.demo": "演示",
   "nav.deploy": "部署",

@@ -1,5 +1,6 @@
 {
-  "nav.guide": "Docs",
+  "nav.guide": "Bundle docs (archive)",
+  "docs.archive.note": "This page belongs to the v1.4 four-platform bundle documentation released in May 2026. That line of work was frozen on 15 June 2026 and the page is kept as published. For the current state of the knowledge base and its verification, see the README and METHODOLOGY on GitHub.",
   "nav.platforms": "Four-platform bundles (archive)",
   "nav.demo": "Demo",
   "nav.deploy": "Deploy",
@@ -53,7 +54,7 @@
   "platforms.title": "Four-platform bundles (archive)",
   "platforms.frozen": "The multi-platform deployment line (Claude / ChatGPT / Gemini / NotebookLM) was frozen on 2026-06-15 and is no longer updated. The tutorials, comparison and download bundles below are kept as they were, for reference.",
   "platforms.back": "Back to home",
-  "footer.disclaimer": "Content is derived from standards published by CDISC. This site is not affiliated with, sponsored or endorsed by CDISC; refer to the CDISC originals for authoritative use.",
+  "footer.disclaimer": "Content is derived from standards published by CDISC. This site is not affiliated with, sponsored by or endorsed by CDISC. For authoritative use, consult the documents CDISC publishes.",
   "footer.license": "Knowledge base (curation) CC BY 4.0 · Q&A service code MIT",
   "nav.main": "Main",
   "lang.label": "Language",

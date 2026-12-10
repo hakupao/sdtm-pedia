@@ -1,6 +1,6 @@
 # Methodology and Verification Statement
 
-> Last updated: 2026-11-25 · The verification track described in §2 closed on 2026-05-12.
+> Last updated: 2026-12-10 · The verification track described in §2 closed on 2026-05-12.
 
 ## Purpose
 
@@ -41,7 +41,9 @@ The knowledge base was produced through a seven-phase pipeline. Each phase is do
 | 6 | Retrieval optimization (routing layer; reverse variable index) | `ROUTING.md`; `VARIABLE_INDEX.md` (1,523 variables) |
 | 6.5 | AI platform deployment | Four-platform release bundle |
 
-In parallel with the seven-phase pipeline, an independent **atom-level literal verification audit** reconciled each atomic claim in the knowledge base against the source PDF (2026-04-24 → 2026-05-12, phases P0–P7). It is **complete**: 12,487 PDF atoms and 10,435 knowledge-base atoms were extracted; coverage reached **99.02%** (adjusted denominator); **0** atoms were judged HALLUCINATED; Issues 5–16 were found and repaired; the final spot-check content error rate was 3.3% (2/60). Known residual: 437 UNSOURCED_MANUAL atoms (present in the KB, not located in the PDF) were not individually adjudicated, and MEDIUM-tier (Tier B) refinements were stopped after the 99.02% gate passed. Summary: [`archive/deep_verification/RETROSPECTIVE.md`](archive/deep_verification/RETROSPECTIVE.md); per-batch evidence: [`archive/deep_verification/evidence/checkpoints/`](archive/deep_verification/evidence/checkpoints).
+In parallel with the seven-phase pipeline, an independent **atom-level literal verification audit** reconciled each atomic claim in the knowledge base against the source PDF (2026-04-24 → 2026-05-12, phases P0–P7). It is **complete**: 12,487 PDF atoms and 10,435 knowledge-base atoms were extracted; coverage reached **99.02%** (adjusted denominator); **0** atoms were judged HALLUCINATED; Issues 5–16 were found and repaired; the final spot-check content error rate was 3.3% (2/60). Known residual: 437 UNSOURCED_MANUAL atoms (present in the KB, not located in the PDF) were not individually adjudicated, and MEDIUM-tier (Tier B) refinements were deferred after the 99.02% gate passed (completed in 2026-11, see below). Summary: [`archive/deep_verification/RETROSPECTIVE.md`](archive/deep_verification/RETROSPECTIVE.md); per-batch evidence: [`archive/deep_verification/evidence/checkpoints/`](archive/deep_verification/evidence/checkpoints).
+
+Follow-up (2026-11): the MEDIUM-tier (Tier B) sections set aside above were repaired in a separate pass and released as `kb-2026.11.28` (193 files changed; every added line traced back to its PDF page). The 99.02% figure describes the knowledge base as audited in May 2026 and was not re-measured on the same basis afterwards; see [docs/TRACEABILITY.md §7](docs/TRACEABILITY.md).
 
 ## 3. Traceability — auditing an individual answer
 

@@ -21,7 +21,9 @@ test.describe('landing', () => {
       await expect(page.locator('body')).not.toContainText('V1.0 RELEASE');
       await expect(page.locator('body')).not.toContainText('内部发布版');
       await expect(page.locator('body')).not.toContainText('Internal release');
-      await expect(page.locator(`main a[href="/${lang}/guide/user-guide/"]`).first()).toBeVisible();
+      const readme = lang === 'zh' ? 'README_CN.md' : 'README.md';
+      await expect(page.locator(`main .hero a[href="https://github.com/hakupao/sdtm-pedia/blob/main/${readme}"]`)).toBeVisible();
+      await expect(page.locator('main #eval a[href$="/docs/project_details.md#evaluation"]')).toHaveCount(1);
       await expect(page.locator(`main a[href="/${lang}/platforms/"]`)).toHaveCount(1);
       await expect(page.locator('main .hero .btn.primary')).toHaveCSS('font-weight', '600');
       // Header and footer carry the author and both sites.

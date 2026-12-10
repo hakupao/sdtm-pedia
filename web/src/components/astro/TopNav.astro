@@ -186,6 +186,13 @@ const themeLabels = { light: t['theme.light'], dark: t['theme.dark'], system: t[
     .bar { gap: 24px; }
     .search { width: 36px; justify-content: center; padding: 0; }
   }
+  /* The archive label on the docs link is long (ja especially); keep the nav compact. */
+  @media (min-width: 1120px) {
+    .bar { gap: 16px; }
+    .primary { gap: 2px; }
+    .primary a { padding: 8px 7px; }
+    .primary a[aria-current='page']::after { left: 7px; right: 7px; }
+  }
   /* Docs pages use the wider (1280px) bar: room for the search label + ⌘K hint
      even with the longest (English) nav. The 1160px landing bar keeps the icon. */
   @media (min-width: 1360px) {

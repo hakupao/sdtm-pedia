@@ -28,7 +28,7 @@
 
 **SDTM Pedia** turns the CDISC SDTM standard (Study Data Tabulation Model) — published as long English-only PDFs and specification workbooks — into a structured, navigable Markdown knowledge base: 63 domains, the complete controlled terminology, the SDTM model and the implementation-guide chapters, with every file traceable to an official CDISC publication.
 
-It can be read directly, handed to any AI tool as plain files, or browsed on the knowledge-base site. It is also the corpus of [sdtm-rag](https://github.com/hakupao/sdtm-rag), the source-grounded Q&A service that answers in the user's language and cites the files it used. Content changes are released as `kb-YYYY.MM.DD` tags (currently `kb-2026.11.28`), and sdtm-rag pins each deployment to one of them.
+It can be read directly, handed to any AI tool as plain files, or explored on the knowledge-base site, where the 63 domains can be filtered by observation class and opened on GitHub. It is also the corpus of [sdtm-rag](https://github.com/hakupao/sdtm-rag), the source-grounded Q&A service that answers in the user's language and cites the files it used. Content changes are released as `kb-YYYY.MM.DD` tags (currently `kb-2026.11.28`), and sdtm-rag pins each deployment to one of them.
 
 ## The problem
 
@@ -40,8 +40,8 @@ SDTM Pedia puts the standard into one consistently structured set of files, so t
 
 | | Figure | What it means |
 |---|---|---|
-| **Coverage** | **63** domains · **1,917** variable entries (**1,523** unique names) · **1,005** codelists · **37,939** terms | Every SDTMIG v3.4 domain with `spec.md` (variables), `assumptions.md` (business rules) and `examples.md` (worked data), plus the full CDISC Controlled Terminology |
-| **Verified against the source** | **99.02%** atom-level coverage of **12,487** PDF atoms · **0** atoms judged hallucinated | An independent audit reconciled the knowledge base with the PDFs atom by atom; the denominator excludes content deliberately out of scope, and 437 knowledge-base atoms not located in the PDF remain individually unadjudicated ([METHODOLOGY.md](METHODOLOGY.md)) |
+| **Coverage** | **63** domains · **1,917** variable definitions across domains (**1,523** unique names) · **1,005** codelists · **37,939** terms | Every SDTMIG v3.4 domain with `spec.md` (variables), `assumptions.md` (business rules) and `examples.md` (worked data), plus the full CDISC Controlled Terminology |
+| **Verified against the source** | **99.02%** atom-level coverage of **12,487** PDF atoms · **0** atoms judged hallucinated | An independent audit (May 2026) reconciled the knowledge base with the PDFs atom by atom; the denominator excludes content deliberately out of scope, and 437 knowledge-base atoms not located in the PDF remain individually unadjudicated ([METHODOLOGY.md](METHODOLOGY.md)) |
 | **Plain files** | **293** Markdown content files + **3** navigation indexes | `INDEX.md`, `ROUTING.md` (question → file) and `VARIABLE_INDEX.md` (variable → domain); no vector database or embedding pipeline is required |
 | **Versioned releases** | `kb-YYYY.MM.DD` tags (current: `kb-2026.11.28`) | Corrections land here first; sdtm-rag moves its submodule to the new tag, so every deployment maps to a named knowledge-base version |
 | **Multilingual** | Site in Chinese, English and Japanese; questions in any language | The knowledge-base site follows the browser language; the Q&A site answers in the language of the question |
