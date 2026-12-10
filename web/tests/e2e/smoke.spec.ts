@@ -47,9 +47,12 @@ test.describe('landing', () => {
       await expect(page.locator('#platforms .kbv', { hasText: '2026-11-28' })).toHaveCount(0);
       // Retired GPT / Gem demo links are gone.
       await expect(page.locator('a[href*="chatgpt.com/g/"], a[href*="gemini.google.com/gem/"]')).toHaveCount(0);
-      // v1.5 release not uploaded yet: pending notice, no dead download links.
-      await expect(page.locator('#downloads a[href*="/releases/download/"]')).toHaveCount(0);
-      await expect(page.locator('#downloads .notice')).toBeVisible();
+      // v1.5 release published: one download link per bundle, pointing at the v1.5 assets; no pending notice.
+      await expect(page.locator('#downloads a[href*="/releases/download/v1.5/"]')).toHaveCount(4);
+      for (const key of ['claude', 'chatgpt', 'gemini', 'notebooklm']) {
+        await expect(page.locator(`#downloads a[href$="/releases/download/v1.5/${key}_bundle_v1.5.zip"]`)).toHaveCount(1);
+      }
+      await expect(page.locator('#downloads .notice')).toHaveCount(0);
       await expect(page.locator('#compare tbody tr')).toHaveCount(4);
       // Quantified comparison: score (or "not tested") on every card, four score bars, breakdown table.
       await expect(page.locator('#platforms .kpi')).toHaveCount(4);
