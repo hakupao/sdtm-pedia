@@ -13,8 +13,8 @@
 [![Q&A site](https://img.shields.io/badge/Q%26A-sdtm.bojiang.org-0891b2?style=flat-square)](https://sdtm.bojiang.org)
 [![SDTMIG v3.4](https://img.shields.io/badge/SDTM_IG-v3.4-0f172a?style=flat-square)](https://www.cdisc.org/standards/foundational/sdtmig)
 [![SDTM v2.0](https://img.shields.io/badge/SDTM-v2.0-0f172a?style=flat-square)](https://www.cdisc.org/standards/foundational/sdtm)
-[![KB release](https://img.shields.io/badge/KB_release-kb--2026.11.28-0f172a?style=flat-square)](https://github.com/hakupao/sdtm-pedia/releases/tag/kb-2026.11.28)
-[![Site: Astro](https://img.shields.io/badge/site-Astro_6-0f172a?style=flat-square)](web/)
+[![KB release](https://img.shields.io/badge/KB-kb--2026.11.28-0f172a?style=flat-square)](https://github.com/hakupao/sdtm-pedia/releases/tag/kb-2026.11.28)
+[![Site: Astro](https://img.shields.io/badge/built_with-Astro_6-0f172a?style=flat-square)](web/)
 [![Related: sdtm-rag](https://img.shields.io/badge/related-sdtm--rag-0891b2?style=flat-square)](https://github.com/hakupao/sdtm-rag)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-475569?style=flat-square)](LICENSE)
 
@@ -22,7 +22,7 @@
 
 </div>
 
-SDTM Pedia turns the CDISC SDTM standard — published as long English-only PDFs and specification workbooks — into a structured, navigable Markdown knowledge base: 63 domains, the complete controlled terminology, the SDTM model and the implementation-guide chapters, each statement traceable to its source. It is the corpus behind the source-grounded Q&A service [sdtm-rag](https://github.com/hakupao/sdtm-rag), and it can be read directly or handed to any AI tool as plain files.
+SDTM Pedia turns the CDISC SDTM standard — published as long English-only PDFs and specification workbooks — into a structured, navigable Markdown knowledge base: 63 domains, the complete controlled terminology, the SDTM model and the implementation-guide chapters, every file traceable to an official CDISC publication. It is the corpus behind the source-grounded Q&A service [sdtm-rag](https://github.com/hakupao/sdtm-rag), and it can be read directly or handed to any AI tool as plain files.
 
 ## The problem
 
@@ -34,12 +34,12 @@ SDTMIG v3.4 and the SDTM v2.0 model together run to 535 PDF pages, and CDISC Con
 |---|---|
 | **Complete coverage** | All 63 SDTMIG v3.4 domains, each with `spec.md` (variables), `assumptions.md` (business rules) and `examples.md` (worked data) — 1,917 variable entries, 1,523 unique variable names. |
 | **Full controlled terminology** | 1,005 codelists and 37,939 terms in 91 files, indexed by codelist code and by the variables that use them. |
-| **Verified against the source** | An independent atom-level audit reconciled 12,487 PDF atoms with the knowledge base: 99.02% coverage (adjusted denominator), 0 atoms judged hallucinated. See [METHODOLOGY.md](METHODOLOGY.md). |
+| **Verified against the source** | An independent atom-level audit reconciled 12,487 PDF atoms with the knowledge base: 99.02% coverage (the denominator excludes content deliberately out of scope), 0 atoms judged hallucinated; 437 knowledge-base atoms not located in the PDF remain individually unadjudicated. See [METHODOLOGY.md](METHODOLOGY.md). |
 | **Plain files, no infrastructure** | 293 Markdown content files plus three navigation indexes (`INDEX.md`, `ROUTING.md`, `VARIABLE_INDEX.md`). No vector database or embedding pipeline is required. |
 | **Versioned releases** | Content changes are tagged `kb-YYYY.MM.DD` (current: `kb-2026.11.28`); sdtm-rag pins each deployment to such a tag. |
 | **Multilingual access** | The knowledge-base site is available in Chinese, English and Japanese; the Q&A site accepts questions in any language and answers in the same language, citing the files it used. |
 
-<sub>Counts are taken from the repository: <code>find knowledge_base -name '*.md'</code> (296 = 293 + 3 indexes), the codelist headings and term rows under <code>knowledge_base/terminology/</code>, and the header of <code>knowledge_base/VARIABLE_INDEX.md</code>. Audit figures: <a href="archive/deep_verification/RETROSPECTIVE.md">archive/deep_verification/RETROSPECTIVE.md</a>.</sub>
+<sub>Counts are taken from the repository: <code>find knowledge_base -name '*.md'</code> (296 = 293 + 3 indexes; the 293 are 63 domains × 3 files, the <code>DI</code> study-reference assumptions file, 91 terminology, 6 model and 6 chapter files), the codelist headings and term rows under <code>knowledge_base/terminology/</code>, and the header of <code>knowledge_base/VARIABLE_INDEX.md</code>. Audit figures: <a href="archive/deep_verification/RETROSPECTIVE.md">archive/deep_verification/RETROSPECTIVE.md</a>.</sub>
 
 ## Try it online
 
@@ -121,7 +121,7 @@ cd sdtm-pedia/knowledge_base
 
 **Read it yourself.** Each domain folder, for example [`knowledge_base/domains/AE/`](knowledge_base/domains/AE/), holds `spec.md`, `assumptions.md` and `examples.md`.
 
-The archived release bundles for Claude Projects, ChatGPT GPTs, Gemini Gems and NotebookLM ([`releases/v1.4/`](releases/v1.4/), frozen on 2026-06-15) and their hosted instances are described in [docs/REFERENCE.md](docs/REFERENCE.md#quick-start).
+The archived release bundles for Claude Projects, ChatGPT GPTs, Gemini Gems and NotebookLM ([`releases/v1.4/`](releases/v1.4/), released 2026-05-22; the platform line was frozen on 2026-06-15) and their hosted instances are described in [docs/REFERENCE.md](docs/REFERENCE.md#quick-start).
 
 ## Related project
 
@@ -140,7 +140,7 @@ Corrections to SDTM content are made here first and released under a `kb-*` tag;
 | [docs/REFERENCE.md](docs/REFERENCE.md) | Repository sync, usage options, verification figures, repository layout, domain list, archived platform deployment, source documents, roadmap. |
 | [docs/TRACEABILITY.md](docs/TRACEABILITY.md) | Change traceability for knowledge-base content. |
 | [DISCLAIMER.md](DISCLAIMER.md) | Relationship to CDISC and limitations of use. |
-| [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) | Knowledge-base tags and the archived platform bundles. |
+| [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) · [Tags](https://github.com/hakupao/sdtm-pedia/tags) | Archived platform bundles (v1.0, v1.1, v1.4); knowledge-base versions as `kb-*` tags. |
 
 ## Author and license
 
@@ -148,6 +148,8 @@ Corrections to SDTM content are made here first and released under a `kb-*` tag;
 
 This work is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([LICENSE](LICENSE)). The license covers the original structuring and formatting work only; the underlying standard definitions remain the intellectual property of CDISC.
 
-The content is derived from standards published by [CDISC](https://www.cdisc.org/). CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This is an independent open-source project, **not** affiliated with, endorsed by or sponsored by CDISC. The original CDISC source files are not included in this repository; for regulatory submissions, always refer to the official CDISC publications. See [DISCLAIMER.md](DISCLAIMER.md).
+Built with AI-assisted extraction and validation (Claude), checked against the source documents as described in [METHODOLOGY.md](METHODOLOGY.md).
+
+The content is derived from standards published by [CDISC](https://www.cdisc.org/). CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This is an independent, personal open-source project, **not** affiliated with, endorsed by or sponsored by CDISC. The original CDISC source files are not included in this repository; for regulatory submissions, always refer to the official CDISC publications. See [DISCLAIMER.md](DISCLAIMER.md).
 
 <p align="right"><a href="#top">Back to top ↑</a></p>

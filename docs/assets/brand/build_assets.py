@@ -144,7 +144,7 @@ def banner(lang: str, theme: str) -> str:
     c, k = THEMES[theme], COPY[lang]
     W, H = 1280, 360
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-         f'aria-label="sdtm-pedia — {escape(k["tag1"] + k["tag2_pre"] + k["tag2_hl"] + k["tag2_post"])}">',
+         f'aria-label="sdtm-pedia — {escape(k["tag1"] + (" " if k["tag1"].isascii() else "") + k["tag2_pre"] + k["tag2_hl"] + k["tag2_post"])}">',
          _defs(c, "brand"),
          f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="20" fill="{c["bg"]}" stroke="{c["line"]}"/>',
          f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="20" fill="url(#glow)"/>']

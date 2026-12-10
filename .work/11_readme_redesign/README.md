@@ -16,6 +16,7 @@
 
 - sdtm-rag `tests/test_webchat_page_claims.py` 用正则 `badge/SDTM_IG-(v…)-`、`badge/SDTM-(v…)-` 读本仓 README.md 的版本徽章；
   并要求 `https://github.com/hakupao/sdtm-rag/issues`、`https://github.com/hakupao/sdtm-pedia/issues` 出现在本仓 README.md 中。
+- KB 版本徽章 `badge/KB-kb--YYYY.MM.DD` 与亮点里的「当前 kb-…」是写死的：「KB 更新」打新 tag 时两份 README 一并改（不用动态 tag 徽章，它会取到 `v1.4-company-release`）。
 - `<picture>` 不要再包 `<a>`：GitHub 会把 img 移出 picture，暗色版失效。
 
 ## 数字核对命令
