@@ -178,10 +178,16 @@ const themeLabels = { light: t['theme.light'], dark: t['theme.dark'], system: t[
   @media (min-width: 1120px) {
     .primary { display: flex; }
     .wide-only { display: inline-flex !important; }
-    .search { padding: 0 8px 0 12px; min-width: 150px; }
-    .search-txt { display: inline; margin-right: auto; }
-    .search-kbd { display: inline; }
     .menu-btn, .drawer, .drawer.hidden { display: none; }
+    .bar { gap: 24px; }
+    .search { width: 36px; justify-content: center; padding: 0; }
+  }
+  /* Docs pages use the wider (1280px) bar: room for the search label + ⌘K hint
+     even with the longest (English) nav. The 1160px landing bar keeps the icon. */
+  @media (min-width: 1360px) {
+    .bar.wide .search { width: auto; justify-content: flex-start; padding: 0 8px 0 12px; min-width: 150px; }
+    .bar.wide .search-txt { display: inline; margin-right: auto; }
+    .bar.wide .search-kbd { display: inline; }
   }
   @media (max-width: 480px) {
     .bar { padding: 0 16px; gap: 12px; }

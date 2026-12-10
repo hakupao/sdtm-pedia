@@ -57,3 +57,24 @@ test('no font-size control anywhere', async ({ page }) => {
     await expect(page.locator('[data-fontsize], nav[aria-label="字号"], nav[aria-label="Font size"]')).toHaveCount(0);
   }
 });
+
+test('header fits its container at every desktop width and language', async ({ page }) => {
+  for (const width of [1120, 1200, 1280, 1359, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const lang of ['zh', 'en', 'ja']) {
+      for (const path of ['/', '/guide/user-guide/']) {
+        await page.goto(`/${lang}${path}`);
+        const { bar, items } = await page.locator('.topnav .bar').evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          const inner = r.right - parseFloat(cs.paddingRight);
+          const maxRight = Math.max(...[...el.querySelectorAll('.actions > *')]
+            .filter((c) => (c as HTMLElement).offsetParent)
+            .map((c) => c.getBoundingClientRect().right));
+          return { bar: inner, items: maxRight };
+        });
+        expect(items, `${lang}${path} @${width}`).toBeLessThanOrEqual(bar + 1);
+      }
+    }
+  }
+});
