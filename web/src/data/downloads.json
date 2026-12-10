@@ -1,6 +1,6 @@
 {
   "tag": "v1.5",
-  "published": false,
+  "published": true,
   "previousTag": "v1.4",
   "bundles": [
     { "platform": "claude",       "filename": "claude_bundle_v1.5.zip",       "files": 23,  "sizeMB": 0.8 },
