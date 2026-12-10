@@ -421,7 +421,7 @@ This work is licensed under a [Creative Commons Attribution 4.0 International Li
 
 <br/>
 
-**If this project helps your SDTM work, a star would be appreciated!**
+**If this project is useful in your SDTM work, a star is appreciated.**
 
 </div>
 

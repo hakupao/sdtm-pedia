@@ -47,12 +47,12 @@ describe('<CompareFilter>', () => {
     expect(screen.getByLabelText('按维度筛选')).toBeInTheDocument();
     expect(screen.getByText('A zh')).toBeInTheDocument();
     rerender(<CompareFilter dims={dims} lang="ja" />);
-    expect(screen.getByPlaceholderText('次元で絞り込み...')).toBeInTheDocument();
-    expect(screen.getByLabelText('次元で絞り込み')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('観点で絞り込み…')).toBeInTheDocument();
+    expect(screen.getByLabelText('観点で絞り込み')).toBeInTheDocument();
     expect(screen.getByText('A ja')).toBeInTheDocument();
     expect(screen.queryByText('A zh')).not.toBeInTheDocument();
     rerender(<CompareFilter dims={dims} lang="en" />);
-    expect(screen.getByPlaceholderText('Filter by dimension...')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('Filter by dimension…')).toBeInTheDocument();
     expect(screen.getByLabelText('Filter by dimension')).toBeInTheDocument();
     expect(screen.getByText('A en')).toBeInTheDocument();
   });

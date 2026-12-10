@@ -87,7 +87,7 @@ const zh: Copy = {
     kbCta: '浏览知识库',
     qaTag: 'sdtm-rag · sdtm.itms.work',
     qaH: '可溯源问答',
-    qaP: '支持以任意语言提问，并以同一语言作答；每条回答标注所引用的知识库文件，可逐条对照原文。域代码、变量名、码表编号等 SDTM 标识符保留英文原形。',
+    qaP: '支持以任意语言提问，并以同一语言作答；每条回答标注所引用的知识库文件，可据此对照原文核实。域代码、变量名、码表编号等 SDTM 标识符保留英文原形。',
     qaCta: '前往问答站',
   },
   how: {
@@ -195,7 +195,7 @@ const en: Copy = {
     kbCta: 'Browse the knowledge base',
     qaTag: 'sdtm-rag · sdtm.itms.work',
     qaH: 'Source-grounded Q&A',
-    qaP: 'Accepts questions in any language and answers in the same language. Each answer cites the knowledge-base files it draws on, so every statement can be checked against the original. SDTM identifiers — domain codes, variable names, codelist codes — are kept in their original English form.',
+    qaP: 'Accepts questions in any language and answers in the same language. Each answer cites the knowledge-base files it draws on, so the answer can be checked against the original. SDTM identifiers — domain codes, variable names, codelist codes — are kept in their original English form.',
     qaCta: 'Open the Q&A site',
   },
   how: {
@@ -273,7 +273,7 @@ const ja: Copy = {
   ctaAsk: 'Q&A サイトへ',
   ctaKb: '63 ドメインを見る',
   ctaDocs: 'ドキュメント',
-  trust: '個人によるオープンソースプロジェクトであり、CDISC とは関係ありません。Q&A サイトは 1 日 10 問まで無料で、ご自身の API キーも利用できます。画面は中国語と英語に対応し、質問はどの言語でも可能です。',
+  trust: '個人によるオープンソースプロジェクトであり、CDISC とは提携関係にありません。Q&A サイトは 1 日 10 問まで無料で、ご自身の API キーも利用できます。画面は中国語と英語に対応し、質問はどの言語でも可能です。',
   langChips: ['中文提问 · 中文回答', 'English question · English answer', '日本語の質問 · 日本語の回答', 'その他の言語でも質問可能'],
   demoQ: 'AE ドメインの AESER と AESEV の違いは何ですか？',
   demoH: '重症度と重篤性：互いに独立した 2 つの属性',
