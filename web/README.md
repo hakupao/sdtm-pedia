@@ -36,7 +36,9 @@ npm run test:e2e       # playwright (e2e; runs against dev server)
 
 ## Architecture
 
-- **Routes**: path-based i18n (`prefixDefaultLocale: true`). Every page lives at `/[lang]/...` (no root-level `?lang=` query). Three langs: `zh` (default) / `en` / `ja`.
+- **Routes**: path-based i18n (`prefixDefaultLocale: true`). Every page lives at `/[lang]/...`. Three langs: `zh` / `en` / `ja`. The root `/` picks one client-side: remembered manual pick (localStorage `lang`) > browser language > English (`src/i18n/detect.ts`, `src/pages/index.astro`).
+- **Theme**: follows `prefers-color-scheme`; a manual light/dark pick is stored in localStorage `theme`. No font-size adjuster (removed 2026-12-10).
+- **Icons**: one SVG set in `src/lib/icons.ts`, rendered by `Icon.astro` / `Icon.tsx`.
 - **Content collection**: markdown sources in `../releases/v1.4/*.md` (with optional `.{lang}.md` suffix), picked up by `web/src/content.config.ts`. Catchall route `[lang]/guide/[...slug]/` emits one HTML per `slug:` frontmatter. Slug `changelog` is excluded from the catchall (owned by dedicated `[lang]/changelog.astro`).
 - **Markdown cross-link rewrite**: `remark-md-link-rewrite.mjs` transforms `[X](FOO.zh.md)` → `/zh/guide/foo` for top-level guide-collection refs. Out-of-collection relative paths drop the `<a>` wrapper. Lang-neutral entries with `.md` cross-refs throw at build time (intentional fail-loud).
 - **i18n keys**: single source of truth at `src/i18n/ui.zh.json`; `en` + `ja` mirrors enforced by `helpers.test.ts` key-parity tests.
@@ -80,7 +82,7 @@ Astro 6 + `prefixDefaultLocale: true` returns **200 + `<meta http-equiv="refresh
 
 ## Hosting
 
-Cloudflare Pages auto-deploys from `main`. Build command: `npm run build` (CF Pages picks up `web/` as project root). No `_redirects` / `_routes.json` overrides — CF Pages serves `dist/` directly + auto-308 redirects no-trailing-slash to with-trailing-slash to match Astro's `build.format: 'directory'`.
+Cloudflare Pages auto-deploys from `main`. Build command: `npm run build` (CF Pages picks up `web/` as project root). `public/_redirects` only maps `/{lang}/guide` → user guide (root `/` is not redirected server-side) — CF Pages serves `dist/` directly + auto-308 redirects no-trailing-slash to with-trailing-slash to match Astro's `build.format: 'directory'`.
 
 For local CF preview (rare; usually unnecessary): `wrangler pages dev dist`.
 

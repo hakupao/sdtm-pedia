@@ -6,7 +6,7 @@
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=40&pause=1000&color=36BCF7&center=true&vCenter=true&random=false&width=600&height=80&lines=SDTM+Pedia" alt="SDTM Pedia" />
 </a>
 
-<p><strong>将难以检索的 PDF 规范，转化为 AI 可即时查询的 SDTM 结构化知识库。</strong></p>
+<p><strong>用你的语言读懂 CDISC SDTM：用任何语言提问，用同一种语言得到带出处的回答。</strong></p>
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![SDTM IG](https://img.shields.io/badge/SDTM_IG-v3.4-blue.svg)](https://www.cdisc.org/standards/foundational/sdtmig)
@@ -15,7 +15,8 @@
 [![Files](https://img.shields.io/badge/Files-293-green.svg)](knowledge_base/)
 [![Codelists](https://img.shields.io/badge/Codelists-1%2C005-orange.svg)](knowledge_base/terminology/)
 [![Terms](https://img.shields.io/badge/Terms-37%2C939-orange.svg)](knowledge_base/terminology/)
-[![Website](https://img.shields.io/badge/Website-sdtm--pedia.pages.dev-0a7ea4.svg)](https://sdtm-pedia.pages.dev/)
+[![知识库站](https://img.shields.io/badge/Knowledge_base-sdtm.bojiangz.com-4f46e5.svg)](https://sdtm.bojiangz.com/)
+[![问答站](https://img.shields.io/badge/Q%26A-sdtm.itms.work-0891b2.svg)](https://sdtm.itms.work)
 [![问答服务](https://img.shields.io/badge/Q%26A_service-sdtm--rag-8a2be2.svg)](https://github.com/hakupao/sdtm-rag)
 
 [English](README.md) | [中文](README_CN.md)
@@ -26,13 +27,16 @@
 
 ## 关于本项目
 
-CDISC SDTM 标准被锁在厚重的 PDF 和庞大的 Excel 文件中——难以检索、难以交叉引用，AI 更是几乎无法可靠地使用。
+**痛点。** CDISC SDTM 的官方文档是英文的，又长又难读：SDTMIG v3.4 和 SDTM v2.0 合计 535 页 PDF，受控术语还有 1,005 个码表、37,939 个术语。想弄清一个变量该放哪个域、用哪个码表，就得在 PDF 和 Excel 之间来回翻；英语不是母语时更慢。
 
-**SDTM Pedia** 将这些源文件转换为 **293 个结构化 Markdown 内容文件**（另有 `INDEX.md` / `ROUTING.md` / `VARIABLE_INDEX.md` 3 个导航索引），按 domain、术语和概念模型分类组织。最终产出一个人类和 AI 都能即时检索的知识库——无需向量数据库，无需额外基础设施。
+**本项目能做什么。** 用**任何语言**提问 SDTM，用**同一种语言**得到**带出处**的回答，帮你更快了解、上手 SDTM。分成两部分：
 
-> **姊妹项目 —— [sdtm-rag](https://github.com/hakupao/sdtm-rag)。** 本仓负责*内容*，sdtm-rag 负责*服务*：它以 git submodule 方式固定本知识库，在此基础上用混合检索 + 由本知识库构建的知识图谱回答 SDTM 问题，并在生成后做答案校验。详见[生态](#生态)。
+| | 是什么 | 在哪里 |
+|---|---|---|
+| **sdtm-pedia**（本仓） | 整理好的 SDTM 知识库：**293 个结构化 Markdown 文件**（另有 `INDEX.md` / `ROUTING.md` / `VARIABLE_INDEX.md` 3 个导航索引），覆盖 63 个域、受控术语、SDTM 模型和实施指南章节，逐条对照 PDF 原文核验 | 知识库站 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**（主入口）· [`knowledge_base/`](knowledge_base/) |
+| **[sdtm-rag](https://github.com/hakupao/sdtm-rag)** | 基于本知识库的问答：混合检索 + 知识图谱；回答语言跟随提问语言，并标出引用的知识库文件 | 问答站 **[sdtm.itms.work](https://sdtm.itms.work)** — 每天免费 10 题，也可用自己的 API key；界面为中文 / 英文，提问语言不限 |
 
-> **在线试用 —— [sdtm.itms.work](https://sdtm.itms.work)。** sdtm-rag 的公开演示站：用自然语言提问 SDTM 问题，答案从本知识库检索生成，并附上来源。回答由大模型生成，请以 CDISC 原文为准。有免费使用额度。不是 CDISC 官方产品。
+知识库就是普通文件——人可以直接读，任何 AI 工具也能用，不需要向量数据库。问答站的回答由大模型生成，请以 CDISC 原文为准。这是个人开源项目，不是 CDISC 的产品。
 
 > **AI 提取的知识库怎么信？** 详见 [METHODOLOGY.md](METHODOLOGY.md) — 数据来源、可追溯性、校验阶段抓到并修复的两个问题，以及任何一条答案怎么对照 PDF 自行核验。
 
@@ -103,9 +107,9 @@ graph LR
 | 组成 | 位置 | 说明 |
 |------|------|------|
 | **知识库** | [`knowledge_base/`](knowledge_base/)（本仓） | 293 个内容文件 + 3 个导航索引——本项目的成果本体 |
-| **网站** | [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/) | 使用指南、平台对比和部署教程（中 / 英 / 日），由 [`web/`](web/) 构建 |
+| **知识库站** | [sdtm.bojiangz.com](https://sdtm.bojiangz.com/)（亦可用 [sdtm-pedia.pages.dev](https://sdtm-pedia.pages.dev/)） | 主入口：项目介绍、63 个域、评测、使用文档和已存档的四平台部署包（中 / 英 / 日，默认跟随浏览器语言），由 [`web/`](web/) 构建 |
 | **发布包** | [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases)——v1.0、v1.1、v1.4 | 按平台打包的 zip（Claude Projects、ChatGPT GPTs、Gemini Gems、NotebookLM）；源文件在 [`releases/`](releases/) |
-| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。公开演示站：[sdtm.itms.work](https://sdtm.itms.work)。 |
+| **问答服务** | [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) | 基于本知识库的 RAG + 知识图谱问答服务（以 git submodule 方式引用本仓）。问答站：[sdtm.itms.work](https://sdtm.itms.work) — 用任何语言提问，用同一种语言得到带出处的回答。 |
 
 **两个仓库如何保持同步**
 
@@ -178,7 +182,7 @@ sdtm-pedia/
 │   └── VARIABLE_INDEX.md        # 变量级反向索引（Phase 6.3）
 │
 ├── releases/v1.{0,1,2,3,4}/     # 各平台自包含发布包（最新: v1.4, 2026-05-22）
-├── web/                         # Astro 网站（prod: sdtm-pedia.pages.dev）
+├── web/                         # Astro 网站（prod: sdtm.bojiangz.com）
 ├── tools/                       # build_release.sh（发布包 + 清单）、check_links.py
 ├── docs/                        # PROGRESS.md、TRACEABILITY.md、PATH_MAP.md（新旧路径对照）
 │
@@ -309,7 +313,13 @@ sdtm-pedia/
 
 ## 快速开始
 
-### 直接使用在线实例（无需部署）
+### 直接提问（无需部署）
+
+打开问答站 **[sdtm.itms.work](https://sdtm.itms.work)**，用你习惯的语言提问，比如「AESER 和 AESEV 有什么区别？」或 *"What is the difference between AESER and AESEV?"*。回答会用同一种语言给出，并列出引用的知识库文件。想直接浏览知识库，从 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)** 开始。
+
+### 使用四平台在线实例（已存档，无需部署）
+
+下面的四平台部署线已于 2026-06-15 冻结，实例和部署包原样保留。
 
 已经建好的在线实例，打开即用——无需安装、无需 API key（可能需要登录对应平台账号）。
 
@@ -375,6 +385,10 @@ SEX 绑定哪个 codelist？
 - [x] Phase 6.5 — 多平台 AI 部署 + Release v1.0 → v1.4（4 平台，最新 `releases/v1.4/`；v1.4 起 Gemini 转 MAINTAINED_NO_SANITY_TEST）
 - [x] Deep Verification — PDF→KB 字面级 atom 逐条审计（已完成：P1–P7，覆盖率 99.02%，详见[质量与验证](#质量与验证)）
 - [x] Phase 7 — RAG 问答 + 知识图谱服务：已拆到 [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag)（见上文[生态](#生态)）
+
+## 作者
+
+**Bojiang Zhang** — Clinical Data Engineer, Oncology · [bojiang.org](https://bojiang.org) · GitHub [@hakupao](https://github.com/hakupao)
 
 ## 免责声明
 
