@@ -1,5 +1,7 @@
 # AI 平台部署 — Phase 6.5
 
+> **2026-12-10 解冻 (主人决策)**: ChatGPT 自定义 GPT 退役 (2026-12-11)、Gemini Gems 由 skills 取代 (个人账号 2026-12-17 移除)、NotebookLM 更名 Gemini Notebook, 原教程失效; 多平台部署线恢复更新并新增 Claude Skills。现行工作在 `.work/13_platforms_refresh/` 与 `releases/v1.5/`。本目录仍作 v1.4 及以前的历史只读, 下方冻结说明保留原样。
+>
 > **状态**: ⏸ **CLOSED 冻结 (2026-06-15)** — 多平台部署线收口, 以后不再更新 (用户决策). 终态 = 4 平台 signed-off + Release v1.4 (`v1.4-company-release`); Gemini MAINTAINED_NO_SANITY_TEST. 历史只读 (下方为冻结时快照, 不再维护).
 > **历史状态 (frozen)**: 4 平台部署中 + smoke v4 评测框架完成 (2026-04-22 PM)
 > - Claude Projects: v2.6 完成 (1.29M tokens, 77%, 24/24 smoke v2 PASS)

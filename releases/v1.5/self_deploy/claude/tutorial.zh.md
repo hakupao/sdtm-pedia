@@ -9,7 +9,7 @@
 | 项目 | 说明 |
 | --- | --- |
 | 账号 | Claude 个人付费版（Pro / Max / Ultra）或 Team / Enterprise。 |
-| 付费要求的原因 | 免费账号也能创建项目（最多 5 个），但本包约 128 万 tokens，超出上下文窗口，需依赖项目检索（RAG）；RAG 仅在付费版提供。 |
+| 付费要求的原因 | 免费账号也能创建项目（最多 5 个），但本包约 128 万 tokens（估算），超出上下文窗口，需依赖项目检索（RAG）；RAG 仅在付费版提供。 |
 | 项目类型 | 使用**经典版**项目。新版项目（beta）不能与他人共享。 |
 | 部署资料 | 本包 `system_prompt.md`（项目指令）和 `uploads/` 下的 19 个 Markdown 文件，合计约 4.6 MB。 |
 | 数据合规 | 确认组织允许在 Claude 中使用上述资料，并遵守数据安全要求。 |
@@ -19,7 +19,7 @@
 | 平台上限（2026-12-10 查阅） | 本包 |
 | --- | --- |
 | 项目文件每个不超过 30 MB | 最大单文件约 1.0 MB |
-| 文件数量不限，但内容须能装入上下文；接近上限时自动启用 RAG，容量最多扩大约 10 倍 | 19 个文件，约 128 万 tokens，依赖 RAG |
+| 文件数量不限，但内容须能装入上下文；接近上限时自动启用 RAG，容量最多扩大约 10 倍 | 19 个文件，约 128 万 tokens（估算），依赖 RAG |
 | 官方文件类型列表未列出 `.md` | 2026-04 实测可上传 `.md`；如上传被拒，请将扩展名改为 `.txt` 后再上传 |
 
 ## 部署步骤
@@ -40,7 +40,7 @@
 
 ## 团队共享
 
-- 经典版项目仅在 **Team / Enterprise** 版中可在组织内共享：在项目中点击 **Share project**，按邮箱添加成员或共享给整个组织，权限为 **Can view** 或 **Can edit**。组织 Owner 可关闭项目共享。
+- 经典版项目仅在 **Team / Enterprise** 版中可在组织内共享：在项目中点击 **Share project**，按邮箱添加成员或共享给整个组织，权限为 **Can view** 或 **Can edit**。组织 Owner 可在组织设置中关闭项目共享。
 - 个人版（Free / Pro / Max / Ultra）没有项目共享功能，每位使用者需自行部署。
 - 建议只给少数维护者编辑权限；共享前明确禁止输入项目机密、患者信息或未脱敏数据。
 
@@ -59,5 +59,6 @@
 - How can I create and manage projects?：https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
 - RAG for projects：https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects
 - Upload files to Claude：https://support.claude.com/en/articles/8241126-upload-files-to-claude
+- Control project sharing：https://support.claude.com/en/articles/9927533-control-project-sharing-for-your-organization
 
 平台界面与套餐条件可能变化，请以官方说明为准。

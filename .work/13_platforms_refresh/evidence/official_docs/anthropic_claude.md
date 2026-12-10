@@ -29,3 +29,7 @@ docs.claude.com/.../agent-skills/overview 302 → platform.claude.com/docs/en/ag
 
 ## D. 上下文窗口
 - 本轮抓取页面均未写 (基线报告引用 8606394: Opus/Sonnet/Haiku 5.5 为 1M tokens, 本轮未复核)。
+
+## 补充复核 (2026-12-10, R1 审阅后)
+- 9927533: "This feature is available to Primary Owners and Owners on Team and Enterprise plans." — Organization settings > Data and privacy 可关闭 "Share projects"。
+- 12512180: Enterprise "Owners must check that both Code execution and file creation and Skills are enabled."; Team "This feature is enabled by default at the organization level."

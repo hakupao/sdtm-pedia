@@ -12,19 +12,25 @@
 // is left as a deliberate v1.1+ move when the JSON drift surface widens.
 import { z } from 'zod';
 
+const platformKeys = z.enum(['claude', 'claude-skill', 'chatgpt', 'gemini', 'notebooklm']);
+const versionRe = /^v\d+\.\d+(\.\d+)?$/;
+
+// `published` = the GitHub Release for `tag` exists with every asset uploaded. While false the
+// site shows a pending notice instead of download links (they would 404).
 export const DownloadsSchema = z.object({
-  tag: z.string().regex(/^v\d+\.\d+(\.\d+)?$/, 'tag must be vX.Y or vX.Y.Z'),
+  tag: z.string().regex(versionRe, 'tag must be vX.Y or vX.Y.Z'),
+  published: z.boolean(),
+  previousTag: z.string().regex(versionRe).optional(),
   bundles: z.array(z.object({
-    platform: z.enum(['claude', 'chatgpt', 'gemini', 'notebooklm']),
-    filename: z.string().regex(/_bundle_v\d+\.\d+(\.\d+)?\.zip$/, 'filename must end with _bundle_vX.Y(.Z).zip'),
+    platform: platformKeys,
+    filename: z.string().regex(/(_bundle|-skill)_v\d+\.\d+(\.\d+)?\.zip$/, 'filename must end with _bundle_vX.Y(.Z).zip or -skill_vX.Y(.Z).zip'),
     files: z.number().int().nonnegative(),
     sizeMB: z.number().nonnegative(),
-  })).length(4, 'must contain exactly 4 platform bundles'),
+  })).min(1),
 });
 
 // 9.14 / F-4 fix: tighten values keys to the same platform enum DownloadsSchema
 // uses. Catches typos like "cladue" that would otherwise render a blank cell.
-const platformKeys = z.enum(['claude', 'chatgpt', 'gemini', 'notebooklm']);
 const localizedString = z.object({
   zh: z.string().min(1),
   en: z.string().min(1),

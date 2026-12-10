@@ -16,7 +16,7 @@ SDTM Pedia 提供五种部署方式。不同方式的差异主要体现在套餐
 | 完整的变量定义和受控术语取值，以及最新版知识库 | Claude Skills |
 | 复杂变量判断、跨域解释、较完整的推理过程 | Claude Projects |
 | 团队协作、日常问答、熟悉的 ChatGPT 入口 | ChatGPT Projects |
-| 较大范围的资料综合和开放式比较 | Gemini Skills |
+| 较大范围的资料综合和开放式比较（Gem 时期的特点，skill 方式未验证） | Gemini Skills |
 | 严格基于已上传资料回答、便于逐条回查来源，且无需付费 | Gemini Notebook（原 NotebookLM） |
 
 ## 平台对比
@@ -25,8 +25,8 @@ SDTM Pedia 提供五种部署方式。不同方式的差异主要体现在套餐
 | --- | --- | --- | --- | --- |
 | Claude Skills | 帮助中心列为全部套餐可用（开发者文档列为付费版），须开启代码执行 | Team / Enterprise 可共享给同事或发布到组织；其他套餐各自上传 | 2026-11-28 | 完整知识库，按需读取文件；仅做过 Claude Code 本机自测 |
 | Claude Projects | Pro / Max / Ultra / Team / Enterprise（本包依赖项目检索，免费版不提供） | 仅 Team / Enterprise 可在组织内共享 | 2026-05-22 | 使用经典版项目；新版项目（beta）不能共享 |
-| ChatGPT Projects | Go / Plus 及以上（免费版每个项目仅 5 个文件） | 邀请或链接加入；协作者上限 Free 5、Go / Plus 10、Pro 及企业版 100 | 2026-05-22 | 自定义 GPT 已于 2026-12-11 退役；共享项目是协作，不是公开试用页 |
-| Gemini Skills | 年满 18 岁、已登录的个人 Google 账号；官方未区分免费与付费 | 仅网页版，按邮箱共享（Viewer / Editor） | 2026-05-22 | Gems 已由 skills 取代；v1.4 起未做回归测试 |
+| ChatGPT Projects | Go / Plus 及以上（免费版每个项目仅 5 个文件） | 邀请或链接加入；协作者上限 Free 5、Go / Plus 10、Pro 及企业版 100 | 2026-05-22 | 自定义 GPT 定于 2026-12-11 退役；共享项目是协作，不是公开试用页 |
+| Gemini Skills | 年满 18 岁、已登录的个人 Google 账号；官方未区分免费与付费 | 仅网页版，按邮箱共享（Viewer / Editor） | 2026-05-22 | Gems 已由 skills 取代；自 v1.4 起未做回归测试 |
 | Gemini Notebook | 免费即可（50 个来源）；付费档放宽上限 | 按邮箱共享（个人账号最多 50 人），或公开链接（需登录 Google 账号） | 2026-05-22 | 回答仅依据已上传来源；对范围以外的问题会说明无法回答 |
 
 「2026-05-22」版的四个包尚未包含 2026-11-28 知识库补修的 194 个文件。

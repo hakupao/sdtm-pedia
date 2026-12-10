@@ -2,7 +2,7 @@
 
 本ガイドは、SDTM Pedia を Gemini Notebook に自らデプロイする管理者向けです。notebook を新規作成し、42 個のソースファイルを追加して、カスタムチャット設定で指示文を登録します。
 
-> **プラットフォームの変更**：NotebookLM は 2026-07-16 に **Gemini Notebook** に名称変更されました。引き続き独立した製品であり、既存の共有リンクは自動的にリダイレクトされると公式に案内されています。デプロイ手順は v1.4 とほぼ同じです。主な変更点は名称と、無料プランで本パッケージを収容できることです。
+> **プラットフォームの変更**：NotebookLM は 2026-07-16 に **Gemini Notebook** に名称変更されました。引き続き独立した製品であり、既存の共有 notebook とリンクは自動的にリダイレクトされると Google Workspace の更新情報で案内されています。デプロイ手順は v1.4 とほぼ同じです。主な変更点は名称と、無料プランで本パッケージを収容できることです。
 >
 > **ナレッジベースのバージョン**：本パッケージのソースファイルは v1.4 向けに 2026-05-22 時点のナレッジベースから生成したものです。2026-11-28 のナレッジベース補修（`kb-2026.11.28`、194 ファイルを改訂）はまだ反映されていません。最新の内容が必要な場合は、Claude Skills 用パッケージをご利用ください。
 
@@ -21,13 +21,13 @@
 | 1 notebook あたりのソース数（メモを除く）：無料 50、Plus 100、Pro 300、Ultra 500 または 600 | 42 ソース |
 | 1 ソースあたり 50 万語まで、ローカルからのアップロードは 200 MB まで | 最大のソースは約 30 万語 |
 | Markdown（`.md`）に対応 | すべて `.md` |
-| カスタムチャットの指示文の文字数上限：公式の記載なし（第三者の報道では 10,000 文字） | 約 8,100 文字 |
+| カスタムチャットの指示文の文字数上限：公式の記載なし | 約 8,100 文字 |
 
 ## デプロイ手順
 
 1. Gemini Notebook（https://notebook.google.com/ ）を開き、`SDTM Pedia - Internal Reference` などの名前で notebook を作成します。
 2. 左側の **Add sources**（または作成時のダイアログの **Upload a source**）をクリックし、`uploads/` 内の 42 個のソースファイルをアップロードします。`MANIFEST.md` はアップロードしないでください。
-3. すべてのソースの処理が完了するまで待ち、ソース一覧が 42 件であることを確認します。旧版の notebook を更新する場合は、旧ソース `25_td_meta_ti_ts_oi.md` を削除してください（新ファイルは `25_td_meta_ti_ts_oi_di.md`）。
+3. すべてのソースの処理が完了するまで待ち、ソース一覧が 42 件であることを確認します。v1.4 の notebook から更新する場合、ソースの差し替えは不要です（v1.4 とバイト単位で同一）。v1.2 以前の notebook のみ、旧ソース `25_td_meta_ti_ts_oi.md` を削除してください（新ファイルは `25_td_meta_ti_ts_oi_di.md`）。
 4. **Chat** パネルで **Configure Chat** を選び、**Custom** を選択して `instructions.md` の内容をすべて貼り付け、必要に応じて回答の長さを選んで保存します。
 5. 下記「基本確認」の質問を行います。
 
@@ -57,6 +57,7 @@
 ## 公式ドキュメント（2026-12-10 確認）
 
 - 名称変更のお知らせ：https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
+- Workspace の更新情報（リダイレクト）：https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html
 - プランと上限：https://support.google.com/notebooklm/answer/16213268
 - ソース：https://support.google.com/gemininotebook/answer/16215270
 - notebook の作成と共有：https://support.google.com/gemininotebook/answer/16206563

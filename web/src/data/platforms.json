@@ -1,6 +1,102 @@
 [
-  { "key": "claude",     "name": "CLAUDE",     "shareUrl": null, "strength": { "zh": "适合变量定义、跨域关系和多步骤解释", "en": "Best for variable definitions, cross-domain relationships, and multi-step explanations", "ja": "変数定義、ドメイン間関係、多段階の説明に適しています" } },
-  { "key": "chatgpt",    "name": "CHATGPT",    "shareUrl": "https://chatgpt.com/g/g-69e635b99e848191a2818cd8e8e7e9cc-sdtm-knowledge-base", "strength": { "zh": "适合团队共享、统一入口和日常问答", "en": "Best for team sharing, a shared access point, and daily Q&A", "ja": "チーム共有、共通入口、日常的な質問対応に適しています" } },
-  { "key": "gemini",     "name": "GEMINI",     "shareUrl": "https://gemini.google.com/gem/10HcbqLoT3UxTj0O63M8qgPHpMxGNkHay?usp=sharing", "strength": { "zh": "适合一次查看较长资料和跨主题追问", "en": "Best for longer reference material and cross-topic follow-up questions", "ja": "長めの資料確認や複数テーマにまたがる追加質問に適しています" } },
-  { "key": "notebooklm", "name": "NOTEBOOKLM", "shareUrl": "https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060", "strength": { "zh": "适合强调来源边界和基于资料的阅读", "en": "Best for source-bounded reading and evidence-first review", "ja": "出典境界を重視した資料ベースの確認に適しています" } }
+  {
+    "key": "claude",
+    "name": "Claude Projects",
+    "shareUrl": null,
+    "strength": {
+      "zh": "适合变量定义、跨域关系和多步骤解释",
+      "en": "Best for variable definitions, cross-domain relationships, and multi-step explanations",
+      "ja": "変数定義、ドメイン間関係、多段階の説明に適しています"
+    },
+    "kb": {
+      "zh": "知识库 2026-05-22 版（未含 11-28 补修）",
+      "en": "Knowledge base 2026-05-22 (without the 11-28 repair)",
+      "ja": "ナレッジベース 2026-05-22 版（11-28 の補修は未反映）"
+    },
+    "liveNote": {
+      "zh": "个人版不能共享项目，未提供试用",
+      "en": "Projects cannot be shared on individual plans; no demo",
+      "ja": "個人プランではプロジェクトを共有できないため、試用窓口なし"
+    }
+  },
+  {
+    "key": "claude-skill",
+    "name": "Claude Skills",
+    "shareUrl": null,
+    "strength": {
+      "zh": "收录最新版完整知识库，适合核对变量定义和受控术语取值",
+      "en": "Carries the latest complete knowledge base; best for checking variable definitions and controlled terminology values",
+      "ja": "最新の完全なナレッジベースを収録し、変数定義や統制用語の値の確認に適しています"
+    },
+    "kb": {
+      "zh": "知识库 2026-11-28 版（kb-2026.11.28，最新）",
+      "en": "Knowledge base 2026-11-28 (kb-2026.11.28, latest)",
+      "ja": "ナレッジベース 2026-11-28 版（kb-2026.11.28、最新）"
+    },
+    "liveNote": {
+      "zh": "需导入自己的账号使用，未提供试用",
+      "en": "Import it into your own account; no demo",
+      "ja": "ご自身のアカウントに取り込んで利用。試用窓口なし"
+    }
+  },
+  {
+    "key": "chatgpt",
+    "name": "ChatGPT Projects",
+    "shareUrl": null,
+    "strength": {
+      "zh": "适合团队协作、统一入口和日常问答",
+      "en": "Best for team collaboration, a shared access point, and daily Q&A",
+      "ja": "チームでの共同作業、共通入口、日常的な質問対応に適しています"
+    },
+    "kb": {
+      "zh": "知识库 2026-05-22 版（未含 11-28 补修）",
+      "en": "Knowledge base 2026-05-22 (without the 11-28 repair)",
+      "ja": "ナレッジベース 2026-05-22 版（11-28 の補修は未反映）"
+    },
+    "liveNote": {
+      "zh": "原 GPT 试用链接已撤下（自定义 GPT 定于 2026-12-11 退役）",
+      "en": "The former GPT demo link has been withdrawn (custom GPTs retire on 2026-12-11)",
+      "ja": "旧 GPT の試用リンクは削除済み（カスタム GPT は 2026-12-11 に提供終了予定）"
+    }
+  },
+  {
+    "key": "gemini",
+    "name": "Gemini Skills",
+    "shareUrl": null,
+    "strength": {
+      "zh": "以 Gem 测试时适合较长资料和跨主题追问；skill 方式尚未验证",
+      "en": "As a Gem, suited longer material and cross-topic follow-ups; not yet verified as a skill",
+      "ja": "Gem としてテストした際は長めの資料や複数テーマの追加質問に適していました。skill では未検証"
+    },
+    "kb": {
+      "zh": "知识库 2026-05-22 版（未含 11-28 补修）",
+      "en": "Knowledge base 2026-05-22 (without the 11-28 repair)",
+      "ja": "ナレッジベース 2026-05-22 版（11-28 の補修は未反映）"
+    },
+    "liveNote": {
+      "zh": "原 Gem 试用链接已撤下；skill 按邮箱共享（官方未说明链接共享）",
+      "en": "The former Gem demo link has been withdrawn; skills are shared by email (link sharing not documented)",
+      "ja": "旧 Gem の試用リンクは削除済み。skill はメールで共有（リンク共有は公式に記載なし）"
+    }
+  },
+  {
+    "key": "notebooklm",
+    "name": "Gemini Notebook",
+    "shareUrl": "https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060",
+    "strength": {
+      "zh": "适合强调来源边界和基于资料的阅读",
+      "en": "Best for source-bounded reading and evidence-first review",
+      "ja": "出典境界を重視した資料ベースの確認に適しています"
+    },
+    "kb": {
+      "zh": "知识库 2026-05-22 版（未含 11-28 补修）",
+      "en": "Knowledge base 2026-05-22 (without the 11-28 repair)",
+      "ja": "ナレッジベース 2026-05-22 版（11-28 の補修は未反映）"
+    },
+    "liveNote": {
+      "zh": "",
+      "en": "",
+      "ja": ""
+    }
+  }
 ]

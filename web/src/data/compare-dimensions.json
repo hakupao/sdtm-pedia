@@ -2,9 +2,9 @@
   {
     "key": "best-at",
     "label": {
-      "zh": "最强场景",
-      "en": "Best at",
-      "ja": "最も得意"
+      "zh": "最强场景（据 2026-04 测试）",
+      "en": "Best at (per 2026-04 tests)",
+      "ja": "最も得意（2026-04 のテストに基づく）"
     },
     "values": {
       "claude": {
@@ -12,15 +12,20 @@
         "en": "Precise variables + reasoning",
         "ja": "精密な変数 + 推論"
       },
+      "claude-skill": {
+        "zh": "完整定义与术语取值（未测）",
+        "en": "Full definitions and term values (not tested)",
+        "ja": "完全な定義と用語の値（未テスト）"
+      },
       "chatgpt": {
-        "zh": "团队共享",
-        "en": "Team sharing",
-        "ja": "チーム共有"
+        "zh": "团队协作",
+        "en": "Team collaboration",
+        "ja": "チームでの共同作業"
       },
       "gemini": {
-        "zh": "长上下文",
-        "en": "Long context",
-        "ja": "長文脈"
+        "zh": "长上下文（Gem 时期；skill 未验证）",
+        "en": "Long context (as a Gem; not verified as a skill)",
+        "ja": "長文脈（Gem 時点。skill では未検証）"
       },
       "notebooklm": {
         "zh": "来源边界",
@@ -35,9 +40,9 @@
   {
     "key": "score",
     "label": {
-      "zh": "测试集得分（17 题）",
-      "en": "Test-set score (17 questions)",
-      "ja": "テストセット得点（17 問）"
+      "zh": "测试集得分（17 题，2026-04，旧部署方式）",
+      "en": "Test-set score (17 questions, 2026-04, former deployments)",
+      "ja": "テストセット得点（17 問、2026-04、旧デプロイ方法）"
     },
     "values": {
       "claude": {
@@ -45,15 +50,20 @@
         "en": "17/17 (100%)",
         "ja": "17/17（100%）"
       },
+      "claude-skill": {
+        "zh": "未测（仅本机自测 3 题）",
+        "en": "Not tested (3-question local self-test only)",
+        "ja": "未テスト（3 問の自己テストのみ）"
+      },
       "chatgpt": {
-        "zh": "16.5/17（97%）",
-        "en": "16.5/17 (97%)",
-        "ja": "16.5/17（97%）"
+        "zh": "16.5/17（97%，GPT 时期）",
+        "en": "16.5/17 (97%, as a GPT)",
+        "ja": "16.5/17（97%、GPT 時点）"
       },
       "gemini": {
-        "zh": "16/17（94%，复测）",
-        "en": "16/17 (94%, re-test)",
-        "ja": "16/17（94%、再テスト）"
+        "zh": "16/17（94%，Gem 复测）",
+        "en": "16/17 (94%, Gem re-test)",
+        "ja": "16/17（94%、Gem 再テスト）"
       },
       "notebooklm": {
         "zh": "15/17（88%）",
@@ -68,15 +78,20 @@
   {
     "key": "regression-check",
     "label": {
-      "zh": "v1.4 改版后复查（4 题）",
-      "en": "Post-v1.4 follow-up check (4 questions)",
-      "ja": "v1.4 改版後の確認（4 問）"
+      "zh": "v1.4 改版后复查（4 题，2026-05）",
+      "en": "Post-v1.4 follow-up check (4 questions, 2026-05)",
+      "ja": "v1.4 改版後の確認（4 問、2026-05）"
     },
     "values": {
       "claude": {
         "zh": "4/4",
         "en": "4/4",
         "ja": "4/4"
+      },
+      "claude-skill": {
+        "zh": "未做",
+        "en": "Not run",
+        "ja": "未実施"
       },
       "chatgpt": {
         "zh": "4/4",
@@ -99,9 +114,9 @@
   {
     "key": "footprint",
     "label": {
-      "zh": "部署资料（v1.4）",
-      "en": "Deployed material (v1.4)",
-      "ja": "デプロイ資料（v1.4）"
+      "zh": "部署资料（v1.5）",
+      "en": "Deployed material (v1.5)",
+      "ja": "デプロイ資料（v1.5）"
     },
     "values": {
       "claude": {
@@ -109,20 +124,99 @@
         "en": "19 files · 4.6 MB",
         "ja": "19 ファイル · 4.6 MB"
       },
+      "claude-skill": {
+        "zh": "297 个文件 · 约 9.5 MB（ZIP 1.8 MB）",
+        "en": "297 files · about 9.5 MB (ZIP 1.8 MB)",
+        "ja": "297 ファイル · 約 9.5 MB（ZIP 1.8 MB）"
+      },
       "chatgpt": {
         "zh": "9 个文件 · 9.3 MB",
         "en": "9 files · 9.3 MB",
         "ja": "9 ファイル · 9.3 MB"
       },
       "gemini": {
-        "zh": "4 个文件 · 2.2 MB",
-        "en": "4 files · 2.2 MB",
-        "ja": "4 ファイル · 2.2 MB"
+        "zh": "4 个参考文件 + SKILL.md · 2.2 MB",
+        "en": "4 reference files + SKILL.md · 2.2 MB",
+        "ja": "参照ファイル 4 個 + SKILL.md · 2.2 MB"
       },
       "notebooklm": {
         "zh": "42 个来源 · 9.4 MB",
         "en": "42 sources · 9.4 MB",
         "ja": "42 ソース · 9.4 MB"
+      }
+    },
+    "winners": []
+  },
+  {
+    "key": "kb-version",
+    "label": {
+      "zh": "知识库版本",
+      "en": "Knowledge base version",
+      "ja": "ナレッジベースのバージョン"
+    },
+    "values": {
+      "claude": {
+        "zh": "2026-05-22（未含 11-28 补修）",
+        "en": "2026-05-22 (without the 11-28 repair)",
+        "ja": "2026-05-22（11-28 の補修は未反映）"
+      },
+      "claude-skill": {
+        "zh": "2026-11-28（最新）",
+        "en": "2026-11-28 (latest)",
+        "ja": "2026-11-28（最新）"
+      },
+      "chatgpt": {
+        "zh": "2026-05-22（未含 11-28 补修）",
+        "en": "2026-05-22 (without the 11-28 repair)",
+        "ja": "2026-05-22（11-28 の補修は未反映）"
+      },
+      "gemini": {
+        "zh": "2026-05-22（未含 11-28 补修）",
+        "en": "2026-05-22 (without the 11-28 repair)",
+        "ja": "2026-05-22（11-28 の補修は未反映）"
+      },
+      "notebooklm": {
+        "zh": "2026-05-22（未含 11-28 补修）",
+        "en": "2026-05-22 (without the 11-28 repair)",
+        "ja": "2026-05-22（11-28 の補修は未反映）"
+      }
+    },
+    "winners": [
+      "claude-skill"
+    ]
+  },
+  {
+    "key": "limits",
+    "label": {
+      "zh": "平台上限（2026-12）",
+      "en": "Platform limits (2026-12)",
+      "ja": "プラットフォームの上限（2026-12）"
+    },
+    "values": {
+      "claude": {
+        "zh": "每个文件 30 MB；超出上下文时启用 RAG（仅付费版）",
+        "en": "30 MB per file; RAG beyond the context window (paid plans only)",
+        "ja": "1 ファイル 30 MB。コンテキスト超過時は RAG（有料プランのみ）"
+      },
+      "claude-skill": {
+        "zh": "ZIP 大小上限未公开；描述 ≤200 字符",
+        "en": "ZIP size limit not published; description ≤200 characters",
+        "ja": "ZIP サイズ上限は非公開。説明は 200 文字以内"
+      },
+      "chatgpt": {
+        "zh": "每个项目 25 个文件（Go / Plus）；每个文件 200 万 tokens",
+        "en": "25 files per project (Go / Plus); 2M tokens per file",
+        "ja": "1 プロジェクト 25 ファイル（Go / Plus）。1 ファイル 200 万トークン"
+      },
+      "gemini": {
+        "zh": "合计 100 MB；最多 100 个文件",
+        "en": "100 MB in total; up to 100 files",
+        "ja": "合計 100 MB。最大 100 ファイル"
+      },
+      "notebooklm": {
+        "zh": "免费 50 个来源；每个来源 50 万词",
+        "en": "50 sources free; 500,000 words per source",
+        "ja": "無料で 50 ソース。1 ソース 50 万語"
       }
     },
     "winners": []
@@ -136,42 +230,50 @@
     },
     "values": {
       "claude": {
-        "zh": "Org/Project",
-        "en": "Org/Project",
-        "ja": "組織/Project"
+        "zh": "Team / Enterprise 组织内共享",
+        "en": "Within the organization on Team / Enterprise",
+        "ja": "Team / Enterprise で組織内共有"
+      },
+      "claude-skill": {
+        "zh": "Team / Enterprise 共享或发布到组织",
+        "en": "Share or publish to the organization on Team / Enterprise",
+        "ja": "Team / Enterprise で共有・組織に公開"
       },
       "chatgpt": {
-        "zh": "Org/Store",
-        "en": "Org/Store",
-        "ja": "組織/Store"
+        "zh": "邀请或链接加入（Plus 最多 10 人）",
+        "en": "Invite or join by link (up to 10 on Plus)",
+        "ja": "招待またはリンクで参加（Plus は最大 10 人）"
       },
       "gemini": {
-        "zh": "Workspace",
-        "en": "Workspace",
-        "ja": "Workspace"
+        "zh": "按邮箱（Viewer / Editor）；链接共享未说明",
+        "en": "By email (Viewer / Editor); link sharing not documented",
+        "ja": "メール（Viewer / Editor）。リンク共有は記載なし"
       },
       "notebooklm": {
-        "zh": "Email 邀请",
-        "en": "Email invitation",
-        "ja": "メール招待"
+        "zh": "邮箱（最多 50 人）或公开链接",
+        "en": "Email (up to 50 people) or public link",
+        "ja": "メール（最大 50 人）または公開リンク"
       }
     },
-    "winners": [
-      "chatgpt"
-    ]
+    "winners": []
   },
   {
     "key": "source-boundary",
     "label": {
-      "zh": "来源边界",
-      "en": "Source boundary",
-      "ja": "出典境界"
+      "zh": "来源边界（2026-04 测试时）",
+      "en": "Source boundary (as tested, 2026-04)",
+      "ja": "出典境界（2026-04 のテスト時）"
     },
     "values": {
       "claude": {
         "zh": "严格",
         "en": "Strict",
         "ja": "厳格"
+      },
+      "claude-skill": {
+        "zh": "未测",
+        "en": "Not tested",
+        "ja": "未テスト"
       },
       "chatgpt": {
         "zh": "适中",
@@ -198,28 +300,33 @@
     "label": {
       "zh": "套餐要求",
       "en": "Subscription",
-      "ja": "サブスク要件"
+      "ja": "必要なプラン"
     },
     "values": {
       "claude": {
-        "zh": "Pro/Team/Ent",
-        "en": "Pro/Team/Ent",
-        "ja": "Pro/Team/Ent"
+        "zh": "Pro / Max / Ultra / Team / Ent",
+        "en": "Pro / Max / Ultra / Team / Ent",
+        "ja": "Pro / Max / Ultra / Team / Ent"
+      },
+      "claude-skill": {
+        "zh": "帮助中心列为全部套餐；须开启代码执行",
+        "en": "All plans per Help Center; code execution required",
+        "ja": "ヘルプセンターでは全プラン。コード実行が必要"
       },
       "chatgpt": {
-        "zh": "Plus/Team/Ent",
-        "en": "Plus/Team/Ent",
-        "ja": "Plus/Team/Ent"
+        "zh": "Go / Plus 及以上",
+        "en": "Go / Plus or higher",
+        "ja": "Go / Plus 以上"
       },
       "gemini": {
-        "zh": "Advanced/Workspace",
-        "en": "Advanced/Workspace",
-        "ja": "Advanced/Workspace"
+        "zh": "个人 Google 账号（18 岁以上）",
+        "en": "Personal Google account (18+)",
+        "ja": "個人 Google アカウント（18 歳以上）"
       },
       "notebooklm": {
-        "zh": "Pro/Workspace",
-        "en": "Pro/Workspace",
-        "ja": "Pro/Workspace"
+        "zh": "免费可用；付费档放宽上限",
+        "en": "Free; paid plans raise limits",
+        "ja": "無料で利用可。有料プランで上限緩和"
       }
     },
     "winners": []
@@ -233,24 +340,29 @@
     },
     "values": {
       "claude": {
-        "zh": "可手动开启",
-        "en": "Can be enabled manually",
-        "ja": "手動で有効化可能"
+        "zh": "测试时（2026-04）可联网",
+        "en": "Available when tested (2026-04)",
+        "ja": "テスト時（2026-04）は利用可"
+      },
+      "claude-skill": {
+        "zh": "未测",
+        "en": "Not tested",
+        "ja": "未テスト"
       },
       "chatgpt": {
-        "zh": "可手动开启",
-        "en": "Can be enabled manually",
-        "ja": "手動で有効化可能"
+        "zh": "测试时（2026-04，GPT）可联网",
+        "en": "Available when tested (2026-04, as a GPT)",
+        "ja": "テスト時（2026-04、GPT）は利用可"
       },
       "gemini": {
-        "zh": "可手动开启",
-        "en": "Can be enabled manually",
-        "ja": "手動で有効化可能"
+        "zh": "测试时（2026-04，Gem）可联网；skill 默认未说明",
+        "en": "Available when tested (2026-04, as a Gem); skill default not documented",
+        "ja": "テスト時（2026-04、Gem）は利用可。skill の既定は記載なし"
       },
       "notebooklm": {
-        "zh": "不联网，仅依据已上传资料",
-        "en": "None; uploaded material only",
-        "ja": "なし（アップロード資料のみ）"
+        "zh": "仅依据来源；实验性联网操作的默认设置未说明",
+        "en": "Sources only; default for experimental web actions not documented",
+        "ja": "ソースのみ。試験的な Web 操作の既定は記載なし"
       }
     },
     "winners": []
@@ -268,15 +380,20 @@
         "en": "Real-time information must be checked separately",
         "ja": "最新情報は別途確認が必要"
       },
+      "claude-skill": {
+        "zh": "须开启代码执行；claude.ai 上未实测",
+        "en": "Needs code execution; not tested on claude.ai",
+        "ja": "コード実行が必要。claude.ai では未テスト"
+      },
       "chatgpt": {
-        "zh": "长表格中段内容可能遗漏",
-        "en": "May miss content deep in long tables",
-        "ja": "長い表の中ほどの内容を見落とすことがある"
+        "zh": "长表格中段内容可能遗漏（GPT 测试时）",
+        "en": "May miss content deep in long tables (as a GPT)",
+        "ja": "長い表の中ほどを見落とすことがある（GPT 時点）"
       },
       "gemini": {
-        "zh": "非 Workspace 账号无法直接共享",
-        "en": "No direct sharing outside Workspace",
-        "ja": "Workspace 外では直接共有できない"
+        "zh": "链接共享未说明；自 v1.4 起未做回归测试",
+        "en": "Link sharing not documented; no regression test since v1.4",
+        "ja": "リンク共有は記載なし。v1.4 以降回帰テストなし"
       },
       "notebooklm": {
         "zh": "资料范围以外的问题",

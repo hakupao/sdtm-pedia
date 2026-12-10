@@ -1,9 +1,13 @@
 {
-  "tag": "v1.4",
+  "tag": "v1.5",
+  "published": false,
+  "previousTag": "v1.4",
   "bundles": [
-    { "platform": "claude",     "filename": "claude_bundle_v1.4.zip",     "files": 25, "sizeMB": 0.8 },
-    { "platform": "chatgpt",    "filename": "chatgpt_bundle_v1.4.zip",    "files": 15, "sizeMB": 1.5 },
-    { "platform": "gemini",     "filename": "gemini_bundle_v1.4.zip",     "files": 15, "sizeMB": 0.5 },
-    { "platform": "notebooklm", "filename": "notebooklm_bundle_v1.4.zip", "files": 49, "sizeMB": 1.6 }
+    { "platform": "claude",       "filename": "claude_bundle_v1.5.zip",       "files": 23,  "sizeMB": 0.8 },
+    { "platform": "claude-skill", "filename": "claude_skill_bundle_v1.5.zip", "files": 300, "sizeMB": 1.8 },
+    { "platform": "claude-skill", "filename": "sdtm-pedia-skill_v1.5.zip",    "files": 297, "sizeMB": 1.8 },
+    { "platform": "chatgpt",      "filename": "chatgpt_bundle_v1.5.zip",      "files": 13,  "sizeMB": 1.5 },
+    { "platform": "gemini",       "filename": "gemini_bundle_v1.5.zip",       "files": 8,   "sizeMB": 0.5 },
+    { "platform": "notebooklm",   "filename": "notebooklm_bundle_v1.5.zip",   "files": 47,  "sizeMB": 1.6 }
   ]
 }

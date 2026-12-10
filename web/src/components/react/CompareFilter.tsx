@@ -4,6 +4,7 @@ import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { Icon } from './Icon';
 import { METRICS } from '../../i18n/metrics';
+import { nameOf } from '../../data/platform-names';
 
 interface Dim {
   key: string;
@@ -13,8 +14,6 @@ interface Dim {
 }
 
 interface Props { dims: Dim[]; lang: Lang; }
-
-const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 
 export function CompareFilter({ dims, lang }: Props) {
   const [q, setQ] = useState('');
@@ -42,7 +41,7 @@ export function CompareFilter({ dims, lang }: Props) {
             <tr>
               <th scope="col">{t['table.dimension']}</th>
               {platforms.map((p) => (
-                <th key={p.key}>{NAMES[p.key] ?? p.name}</th>
+                <th key={p.key} scope="col">{nameOf(p.key)}</th>
               ))}
             </tr>
           </thead>

@@ -4,11 +4,11 @@ import Icon from './Icon.astro';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { selectGuideEntries } from '../../lib/guideEntries';
 import platforms from '../../data/platforms.json';
+import { nameOf } from '../../data/platform-names';
 interface Props { lang: Lang; currentSlug: string; }
 const { lang, currentSlug } = Astro.props;
 const all = selectGuideEntries(await getCollection('guide'), lang);
 const t = getUIStrings(lang);
-const PLATFORM_NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 const groups = [
   {
     icon: 'book' as const,
@@ -24,7 +24,7 @@ const groups = [
     label: t['deploy.label'],
     items: platforms.map((p) => ({
       href: `/${lang}/deploy/${p.key}/`,
-      label: PLATFORM_NAMES[p.key] ?? p.name,
+      label: nameOf(p.key),
       active: `deploy-${p.key}` === currentSlug,
     })),
   },

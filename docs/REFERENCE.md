@@ -219,28 +219,24 @@ sdtm-pedia/
 
 Open the Q&A site **[sdtm.bojiang.org](https://sdtm.bojiang.org)** and ask in any language, for example *"What is the difference between AESER and AESEV?"* or *「AESER と AESEV の違いは何ですか？」*. The answer is returned in the same language and lists the knowledge-base sources it retrieved, each of which can be opened and checked. To browse the knowledge base itself, start at **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**.
 
-### Use the hosted platform instances (archived, no setup)
+### Use the hosted instance (no setup)
 
-The four-platform deployment line below was frozen on 2026-06-15; the instances and bundles are retained unchanged.
-
-Pre-built instances you can open and use right away — no install, no API key. Sign-in to the host platform may be required.
+The ChatGPT GPT and Gemini Gem instances were withdrawn when those platforms retired GPTs (2026-12-11) and replaced Gems with skills. The Gemini Notebook (formerly NotebookLM) instance remains, built from the v1.4 bundle (knowledge base as of 2026-05-22); a Google sign-in is required.
 
 | Platform | Direct link |
 |----------|-------------|
-| **ChatGPT GPT** | [Open ↗](https://chatgpt.com/g/g-69e635b99e848191a2818cd8e8e7e9cc-sdtm-knowledge-base) |
-| **Gemini Gem** | [Open ↗](https://gemini.google.com/gem/10HcbqLoT3UxTj0O63M8qgPHpMxGNkHay?usp=sharing) |
-| **NotebookLM** | [Open ↗](https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060) |
+| **Gemini Notebook** | [Open ↗](https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060) |
 
-> Claude Projects cannot be shared by link — to use it, deploy your own via Option A below.
+> The other deployment options cannot be opened by a public link — deploy your own via Option A below.
 
 ### Option A — Self-deploy an archived platform bundle (frozen 2026-06-15)
 
-A turn-key release bundle for **4 platforms** (Claude Projects, ChatGPT GPTs, Gemini Gems, NotebookLM) ships at [`releases/v1.4/`](../releases/v1.4/) (latest, 2026-05-22); the same bundles are downloadable as zips from [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases). Each platform sub-directory is self-contained: system prompt + uploads + step-by-step tutorial in 3 languages (zh/en/ja). Earlier releases (`releases/v1.{0,1,2,3}/`) remain immutable for reference. Note: **Gemini is MAINTAINED_NO_SANITY_TEST from v1.4 onwards** — bundle still ships, but sanity testing was discontinued; users self-verify.
+Release bundles for **5 deployment options** (Claude Projects, Claude Skills, ChatGPT Projects, Gemini Skills, Gemini Notebook) ship at [`releases/v1.5/`](../releases/v1.5/) (prepared 2026-12-10, after the platforms retired ChatGPT GPTs and Gemini Gems). Each sub-directory is self-contained: instructions + files + step-by-step tutorial in 3 languages (zh/en/ja). The Claude Skills bundle carries the knowledge base as of `kb-2026.11.28`; the other four reuse the v1.4 files (knowledge base as of 2026-05-22). Earlier releases (`releases/v1.{0,1,2,3,4}/`) remain immutable for reference; zips appear on [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) once published. Gemini has not been regression-tested since v1.4; users self-verify.
 
 1. **Clone the repo** (or download a platform zip from GitHub Releases)
    ```bash
    git clone https://github.com/hakupao/sdtm-pedia.git
-   cd sdtm-pedia/releases/v1.4
+   cd sdtm-pedia/releases/v1.5
    ```
 
 2. **Pick a platform** — Read `README.en.md` and `PLATFORM_COMPARISON.en.md` (capacity, sharing, audio overview, etc.)

@@ -124,7 +124,7 @@ cd sdtm-pedia/knowledge_base
 
 **Read it yourself.** Each domain folder, for example [`knowledge_base/domains/AE/`](knowledge_base/domains/AE/), holds `spec.md`, `assumptions.md` and `examples.md`.
 
-The archived release bundles for Claude Projects, ChatGPT GPTs, Gemini Gems and NotebookLM ([`releases/v1.4/`](releases/v1.4/), released 2026-05-22; the platform line was frozen on 2026-06-15) and their hosted instances are described in [docs/REFERENCE.md](docs/REFERENCE.md#quick-start).
+Deployment bundles for Claude Projects, Claude Skills, ChatGPT Projects, Gemini Skills and Gemini Notebook ([`releases/v1.5/`](releases/v1.5/), refreshed 2026-12-10 after ChatGPT GPTs and Gemini Gems were discontinued) are described in [docs/REFERENCE.md](docs/REFERENCE.md#quick-start).
 
 ## Related project
 

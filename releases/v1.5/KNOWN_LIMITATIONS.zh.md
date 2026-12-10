@@ -12,7 +12,7 @@ release: v1.5
 
 ## v1.5 平台变更说明 (2026-12-10)
 
-- **部署方式变更**：ChatGPT 自定义 GPT 于 2026-12-11 退役，改用 ChatGPT Projects；Gemini Gems 在个人账号上由 skills 取代（2026-12-17 移除），改用 Gemini Skills；NotebookLM 更名为 Gemini Notebook；新增 Claude Skills。Claude Projects 继续使用经典版项目。
+- **部署方式变更**：ChatGPT 自定义 GPT 定于 2026-12-11 退役，改用 ChatGPT Projects；Gemini Gems 在个人账号上由 skills 取代（2026-11-17 起只读，2026-12-17 移除），改用 Gemini Skills；NotebookLM 更名为 Gemini Notebook；新增 Claude Skills。Claude Projects 继续使用经典版项目。
 - **知识库版本不一致**：Claude Skills 包收录 2026-11-28 版知识库（`kb-2026.11.28`）；Claude Projects、ChatGPT、Gemini、Gemini Notebook 四个包沿用 v1.4 生成的文件（2026-05-22 版知识库），尚未包含 2026-11-28 补修的 194 个文件。按当前知识库重新生成这四个包列为后续工作。
 - **未重新测试**：v1.5 未在各平台重新运行测试集。站点和本页引用的得分均为 2026-04 至 2026-05 在旧部署方式（Claude Projects、ChatGPT GPT、Gemini Gem、NotebookLM）上的历史记录，不代表新部署方式的表现。Claude Skills 仅在 Claude Code 上做过 3 题本机自测。
 - **指令改动**：ChatGPT、Gemini、Gemini Notebook 的指令只改了平台称呼和参考文件读取方式的描述，内容规则未变；这些改动未经平台实测。

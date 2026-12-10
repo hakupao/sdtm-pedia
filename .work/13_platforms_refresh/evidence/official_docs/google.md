@@ -22,3 +22,7 @@
 - 聊天 (16179559): "In the "Chat" panel, select Configure Chat."; "Default" / "Learning Guide" / "Custom"; "Select a response length."; Custom 字数上限未说明; "Chat responses in Gemini Notebook only use data from your sources."; 实验性代理操作含 "searching the web", 默认开关未说明。
 - FAQ (16269187): "The current limit is 500,000 words per source or up to 200MB for local uploads."
 - "Gemini Notebook is available in browser to all users above the age of consent".
+
+## 补充复核 (2026-12-10, R1 审阅后)
+- 重定向: blog.google 未提; Workspace Updates (https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html): "Automatic redirects will ensure existing shared notebooks and user links continue to work."
+- 16213268 表头: "Gemini Notebook without an AI plan" / "in Plus" / "in Pro" / "in Ultra (20 TB Plan)" / "in Ultra (30 TB Plan)"; "All sources except notes": 50 / 100 / 300 / 500 / 600 (按列序对应)。

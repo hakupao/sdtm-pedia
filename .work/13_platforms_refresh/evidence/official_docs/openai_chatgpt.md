@@ -34,3 +34,7 @@
 
 ## 5. 文件类型 (8555545)
 - "Documents and text" 行列出 "Markdown (.md)"。
+
+## 补充复核 (2026-12-10, R1 审阅后)
+- 链接加入者是否计入协作者上限: 未明说; "The maximum number of collaborators is determined by the owner's subscription plan."
+- 按姓名邀请: 仅 Business / Enterprise / Edu ("Enter a name, email address, or group"); Free / Go / Plus / Pro 只写邀请个人。

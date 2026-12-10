@@ -4,11 +4,11 @@ import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { metricOf, SMOKE_TOTAL, pct, fmt } from '../../data/platform-metrics';
 import { METRICS } from '../../i18n/metrics';
+import { nameOf, TESTED_AS } from '../../data/platform-names';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getUIStrings(lang);
 const mc = METRICS[lang];
-const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 ---
 <section id="platforms" class="p-sec soft">
   <div class="page-wrap">
@@ -18,18 +18,27 @@ const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', ge
         <div class="p-card plat">
           <div class="top">
             <span class="ic"><Icon name="package" size={20} /></span>
-            <h3>{NAMES[p.key] ?? p.name}</h3>
+            <h3>{nameOf(p.key)}</h3>
           </div>
           <p>{p.strength[lang]}</p>
+          <p class="kbv"><Icon name="book" size={14} /><span>{p.kb[lang]}</span></p>
           {(() => {
             const m = metricOf(p.key);
-            if (!m) return null;
+            if (!m) return (
+              <dl class="kpi">
+                <div>
+                  <dt>{mc.cardScore}</dt>
+                  <dd class="untested">{mc.untested}</dd>
+                </div>
+              </dl>
+            );
             return (
               <dl class="kpi">
                 <div>
                   <dt>{mc.cardScore}</dt>
                   <dd><b>{fmt(m.score)}</b><span class="of">/{SMOKE_TOTAL}</span><span class="pc">{pct(m.score, SMOKE_TOTAL)}%</span>{m.retest && <span class="rt">{mc.retestMark}</span>}</dd>
                   <div class="track" aria-hidden="true"><div class="fill" style={`width:${(m.score / SMOKE_TOTAL) * 100}%`}></div></div>
+                  <small class="tested">{mc.testedAs(TESTED_AS[m.key])}</small>
                 </div>
                 <div>
                   <dt>{mc.cardBundle}</dt>
@@ -39,27 +48,27 @@ const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', ge
             );
           })()}
           <div class="acts">
-            <a class="btn ghost" href={`/${lang}/deploy/${p.key}/`} aria-label={`${t['nav.deploy']} — ${NAMES[p.key]}`}>
+            <a class="btn ghost" href={`/${lang}/deploy/${p.key}/`} aria-label={`${t['nav.deploy']} — ${nameOf(p.key)}`}>
               <Icon name="book" size={16} />{t['nav.deploy']}
             </a>
             {p.shareUrl ? (
-              <a class="btn primary" href={p.shareUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t['section.platforms.tryLive']} — ${NAMES[p.key]}`}>
+              <a class="btn primary" href={p.shareUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t['section.platforms.tryLive']} — ${nameOf(p.key)}`}>
                 {t['section.platforms.tryLive']}<Icon name="external" size={15} />
               </a>
             ) : (
-              <span class="nolive">{t['section.platforms.noLive']}</span>
+              <span class="nolive" title={p.liveNote[lang]}>{t['section.platforms.noLive']}<small>{p.liveNote[lang]}</small></span>
             )}
           </div>
         </div>
       ))}
     </div>
     <a href="#metrics" class="p-more">{mc.h2}<Icon name="arrowRight" size={16} /></a>
-    <a href={`/${lang}/deploy/chatgpt/`} class="p-more sep">{t['section.platforms.cta']}<Icon name="arrowRight" size={16} /></a>
+    <a href={`/${lang}/deploy/claude/`} class="p-more sep">{t['section.platforms.cta']}<Icon name="arrowRight" size={16} /></a>
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .plat { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
   .top { display: flex; align-items: center; gap: 12px; }
   .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
@@ -86,7 +95,12 @@ const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', ge
   .btn.primary:hover { filter: brightness(0.92); }
   .btn.ghost { border: 1px solid var(--rule); color: var(--ink); background: var(--card); }
   .btn.ghost:hover { border-color: var(--ink-faint); }
-  .nolive { font-size: 13px; color: var(--ink-faint); }
+  .nolive { font-size: 13px; color: var(--ink-faint); display: flex; flex-direction: column; gap: 2px; }
+  .nolive small { font-size: 12px; line-height: 1.45; }
+  .kbv { flex: none; display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--ink-mute); }
+  .kbv :global(.icon) { flex: none; margin-top: 3px; color: var(--accent); }
+  .kpi dd.untested { font-size: 13px; line-height: 1.5; }
+  .tested { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-faint); }
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 </style>

@@ -9,7 +9,7 @@ This guide is for administrators who deploy SDTM Pedia in Claude themselves. The
 | Item | Details |
 | --- | --- |
 | Account | A paid individual plan (Pro / Max / Ultra) or Team / Enterprise. |
-| Why a paid plan | Free accounts can create projects (up to five), but this bundle is about 1.28 million tokens, more than the context window, so it relies on project retrieval (RAG). RAG is available on paid plans only. |
+| Why a paid plan | Free accounts can create projects (up to five), but this bundle is about 1.28 million tokens (estimated), more than the context window, so it relies on project retrieval (RAG). RAG is available on paid plans only. |
 | Project type | Use a **classic** project. Projects on the new version (beta) cannot be shared with others. |
 | Material | `system_prompt.md` (project instructions) and the 19 Markdown files in `uploads/`, about 4.6 MB in total. |
 | Data compliance | Confirm that your organization permits this material to be used in Claude and that data-security requirements are met. |
@@ -19,7 +19,7 @@ This guide is for administrators who deploy SDTM Pedia in Claude themselves. The
 | Platform limit (checked 2026-12-10) | This bundle |
 | --- | --- |
 | Project files up to 30 MB each | Largest file about 1.0 MB |
-| No limit on file count, but content must fit the context window; RAG activates automatically near the limit and expands capacity by up to about 10 times | 19 files, about 1.28 million tokens; relies on RAG |
+| No limit on file count, but content must fit the context window; RAG activates automatically near the limit and expands capacity by up to about 10 times | 19 files, about 1.28 million tokens (estimated); relies on RAG |
 | The official file-type list does not include `.md` | `.md` uploads worked in April 2026; if an upload is rejected, rename the extension to `.txt` and upload again |
 
 ## Deployment Steps
@@ -40,7 +40,7 @@ If answers are clearly off, check that the instructions were pasted in full, tha
 
 ## Team Sharing
 
-- Classic projects can be shared within an organization on **Team / Enterprise** plans only: click **Share project** in the project, add members by email or share with the whole organization, and choose **Can view** or **Can edit**. Organization owners can turn project sharing off.
+- Classic projects can be shared within an organization on **Team / Enterprise** plans only: click **Share project** in the project, add members by email or share with the whole organization, and choose **Can view** or **Can edit**. Organization owners can turn project sharing off in the organization settings.
 - Individual plans (Free / Pro / Max / Ultra) have no project sharing; each user deploys their own project.
 - Give edit permission to a small number of maintainers. Before sharing, make clear that confidential project information, patient-level data and non-deidentified data must not be entered.
 
@@ -59,5 +59,6 @@ This project is an aid for SDTM lookup and explanation. Formal submissions, medi
 - How can I create and manage projects?: https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
 - RAG for projects: https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects
 - Upload files to Claude: https://support.claude.com/en/articles/8241126-upload-files-to-claude
+- Control project sharing: https://support.claude.com/en/articles/9927533-control-project-sharing-for-your-organization
 
 Platform screens and plan conditions may change; the official documentation takes precedence.

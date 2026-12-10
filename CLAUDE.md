@@ -59,12 +59,13 @@ Full chain definitions are in `.work/MANIFEST.md`.
 |------|-------|
 | Knowledge base (产品本体) | `knowledge_base/` |
 | Source files (PDF/xlsx, gitignored) | `source/` |
-| 发布包 v1.0-v1.4 (冻结; web 读 v1.4) | `releases/v1.{0-4}/` |
+| 发布包 v1.0-v1.4 (冻结) / v1.5 (web 读 v1.5) | `releases/v1.{0-5}/` |
 | Web 站点 (Astro; prod sdtm.bojiangz.com, 亦 sdtm-pedia.pages.dev) | `web/` |
 | Web 落地页数据 (数字查法 / 63 域 / 作者) | `web/src/data/{showcase.ts,domains.json,author.ts}` |
-| 构建 / 校验工具 | `tools/build_release.sh`, `tools/check_links.py` |
+| 构建 / 校验工具 | `tools/build_release.sh`, `tools/build_claude_skill.py`, `tools/check_links.py` |
 | 新旧路径对照 (2026-11-25 重组) | `docs/PATH_MAP.md` |
 | 已收口工作线 (只读) | `archive/` (deep_verification / ai_platforms / jp_delivery / legacy) |
+| 多平台部署 v1.5 刷新 (2026-12 解冻) | `.work/13_platforms_refresh/{PLAN,OWNER_CHECKLIST}.md` |
 | 06 深审入口 + 终态数字 | `archive/deep_verification/{PLAN,RETROSPECTIVE}.md` |
 | Tier B 补修入口 + 复盘 | `.work/10_tier_b_repair/{PLAN,RETROSPECTIVE,HANDOFF}.md` |
 | PDF 笔误登记 (KB≠PDF 先查) | `.work/10_tier_b_repair/work/t2_pdf_typo_registry.jsonl` |
@@ -79,8 +80,9 @@ Full chain definitions are in `.work/MANIFEST.md`.
 
 ## 冻结线 (不再推进)
 
-多平台部署 (`archive/ai_platforms/`) 与日语納品 (`archive/jp_delivery/`) 已于 2026-06-15 收口冻结
-(用户决策); 终态 Release `v1.4-company-release`. 不要再推进, 仅历史只读.
+日语納品 (`archive/jp_delivery/`) 已于 2026-06-15 收口冻结 (用户决策), 不要再推进, 仅历史只读.
+多平台部署线 2026-12-10 由主人解冻 (平台下线 GPT / Gem, 新增 Claude Skills), 现行入口 `.work/13_platforms_refresh/`
++ `releases/v1.5/`; `archive/ai_platforms/` 仍只读 (v1.4 及以前的历史).
 
 ## Session Wrap-up (收尾)
 

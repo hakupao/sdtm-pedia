@@ -1,6 +1,6 @@
 ---
-// Frozen four-platform deployment line (2026-06-15), moved off the landing page.
-// Content and download bundles are kept unchanged; layout follows mockup A.
+// Multi-platform deployment line: frozen 2026-06-15, unfrozen 2026-12-10 for the v1.5 refresh
+// (five deployment options; see .work/13_platforms_refresh/). Layout follows mockup A.
 import LandingLayout from '../../layouts/LandingLayout.astro';
 import Icon from '../../components/astro/Icon.astro';
 import PlatformsSection from '../../components/astro/PlatformsSection.astro';
@@ -17,12 +17,12 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = getUIStrings(lang);
 ---
-<LandingLayout title={`${t['platforms.title']} · SDTM Pedia`} description={t['platforms.frozen']} lang={lang}>
+<LandingLayout title={`${t['platforms.title']} · SDTM Pedia`} description={t['platforms.notice']} lang={lang}>
   <section class="sub-hero">
     <div class="page-wrap">
       <a href={`/${lang}/`} class="back-link"><Icon name="arrowLeft" size={16} />{t['platforms.back']}</a>
       <h1>{t['platforms.title']}</h1>
-      <p class="notice"><Icon name="info" size={17} /><span>{t['platforms.frozen']}</span></p>
+      <p class="notice"><Icon name="info" size={17} /><span>{t['platforms.notice']}</span></p>
     </div>
   </section>
   <PlatformsSection lang={lang} />

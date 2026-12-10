@@ -9,7 +9,7 @@ title: "変更履歴"
 
 > バージョン：v1.5（2026-12-10 準備。タグ付け・公開は未実施）
 > 前リリース：`v1.4-company-release`（2026-05-22）
-> 背景：2026 年に各プラットフォームのデプロイ方法が変更されたこと（ChatGPT のカスタム GPT の提供終了、Gemini の Gems から skills への移行、NotebookLM から Gemini Notebook への名称変更）。Claude Skills を追加。
+> 背景：2026 年に各プラットフォームのデプロイ方法が変更されたこと（ChatGPT のカスタム GPT の提供終了予定（2026-12-11）、Gemini の Gems から skills への移行、NotebookLM から Gemini Notebook への名称変更）。Claude Skills を追加。
 
 ## v1.5 — プラットフォーム更新 + Claude Skills
 

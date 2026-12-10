@@ -4,15 +4,15 @@ import Icon from './Icon.astro';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { selectGuideEntries } from '../../lib/guideEntries';
 import platforms from '../../data/platforms.json';
+import { nameOf } from '../../data/platform-names';
 interface Props { lang: Lang; currentSlug: string; }
 const { lang, currentSlug } = Astro.props;
 const t = getUIStrings(lang);
-const PLATFORM_NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 
 // Deploy slugs use the namespaced shape `deploy-<platform>`; route prev/next
-// across the 4-entry platforms.json list so deploy pages get the same
+// across the platforms.json list so deploy pages get the same
 // continuous navigation footer as guide pages.
-const deployMatch = currentSlug.match(/^deploy-(chatgpt|claude|gemini|notebooklm)$/);
+const deployMatch = currentSlug.match(/^deploy-(claude|claude-skill|chatgpt|gemini|notebooklm)$/);
 
 let prevHref: string | null = null;
 let prevLabel: string | null = null;
@@ -25,12 +25,12 @@ if (deployMatch) {
   if (idx > 0) {
     const p = platforms[idx - 1];
     prevHref = `/${lang}/deploy/${p.key}/`;
-    prevLabel = PLATFORM_NAMES[p.key] ?? p.name;
+    prevLabel = nameOf(p.key);
   }
   if (idx >= 0 && idx < platforms.length - 1) {
     const p = platforms[idx + 1];
     nextHref = `/${lang}/deploy/${p.key}/`;
-    nextLabel = PLATFORM_NAMES[p.key] ?? p.name;
+    nextLabel = nameOf(p.key);
   }
 } else {
   const all = selectGuideEntries(await getCollection('guide'), lang);

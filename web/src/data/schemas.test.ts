@@ -8,17 +8,28 @@ import { describe, it, expect } from 'vitest';
 import downloadsRaw from './downloads.json';
 import dimsRaw from './compare-dimensions.json';
 import { DownloadsSchema, DimensionsSchema } from './schemas';
+import { PLATFORM_KEYS } from './platform-names';
+import platforms from './platforms.json';
 
 describe('data schemas', () => {
   it('downloads.json parses', () => {
     expect(() => DownloadsSchema.parse(downloadsRaw)).not.toThrow();
   });
 
-  it('downloads.json has exactly 4 bundles (one per supported platform)', () => {
+  it('downloads.json covers every deployment option and names files after its tag', () => {
     const d = DownloadsSchema.parse(downloadsRaw);
-    expect(d.bundles.length).toBe(4);
-    const platforms = d.bundles.map((b) => b.platform).sort();
-    expect(platforms).toEqual(['chatgpt', 'claude', 'gemini', 'notebooklm']);
+    expect([...new Set(d.bundles.map((b) => b.platform))].sort()).toEqual([...PLATFORM_KEYS].sort());
+    for (const b of d.bundles) expect(b.filename.endsWith(`_${d.tag}.zip`)).toBe(true);
+  });
+
+  it('platforms.json lists the five deployment options in order, each with a KB version', () => {
+    expect(platforms.map((p) => p.key)).toEqual([...PLATFORM_KEYS]);
+    for (const p of platforms) {
+      for (const lang of ['zh', 'en', 'ja'] as const) {
+        expect(p.kb[lang]).toMatch(/2026-(05-22|11-28)/);
+        if (!p.shareUrl) expect(p.liveNote[lang]).toBeTruthy();
+      }
+    }
   });
 
   it('compare-dimensions.json parses', () => {
@@ -32,7 +43,7 @@ describe('data schemas', () => {
       expect(d.label.zh).toBeTruthy();
       expect(d.label.en).toBeTruthy();
       expect(d.label.ja).toBeTruthy();
-      for (const platform of ['claude', 'chatgpt', 'gemini', 'notebooklm'] as const) {
+      for (const platform of PLATFORM_KEYS) {
         expect(d.values[platform].zh).toBeTruthy();
         expect(d.values[platform].en).toBeTruthy();
         expect(d.values[platform].ja).toBeTruthy();

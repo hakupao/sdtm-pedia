@@ -32,7 +32,7 @@ assumptions only.
    `grep -n "^| VARNAME " kb/VARIABLE_INDEX.md` or `ls kb/domains/`. If it does not exist, or the domain
    is retired in v3.4, say so before anything else and do not invent its attributes.
 2. **Route.** Use the table above; for unusual questions read `kb/ROUTING.md`. Prefer `grep -rn` over
-   reading whole files — several terminology files exceed 1 MB.
+   reading whole files — some terminology files run to several hundred KB.
 3. **Read the exact section** (spec row, assumption number, example, codelist) and quote the decisive
    wording or values.
 4. **Answer** in this order: conclusion → evidence (variable attributes, assumption text, codelist terms)

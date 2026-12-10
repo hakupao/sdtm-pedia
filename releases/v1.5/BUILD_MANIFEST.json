@@ -1,7 +1,7 @@
 {
   "version": "v1.5",
-  "built_at": "2026-12-10T09:36:39Z",
-  "git_commit": "aad9a73272cdc836e8914034736f137d8978b2de",
+  "built_at": "2026-12-10T10:17:18Z",
+  "git_commit": "110c66cb06413cfbdd3863199198151818d0d44c",
   "source_md_count": 417,
   "kb_versions": {
   "note": "Knowledge base version per bundle. The four bundles carried over from v1.4 do not yet include the 194 files revised in kb-2026.11.28; claude_skill is the most current.",
@@ -12,12 +12,12 @@
   "notebooklm":   { "deployment": "Gemini Notebook (formerly NotebookLM)", "kb": "2026-05-22 (files generated for v1.4, byte-identical)" }
 },
   "artifacts": [
-    {"path": "web/dist-bundles/chatgpt_bundle_v1.5.zip", "size": 1545412, "sha256": "4f81e790c56d8f48dec8ba781bdbf1a1e0a8e35feeb1e8c10fa7aa36e856e1da"},
-    {"path": "web/dist-bundles/claude_bundle_v1.5.zip", "size": 802940, "sha256": "47a2ca0b855e9ef4c817ef959f634d930d4ec85435c12755a72b3abd60d488ec"},
-    {"path": "web/dist-bundles/claude_skill_bundle_v1.5.zip", "size": 1860846, "sha256": "ef99e04b6ea85a6f8ac714448022fe715357273011675fe25849dfae8affff0f"},
-    {"path": "web/dist-bundles/gemini_bundle_v1.5.zip", "size": 528673, "sha256": "2615c7e6fc9a15567b453923316ff31072b2b48c424d2ca02f75479b01d4d5f7"},
-    {"path": "web/dist-bundles/notebooklm_bundle_v1.5.zip", "size": 1628331, "sha256": "a7bdb25551de9af784c2780577d3d1f47e8bcd94063888508921efc94201aafd"},
-    {"path": "web/dist-bundles/sdtm-pedia-skill_v1.5.zip", "size": 1842841, "sha256": "34d7157f9263417ef9b5ef5edd5ede432d936d1dff403650588a481035f2928f"},
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.5.zip", "size": 1545545, "sha256": "fbb27161197acb791c92d885ccce5de35f5fb11ea34a62058f6c6a0633200986"},
+    {"path": "web/dist-bundles/claude_bundle_v1.5.zip", "size": 803116, "sha256": "b91833cd08d490875e64b24b8b0b33d173d6b23f6e4806677ec2b7b3b484e7e4"},
+    {"path": "web/dist-bundles/claude_skill_bundle_v1.5.zip", "size": 1861263, "sha256": "7a1982e7b5023415bd4e0fa7709875e8eb3a53185cd8707ae092b5a349a7bfb0"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.5.zip", "size": 528745, "sha256": "7e468c7390af24d2e161d6a1475c8222fcd50e190e4a7c2513dd4af1740e802d"},
+    {"path": "web/dist-bundles/notebooklm_bundle_v1.5.zip", "size": 1628602, "sha256": "b5db3140723dfd5420bb9e08ea4a701c2aa6647a88108e3f7cd74a38da8c0d78"},
+    {"path": "web/dist-bundles/sdtm-pedia-skill_v1.5.zip", "size": 1842847, "sha256": "41a1bed8175c855a329593dd135d5de8b2da97435a7de82c4988bda192412de8"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
     {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
   ]

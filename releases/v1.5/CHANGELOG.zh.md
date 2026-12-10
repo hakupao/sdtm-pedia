@@ -9,7 +9,7 @@ title: "更新日志"
 
 > 版本：v1.5（2026-12-10 准备，尚未打标签或发布）
 > 上一版：`v1.4-company-release`（2026-05-22）
-> 起因：2026 年各平台部署方式变化（ChatGPT 自定义 GPT 退役、Gemini Gems 由 skills 取代、NotebookLM 更名 Gemini Notebook）；新增 Claude Skills。
+> 起因：2026 年各平台部署方式变化（ChatGPT 自定义 GPT 定于 2026-12-11 退役、Gemini Gems 由 skills 取代、NotebookLM 更名 Gemini Notebook）；新增 Claude Skills。
 
 ## v1.5 — 平台更新 + Claude Skills
 

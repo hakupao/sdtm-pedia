@@ -219,28 +219,24 @@ sdtm-pedia/
 
 访问问答站 **[sdtm.bojiang.org](https://sdtm.bojiang.org)**，以任意语言提问，例如「AESER 与 AESEV 有何区别？」或 *"What is the difference between AESER and AESEV?"*。回答以同一语言给出，并列出所检索的知识库来源，可打开对应知识库文件核对。如需直接查阅知识库，请访问 **[sdtm.bojiangz.com](https://sdtm.bojiangz.com/)**。
 
-### 使用四平台在线实例（已存档，无需部署）
+### 使用在线实例（无需部署）
 
-以下四平台部署线已于 2026-06-15 冻结，实例与部署包原样保留。
-
-已经建好的在线实例，打开即用——无需安装、无需 API key（可能需要登录对应平台账号）。
+ChatGPT 自定义 GPT 定于 2026-12-11 退役、Gemini Gems 已由 skills 取代，原 GPT 与 Gem 实例已撤下。Gemini Notebook（原 NotebookLM）实例保留，基于 v1.4 部署包（知识库 2026-05-22 版），需登录 Google 账号。
 
 | 平台 | 直达链接 |
 |------|---------|
-| **ChatGPT GPT** | [打开 ↗](https://chatgpt.com/g/g-69e635b99e848191a2818cd8e8e7e9cc-sdtm-knowledge-base) |
-| **Gemini Gem** | [打开 ↗](https://gemini.google.com/gem/10HcbqLoT3UxTj0O63M8qgPHpMxGNkHay?usp=sharing) |
-| **NotebookLM** | [打开 ↗](https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060) |
+| **Gemini Notebook** | [打开 ↗](https://notebooklm.google.com/notebook/2cebc5cb-1466-4788-9474-bdf2d75d2060) |
 
-> Claude Projects 无法通过链接分享——如需使用，请用下方"方式 A"自行部署。
+> 其他部署方式无法通过公开链接使用——请用下方"方式 A"自行部署。
 
 ### 方式 A：自行部署存档的平台包（2026-06-15 冻结）
 
-[`releases/v1.4/`](../releases/v1.4/)（最新版, 2026-05-22）提供 **4 个平台**（Claude Projects / ChatGPT GPTs / Gemini Gems / NotebookLM）的开箱即用部署包。每个平台子目录自成一体：system prompt + 上传文件 + 三语教程（zh/en/ja）；同样的包也可以从 [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) 下载 zip。早期 release（`releases/v1.{0,1,2,3}/`）作为不可变历史保留。注意: **v1.4 起 Gemini 切换到 MAINTAINED_NO_SANITY_TEST 模式** — 仍交付 bundle, 但停 sanity 测试, 用户自验。
+[`releases/v1.5/`](../releases/v1.5/)（2026-12-10 准备；ChatGPT GPT 与 Gemini Gem 下线后更新）提供 **5 种部署方式**（Claude Projects / Claude Skills / ChatGPT Projects / Gemini Skills / Gemini Notebook）的部署包。每个子目录自成一体：指令 + 文件 + 三语教程（zh/en/ja）。Claude Skills 包收录 `kb-2026.11.28` 版知识库，其余四个沿用 v1.4 文件（知识库 2026-05-22 版）。早期 release（`releases/v1.{0,1,2,3,4}/`）作为不可变历史保留；zip 发布后可从 [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) 下载。Gemini 自 v1.4 起未做回归测试，请自行验证。
 
 1. **克隆仓库**（或从 GitHub Releases 下载对应平台的 zip）
    ```bash
    git clone https://github.com/hakupao/sdtm-pedia.git
-   cd sdtm-pedia/releases/v1.4
+   cd sdtm-pedia/releases/v1.5
    ```
 
 2. **挑一个平台** — 阅读 `README.zh.md` 和 `PLATFORM_COMPARISON.zh.md`（容量、分享方式、Audio Overview 等）

@@ -1,0 +1,16 @@
+{"ts":"2026-12-10T18:05:00+09:00","step":0,"event":"phase_init","agent":"main","model":"opus","note":"13 platforms refresh, Tier 3"}
+{"ts":"2026-12-10T18:10:00+09:00","step":0,"event":"subagent_done","agent":"web-fetch","model":"inherit","attempt":1,"verdict":"PASS","note":"official docs re-check x3 (Claude / ChatGPT / Google), evidence/official_docs/"}
+{"ts":"2026-12-10T18:15:00+09:00","step":0,"event":"checkpoint_open","agent":"main","note":"asked coordinator: KB vintage for v1.5 (A/B/C)"}
+{"ts":"2026-12-10T18:20:00+09:00","step":0,"event":"checkpoint_ack","agent":"coordinator","verdict":"PASS","note":"option A: four bundles reuse v1.4 files, Claude Skill uses kb-2026.11.28; state versions everywhere"}
+{"ts":"2026-12-10T18:25:00+09:00","step":1,"event":"step_done","agent":"main","verdict":"PASS","note":"releases/v1.5 copied from v1.4"}
+{"ts":"2026-12-10T18:28:00+09:00","step":6,"event":"step_done","agent":"main","verdict":"PASS","note":"tools/build_claude_skill.py: 297 files, 0 broken kb links, desc 177 chars"}
+{"ts":"2026-12-10T18:30:00+09:00","step":7,"event":"step_done","agent":"main","verdict":"PASS","note":"Claude Code skill self-test 3/3 (evidence/step_07_skill_selftest.md)"}
+{"ts":"2026-12-10T18:36:00+09:00","step":5,"event":"step_done","agent":"main","verdict":"PASS","note":"15 tutorials rewritten (S2-S6)"}
+{"ts":"2026-12-10T18:38:00+09:00","step":9,"event":"step_done","agent":"main","verdict":"PASS","note":"bundles built; .omc hook dirs found in zips -> removed, zip excludes .omc (failures/step_09_attempt_1.md)"}
+{"ts":"2026-12-10T18:45:00+09:00","step":10,"event":"step_done","agent":"main","verdict":"PASS","note":"site: 5 deploy targets, compare 11 rows, metrics notes, banner, downloads pending; vitest 65/65, build 52 pages"}
+{"ts":"2026-12-10T18:47:00+09:00","step":11,"event":"step_fail","agent":"main","attempt":1,"note":"e2e 31/31 fail: playwright chromium-headless-shell 1217 missing in cache (env); installing"}
+{"ts":"2026-12-10T19:00:00+09:00","step":13,"event":"subagent_done","agent":"oh-my-claudecode:document-specialist","verdict":"CONDITIONAL","note":"Rule A 14/15 CONFIRMED, 1 PARTLY (GPT tense); parity 5/5; byte identity PASS"}
+{"ts":"2026-12-10T19:05:00+09:00","step":14,"event":"subagent_done","agent":"oh-my-claudecode:critic","verdict":"CONDITIONAL","note":"R1 PASS-WITH-FIXES: 4 MAJOR, 8 MINOR"}
+{"ts":"2026-12-10T19:10:00+09:00","step":15,"event":"subagent_done","agent":"web-fetch","verdict":"PASS","note":"5 disputed facts re-fetched"}
+{"ts":"2026-12-10T19:15:00+09:00","step":15,"event":"step_done","agent":"main","verdict":"PASS","note":"R1 fixes applied; skill + zips rebuilt"}
+{"ts":"2026-12-10T19:19:00+09:00","step":11,"event":"step_done","agent":"main","attempt":3,"verdict":"PASS","note":"vitest 65/65, build 52, e2e 31/31 (system Chrome), live docs 42"}

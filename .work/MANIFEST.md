@@ -134,8 +134,12 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 07_website/phase{6,7,8}/PLAN.md ── 公开站点 (closed)
      prod sdtm-pedia.pages.dev. handoffs 在 meta/website_phase*_handoff_*.md.
 
-../archive/ai_platforms/ ── Phase 6.5 AI 平台部署 (旁枝) — ⏸ CLOSED 冻结 2026-06-15
-     线收口不再更新; 终态 Release v1.4. 历史只读 README.md / SYNC_BOARD.md / retrospectives/.
+../archive/ai_platforms/ ── Phase 6.5 AI 平台部署 (旁枝) — 2026-06-15 冻结, 历史只读 (v1.4 及以前)
+     README.md / SYNC_BOARD.md / retrospectives/.
+
+13_platforms_refresh/ ── 多平台部署 v1.5 刷新 (2026-12-10 解冻; Tier 3)
+     PLAN.md / _progress.json / trace.jsonl / evidence/ / failures/ / OWNER_CHECKLIST.md / RETROSPECTIVE.md.
+     产物: ../releases/v1.5/ (5 种部署包) + ../tools/build_claude_skill.py + web/ 平台页.
 
 ../archive/jp_delivery/ ── iTMS 納品旁枝 (Chain J) — ⏸ CLOSED 冻结 2026-06-15
      线收口不再更新; 停于 P0 2/4 + 01 v1.1-draft. 历史只读 PLAN.md + EXECUTION_PLAN.md.
@@ -177,7 +181,8 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 | *(无 .work/ 目录)* | Phase 3-4 | PDF 提取, 直接写 knowledge_base/ |
 | `03_verification/` | Phase 5 | 全量验证 |
 | `04_optimization/` | Phase 6 | 检索精度优化 (P0-P2 完成) |
-| *(`../archive/ai_platforms/`)* | Phase 6.5 | AI 平台部署 (⏸ CLOSED 冻结 2026-06-15, 终态 v1.4) |
+| *(`../archive/ai_platforms/`)* | Phase 6.5 | AI 平台部署 (2026-06-15 冻结; 历史只读) |
+| `13_platforms_refresh/` | 13 | 多平台部署 v1.5 刷新 (2026-12-10 解冻) |
 | `05_rag_kg/` | Phase 7 | RAG + KG → 已拆到 sdtm-rag 仓 (2026-11) |
 | `(→ ../archive/deep_verification/)` | 06 (旁枝) | 字面级 PDF→KB 深审 (COMPLETE) |
 | `07_website/` | 07 Website | sdtm-pedia 公司发布版静态网站 (closed) |
@@ -206,5 +211,5 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 | archive/jp_delivery/ 入口 (CLOSED 冻结) | `../archive/jp_delivery/PLAN.md` + `EXECUTION_PLAN.md` (只读) |
 | 重构 v1 | `refactor_v1/PLAN.md` |
 | Tier B 补修 | `10_tier_b_repair/PLAN.md` + `inventory.md` |
-| 发布包 (冻结) | `../releases/v1.{0-4}/` |
+| 发布包 (v1.0-v1.4 冻结; v1.5 现行) | `../releases/v1.{0-5}/` |
 | 新旧路径对照 | `../docs/PATH_MAP.md` |

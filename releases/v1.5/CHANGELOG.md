@@ -8,7 +8,7 @@ title: "Changelog"
 
 > Version: v1.5 (prepared 2026-12-10; not yet tagged or published)
 > Previous release: `v1.4-company-release` (2026-05-22)
-> Driver: platform deployment methods changed in 2026 (ChatGPT custom GPTs retired, Gemini Gems replaced by skills, NotebookLM renamed Gemini Notebook); Claude Skills added.
+> Driver: platform deployment methods changed in 2026 (ChatGPT custom GPTs scheduled to retire on 2026-12-11, Gemini Gems replaced by skills, NotebookLM renamed Gemini Notebook); Claude Skills added.
 
 ## v1.5 — Platform refresh + Claude Skills
 

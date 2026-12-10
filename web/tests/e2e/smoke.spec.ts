@@ -31,14 +31,26 @@ test.describe('landing', () => {
       await expect(page.locator('footer a[href="https://sdtm.bojiang.org"]').first()).toBeVisible();
     });
 
-    test(`/${lang}/platforms/ keeps the frozen four-platform content and downloads`, async ({ page }) => {
+    test(`/${lang}/platforms/ shows the five v1.5 deployment options`, async ({ page }) => {
       await page.goto(`/${lang}/platforms/`);
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('#platforms')).toHaveCount(1);
-      await expect(page.locator('#downloads a[href*="/releases/download/"]')).toHaveCount(4);
+      await expect(page.locator('#platforms .plat')).toHaveCount(5);
+      for (const key of ['claude', 'claude-skill', 'chatgpt', 'gemini', 'notebooklm']) {
+        await expect(page.locator(`#platforms .plat a[href="/${lang}/deploy/${key}/"]`)).toHaveCount(1);
+      }
+      // Each card states its knowledge-base version; only Claude Skills carries 2026-11-28.
+      await expect(page.locator('#platforms .kbv')).toHaveCount(5);
+      await expect(page.locator('#platforms .kbv', { hasText: '2026-11-28' })).toHaveCount(1);
+      // Retired GPT / Gem demo links are gone.
+      await expect(page.locator('a[href*="chatgpt.com/g/"], a[href*="gemini.google.com/gem/"]')).toHaveCount(0);
+      // v1.5 release not uploaded yet: pending notice, no dead download links.
+      await expect(page.locator('#downloads a[href*="/releases/download/"]')).toHaveCount(0);
+      await expect(page.locator('#downloads .notice')).toBeVisible();
       await expect(page.locator('#compare tbody tr')).toHaveCount(4);
-      // Quantified comparison: score on every card, four score bars, breakdown table.
-      await expect(page.locator('#platforms .kpi')).toHaveCount(4);
+      // Quantified comparison: score (or "not tested") on every card, four score bars, breakdown table.
+      await expect(page.locator('#platforms .kpi')).toHaveCount(5);
+      await expect(page.locator('#platforms .kpi .untested')).toHaveCount(1);
       await expect(page.locator('#metrics .bar')).toHaveCount(4);
       await expect(page.locator('#metrics .bar[data-platform="claude"] .val b')).toHaveText('17');
       await expect(page.locator('#metrics .bar[data-platform="chatgpt"] .val b')).toHaveText('16.5');
@@ -49,9 +61,20 @@ test.describe('landing', () => {
     test(`/${lang}/compare/ shows the quantified comparison and the full table`, async ({ page }) => {
       await page.goto(`/${lang}/compare/`);
       await expect(page.locator('#metrics .bar')).toHaveCount(4);
-      await expect(page.locator('#metrics .m-notes li')).toHaveCount(5);
-      await expect(page.locator('#dimensions tbody tr')).toHaveCount(9);
+      await expect(page.locator('#metrics .m-notes li')).toHaveCount(6);
+      await expect(page.locator('#dimensions tbody tr')).toHaveCount(11);
+      await expect(page.locator('#dimensions thead th')).toHaveCount(6);
       await expect(page.locator('#dimensions tbody')).toContainText('16.5/17');
+    });
+
+    test(`/${lang}/deploy/* renders all five tutorials`, async ({ page }) => {
+      for (const key of ['claude', 'claude-skill', 'chatgpt', 'gemini', 'notebooklm']) {
+        await page.goto(`/${lang}/deploy/${key}/`);
+        await expect(page.locator('article h1').first()).toBeVisible();
+        await expect(page.locator('article')).toContainText('2026-12-10');
+      }
+      await page.goto(`/${lang}/deploy/claude-skill/`);
+      await expect(page.locator('article')).toContainText('kb-2026.11.28');
     });
 
     test(`/${lang}/platforms/ and /compare/ fit a phone screen`, async ({ page }) => {

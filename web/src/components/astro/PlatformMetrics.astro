@@ -1,5 +1,5 @@
 ---
-// Quantified four-platform comparison: test-set score bars, per-group breakdown,
+// Quantified comparison of the four originally tested deployments: test-set score bars, per-group breakdown,
 // v1.4 check and deployed size, with the measurement notes. Static (no JS).
 import Icon from './Icon.astro';
 import {
@@ -7,10 +7,12 @@ import {
 } from '../../data/platform-metrics';
 import { METRICS } from '../../i18n/metrics';
 import type { Lang } from '../../i18n/helpers';
+import { TESTED_AS } from '../../data/platform-names';
 interface Props { lang: Lang; soft?: boolean; }
 const { lang, soft = false } = Astro.props;
 const c = METRICS[lang];
-const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
+// Scores belong to the deployments as tested in 2026-04/05, so label them with those names.
+const NAMES = TESTED_AS;
 const top = Math.max(...PLATFORM_METRICS.map((m) => m.score));
 // "Best" mark: the top value in a row, unless every platform ties, and never on a
 // score obtained after instructions were tuned for those very questions.

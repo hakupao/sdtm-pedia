@@ -9,6 +9,7 @@ const dims = [
     label: { zh: '最强场景', en: 'Best at', ja: '最も得意' },
     values: {
       claude: { zh: 'A zh', en: 'A en', ja: 'A ja' },
+      'claude-skill': { zh: 'E zh', en: 'E en', ja: 'E ja' },
       chatgpt: { zh: 'B zh', en: 'B en', ja: 'B ja' },
       gemini: { zh: 'C zh', en: 'C en', ja: 'C ja' },
       notebooklm: { zh: 'D zh', en: 'D en', ja: 'D ja' },
@@ -20,6 +21,7 @@ const dims = [
     label: { zh: '容量上限', en: 'Capacity', ja: '容量制限' },
     values: {
       claude: { zh: '1.29M zh', en: '1.29M en', ja: '1.29M ja' },
+      'claude-skill': { zh: '297 zh', en: '297 en', ja: '297 ja' },
       chatgpt: { zh: '20 zh', en: '20 en', ja: '20 ja' },
       gemini: { zh: '1M zh', en: '1M en', ja: '1M ja' },
       notebooklm: { zh: '50 zh', en: '50 en', ja: '50 ja' },

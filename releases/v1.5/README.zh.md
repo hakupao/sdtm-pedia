@@ -29,7 +29,7 @@ SDTM Pedia 是一个面向临床研究数据标准的 AI 辅助知识库，帮�
 
 ## 平台入口
 
-本版本提供五种部署方式：Claude Projects、Claude Skills、ChatGPT Projects、Gemini Skills 和 Gemini Notebook（原 NotebookLM）。ChatGPT 自定义 GPT（2026-12-11 退役）和 Gemini Gems（个人账号 2026-12-17 移除）已由平台下线，v1.5 改用上述替代方式。普通用户通常只需要访问已经配置好的实例；需要自行配置或维护实例的管理员，可查看对应平台的管理员部署指南。
+本版本提供五种部署方式：Claude Projects、Claude Skills、ChatGPT Projects、Gemini Skills 和 Gemini Notebook（原 NotebookLM）。ChatGPT 自定义 GPT 定于 2026-12-11 退役，Gemini Gems 在个人账号上已于 2026-11-17 转为只读并将于 2026-12-17 移除，v1.5 因此改用上述替代方式。普通用户通常只需要访问已经配置好的实例；需要自行配置或维护实例的管理员，可查看对应平台的管理员部署指南。
 
 知识库版本：Claude Skills 包收录 2026-11-28 版知识库（`kb-2026.11.28`）；其余四个平台的包沿用 v1.4 生成的文件（2026-05-22 版知识库），尚未包含 2026-11-28 的 194 个文件修订。
 

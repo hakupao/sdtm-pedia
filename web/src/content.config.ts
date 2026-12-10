@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import path from 'node:path';
 
-const RELEASE_DIR = path.resolve('../releases/v1.4');
+const RELEASE_DIR = path.resolve('../releases/v1.5');
 
 const guide = defineCollection({
   loader: glob({
@@ -34,19 +34,19 @@ const guide = defineCollection({
 });
 
 // Per-platform deployment tutorials, sourced from
-// releases/v1.4/self_deploy/<platform>/tutorial.<lang>.md. These markdown files
+// releases/v1.5/self_deploy/<folder>/tutorial.<lang>.md (folder claude_skill → key claude-skill). These markdown files
 // ship verbatim inside the user-facing release zip and intentionally carry no
 // frontmatter — platform/lang are derived from the file path instead.
 const deploy = defineCollection({
   loader: glob({
-    pattern: '{chatgpt,claude,gemini,notebooklm}/tutorial.{zh,en,ja}.md',
+    pattern: '{chatgpt,claude,claude_skill,gemini,notebooklm}/tutorial.{zh,en,ja}.md',
     base: path.join(RELEASE_DIR, 'self_deploy'),
     // Compose id as `${lang}-${platform}` so the page route can look up an
     // entry by composing the same key from URL params.
     generateId: ({ entry }) => {
-      const m = entry.match(/^(chatgpt|claude|gemini|notebooklm)\/tutorial\.(zh|en|ja)\.md$/);
+      const m = entry.match(/^(chatgpt|claude|claude_skill|gemini|notebooklm)\/tutorial\.(zh|en|ja)\.md$/);
       if (!m) throw new Error(`deploy collection: unexpected entry path "${entry}"`);
-      return `${m[2]}-${m[1]}`;
+      return `${m[2]}-${m[1].replace('_', '-')}`;
     },
   }),
   // Tutorials have no frontmatter; passthrough keeps the validator happy.

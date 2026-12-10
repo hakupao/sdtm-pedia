@@ -2,7 +2,7 @@
 
 This guide is for administrators who deploy SDTM Pedia in Gemini Notebook themselves. You create a notebook, add 42 source files, and set the instructions through the custom chat configuration.
 
-> **Platform change**: NotebookLM was renamed **Gemini Notebook** on 2026-07-16 and remains a standalone product; Google states that existing shared links redirect automatically. The deployment steps are largely the same as in v1.4. The main changes are the name and the fact that the free plan can hold this bundle.
+> **Platform change**: NotebookLM was renamed **Gemini Notebook** on 2026-07-16 and remains a standalone product; Google's Workspace update notes that existing shared notebooks and links redirect automatically. The deployment steps are largely the same as in v1.4. The main changes are the name and the fact that the free plan can hold this bundle.
 >
 > **Knowledge base version**: the source files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, use the Claude Skills bundle.
 
@@ -21,13 +21,13 @@ This guide is for administrators who deploy SDTM Pedia in Gemini Notebook themse
 | Sources per notebook (excluding notes): free 50, Plus 100, Pro 300, Ultra 500 or 600 | 42 sources |
 | Up to 500,000 words per source; local uploads up to 200 MB | Largest source about 300,000 words |
 | Markdown (`.md`) is supported | All files are `.md` |
-| Character limit for custom chat instructions: not stated officially (reported by third parties as 10,000 characters) | About 8,100 characters |
+| Character limit for custom chat instructions: not stated officially | About 8,100 characters |
 
 ## Deployment Steps
 
 1. Open Gemini Notebook (https://notebook.google.com/) and create a notebook, for example `SDTM Pedia - Internal Reference`.
 2. Click **Add sources** on the left (or **Upload a source** in the creation dialog) and upload the 42 source files from `uploads/`. Do not upload `MANIFEST.md`.
-3. Wait until all sources finish processing and confirm that the source list shows 42 items. If you are upgrading an older notebook, delete the old source `25_td_meta_ti_ts_oi.md` (the new file is `25_td_meta_ti_ts_oi_di.md`).
+3. Wait until all sources finish processing and confirm that the source list shows 42 items. When upgrading a v1.4 notebook, no source needs replacing (the files are byte-identical to v1.4); only notebooks from v1.2 or earlier need the old source `25_td_meta_ti_ts_oi.md` deleted (the new file is `25_td_meta_ti_ts_oi_di.md`).
 4. In the **Chat** panel, select **Configure Chat**, choose **Custom**, paste the full contents of `instructions.md`, choose a response length if needed, and save.
 5. Ask the questions in Basic Verification below.
 
@@ -57,6 +57,7 @@ This notebook is an aid for SDTM lookup and explanation. Formal submissions, med
 ## Official Documentation (checked 2026-12-10)
 
 - Rename announcement: https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
+- Workspace update (redirects): https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html
 - Plans and limits: https://support.google.com/notebooklm/answer/16213268
 - Sources: https://support.google.com/gemininotebook/answer/16215270
 - Create and share a notebook: https://support.google.com/gemininotebook/answer/16206563

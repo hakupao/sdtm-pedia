@@ -1,0 +1,25 @@
+{
+  "phase": "13_platforms_refresh",
+  "tier": 3,
+  "branch": "hakupao/docs-multi-platform-web",
+  "started": "2026-12-10",
+  "status": "in_progress",
+  "current_step": 14,
+  "next_step": 15,
+  "completed": [
+    {"step": 0, "name": "orientation + official re-check + plan", "status": "PASS"},
+    {"step": 1, "name": "releases/v1.5 from v1.4", "status": "PASS"},
+    {"step": 2, "name": "ChatGPT Projects tutorial + instruction names", "status": "PASS"},
+    {"step": 3, "name": "Gemini skill folder + tutorial", "status": "PASS"},
+    {"step": 4, "name": "Claude Projects tutorial", "status": "PASS"},
+    {"step": 5, "name": "Gemini Notebook tutorial + instruction names", "status": "PASS"},
+    {"step": 6, "name": "Claude Skill build script + folder + tutorial", "status": "PASS"},
+    {"step": 7, "name": "Claude Skill self-test (Claude Code)", "status": "PASS", "result": "3/3"},
+    {"step": 8, "name": "release top-level docs", "status": "PASS"},
+    {"step": 9, "name": "bundles + BUILD_MANIFEST", "status": "PASS", "attempts": 2},
+    {"step": 10, "name": "site", "status": "PASS"},
+    {"step": 12, "name": "unfreeze records", "status": "PASS"}
+  ],
+  "pending": [11, 13, 14, 15, 16],
+  "recovery_hint": "新 session 恢复: 1) 读本文件 current_step / pending; 2) 读 PLAN.md §3 对应步骤与 OWNER_CHECKLIST.md; 3) 发布包用 `bash tools/build_release.sh v1.5 --skip-jp` 重建 (勿 cd 进 releases/, OMC 钩子会在 cwd 建 .omc); 4) e2e 用 `cd web && CI=1 npx playwright test` (需 chromium-headless-shell 1217); 5) 审阅结论写 evidence/review_r{1,2}.md。"
+}
