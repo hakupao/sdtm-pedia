@@ -1,28 +1,34 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import Icon from './Icon.astro';
 import demos from '../../data/demos.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getUIStrings(lang);
 ---
-<section id="demo" class="enter-fade py-8 bg-bg-alt border-b border-rule">
-  <div class="max-w-screen-xl mx-auto px-5 md:px-7">
-    <SectionLabel number="03" label={t['section.demo.label']} />
-    <h2 class="font-display text-2xl mb-5 leading-tight">{t['section.demo.subhead']}</h2>
-    <div class="flex flex-col gap-2">
+<section id="demo" class="p-sec soft">
+  <div class="page-wrap">
+    <div class="p-sec-h"><small class="kicker">{t['section.demo.label']}</small><h2>{t['section.demo.subhead']}</h2></div>
+    <div class="list">
       {demos.map((d) => (
-        <div class="bg-bg p-3 border-l-[3px] border-accent">
-          <div class="font-mono text-[9px] tracking-wider text-accent mb-1">{d.code} · {d.kind}</div>
-          <div class="font-serif text-[12px]">
-            {d.question[lang]}
-            {d.hint && <span class="text-ink-mute ml-1">{d.hint[lang]}</span>}
+        <div class="p-card q">
+          <span class="ic"><Icon name="message" size={18} /></span>
+          <div>
+            <div class="tag">{d.code} · {d.kind}</div>
+            <p>{d.question[lang]}{d.hint && <span class="hint">{d.hint[lang]}</span>}</p>
           </div>
         </div>
       ))}
     </div>
-    <a href={`/${lang}/guide/demo-questions`} class="inline-block mt-4 font-mono text-[10px] tracking-wider text-accent hover:underline">
-      {t['section.demo.cta']}
-    </a>
+    <a href={`/${lang}/guide/demo-questions/`} class="p-more">{t['section.demo.cta']}<Icon name="arrowRight" size={16} /></a>
   </div>
 </section>
+
+<style>
+  .list { display: grid; gap: 12px; }
+  .q { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; }
+  .ic { width: 34px; height: 34px; flex: none; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .tag { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+  p { font-size: 15px; color: var(--ink); }
+  .hint { margin-left: 6px; color: var(--ink-faint); }
+</style>

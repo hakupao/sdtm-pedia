@@ -1,6 +1,7 @@
 // web/src/components/react/SearchOverlay.tsx
 import { useEffect, useRef, useState } from 'react';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
+import { Icon } from './Icon';
 
 interface Result {
   url: string;
@@ -102,40 +103,36 @@ export function SearchOverlay({ lang = 'en' }: { lang?: Lang } = {}) {
         : `${results.length} ${t['search.results.label']}`;
 
   return (
-    <div
-      className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center pt-32"
-      onClick={() => setOpen(false)}
-    >
-      <div
-        className="bg-bg border border-rule w-full max-w-xl mx-4"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <input
-          ref={inputRef}
-          type="search"
-          role="searchbox"
-          placeholder={t['search.placeholder']}
-          aria-label={t['search.placeholder']}
-          onChange={onChange}
-          className="w-full px-4 py-3 font-mono text-sm border-b border-rule bg-bg"
-        />
+    <div className="sx-backdrop" onClick={() => setOpen(false)}>
+      <div className="sx-panel" role="dialog" aria-modal="true" aria-label={t['search.label']} onClick={(e) => e.stopPropagation()}>
+        <div className="sx-head">
+          <Icon name="search" size={18} />
+          <input
+            ref={inputRef}
+            type="search"
+            role="searchbox"
+            placeholder={t['search.placeholder']}
+            aria-label={t['search.placeholder']}
+            onChange={onChange}
+          />
+          <kbd>Esc</kbd>
+        </div>
         <div role="status" aria-live="polite" className="sr-only">
           {liveMessage}
         </div>
-        <ul className="max-h-96 overflow-y-auto">
-          {results.map((r, i) => (
-            <li key={i} className="border-b border-rule p-3">
-              <a href={r.url} className="block hover:bg-bg-alt">
-                <div className="font-mono text-[10px] tracking-wider text-accent">
-                  {r.meta?.title || r.url}
-                </div>
-                <div className="font-serif text-sm text-ink-mute mt-1">
-                  {r.excerpt ? stripHtml(r.excerpt) : ''}
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {initFailed && <p className="sx-empty">{t['search.unavailable']}</p>}
+        {results.length > 0 && (
+          <ul className="sx-list">
+            {results.map((r, i) => (
+              <li key={i}>
+                <a href={r.url}>
+                  <div className="sx-title"><Icon name="file" size={16} />{r.meta?.title || r.url}</div>
+                  <div className="sx-excerpt">{r.excerpt ? stripHtml(r.excerpt) : ''}</div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

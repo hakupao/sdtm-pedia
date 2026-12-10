@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
@@ -10,32 +11,22 @@ const filtered = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const t = getUIStrings(lang);
 ---
 {filtered.length > 0 && variant === 'desktop-aside' && (
-  <aside class="w-56 p-5 hidden xl:block sticky top-0 self-start max-h-screen overflow-y-auto shrink-0">
-    <div class="font-mono text-[9px] tracking-wider text-ink-mute mb-3">{t['docs.toc.label']}</div>
-    <ul class="flex flex-col gap-1 font-serif text-[12px]">
+  <aside class="toc">
+    <div class="toc-label">{t['docs.toc.label']}</div>
+    <ul>
       {filtered.map((h) => (
-        <li class={h.depth === 3 ? 'pl-3' : ''}>
-          <a href={`#${h.slug}`} class="text-ink-mute hover:text-accent block py-0.5" data-toc-link={h.slug}>
-            {h.text}
-          </a>
-        </li>
+        <li class={h.depth === 3 ? 'sub' : ''}><a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a></li>
       ))}
     </ul>
+    <a class="top" href="#"><Icon name="arrowLeft" size={14} class="up" />{t['docs.toc.top']}</a>
   </aside>
 )}
 {filtered.length > 0 && variant === 'mobile-inline' && (
-  <details class="xl:hidden border-y border-rule mb-6 group">
-    <summary class="cursor-pointer py-3 font-mono text-[10px] tracking-wider text-ink-mute hover:text-accent flex items-center justify-between">
-      <span>{t['docs.toc.label']}</span>
-      <span class="transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-    </summary>
-    <ul class="flex flex-col gap-1 font-serif text-[13px] pb-3">
+  <details class="toc-m">
+    <summary><span>{t['docs.toc.label']}</span><Icon name="chevronDown" size={16} class="chev" /></summary>
+    <ul>
       {filtered.map((h) => (
-        <li class={h.depth === 3 ? 'pl-3' : ''}>
-          <a href={`#${h.slug}`} class="text-ink-mute hover:text-accent block py-1" data-toc-link={h.slug}>
-            {h.text}
-          </a>
-        </li>
+        <li class={h.depth === 3 ? 'sub' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>
       ))}
     </ul>
   </details>
@@ -45,16 +36,42 @@ const t = getUIStrings(lang);
     const links = document.querySelectorAll('[data-toc-link]');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) {
-          const id = (e.target as HTMLElement).id;
-          links.forEach((l) => {
-            const match = l.getAttribute('data-toc-link') === id;
-            l.classList.toggle('text-accent', match);
-            l.classList.toggle('font-bold', match);
-          });
-        }
+        if (!e.isIntersecting) return;
+        const id = (e.target as HTMLElement).id;
+        links.forEach((l) => l.classList.toggle('active', l.getAttribute('data-toc-link') === id));
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    document.querySelectorAll('h2[id], h3[id]').forEach((h) => observer.observe(h));
+    document.querySelectorAll('.prose-doc h2[id], .prose-doc h3[id]').forEach((h) => observer.observe(h));
   </script>
 )}
+
+<style>
+  .toc {
+    position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto; padding: 36px 0 32px;
+  }
+  .toc-label, .toc-m summary { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-faint); }
+  .toc-label { margin-bottom: 10px; }
+  .toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+  .toc li a {
+    display: block; margin-left: -1px; padding: 4px 0 4px 12px; border-left: 2px solid transparent;
+    font-size: 13.5px; line-height: 1.45; color: var(--ink-mute); transition: color .15s, border-color .15s;
+  }
+  .toc li.sub a { padding-left: 24px; font-size: 13px; }
+  .toc li a:hover { color: var(--ink); }
+  .toc li a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .top { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; color: var(--ink-faint); }
+  .top:hover { color: var(--accent); }
+  .top :global(.up) { transform: rotate(90deg); }
+  .toc-m { display: none; }
+  @media (max-width: 1279px) {
+    .toc { display: none; }
+    .toc-m { display: block; margin-bottom: 28px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg-alt); }
+    .toc-m summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+    .toc-m summary::-webkit-details-marker { display: none; }
+    .toc-m[open] :global(.chev) { transform: rotate(180deg); }
+    .toc-m ul { list-style: none; margin: 0; padding: 0 16px 12px; display: grid; gap: 2px; }
+    .toc-m li a { display: block; padding: 5px 0; font-size: 14px; color: var(--ink-mute); }
+    .toc-m li.sub a { padding-left: 14px; font-size: 13.5px; }
+    .toc-m li a:hover { color: var(--accent); }
+  }
+</style>

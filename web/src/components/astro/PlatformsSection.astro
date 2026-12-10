@@ -1,99 +1,59 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import Icon from './Icon.astro';
 import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getUIStrings(lang);
-const subhead = t['section.platforms.subhead'];
+const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 ---
-<section id="platforms" class="enter-fade py-8 bg-bg-alt border-b border-rule">
-  <div class="max-w-screen-xl mx-auto px-5 md:px-7">
-    <SectionLabel number="01" label={t['section.platforms.label']} />
-    <h2 class="font-display text-2xl mb-5 leading-tight">{subhead}</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+<section id="platforms" class="p-sec soft">
+  <div class="page-wrap">
+    <div class="p-sec-h"><small class="kicker">{t['section.platforms.label']}</small><h2>{t['section.platforms.subhead']}</h2></div>
+    <div class="grid">
       {platforms.map((p) => (
-        <div class="group bg-bg p-4 md:p-5 border border-rule hover:border-accent transition-colors flex flex-col">
-          <div class="font-mono text-base font-bold tracking-[0.02em] whitespace-nowrap text-ink group-hover:text-accent transition-colors">{p.name}</div>
-          <div class="h-px bg-accent w-6 mt-2 opacity-50 group-hover:w-full transition-[width] duration-300 ease-out"></div>
-          <div class="font-serif text-[13px] text-ink-mute leading-snug mt-3 min-h-[3rem]">{p.strength[lang]}</div>
-          <div class="mt-auto pt-4 flex flex-col gap-2.5">
+        <div class="p-card plat">
+          <div class="top">
+            <span class="ic"><Icon name="package" size={20} /></span>
+            <h3>{NAMES[p.key] ?? p.name}</h3>
+          </div>
+          <p>{p.strength[lang]}</p>
+          <div class="acts">
+            <a class="btn ghost" href={`/${lang}/deploy/${p.key}/`} aria-label={`${t['nav.deploy']} — ${NAMES[p.key]}`}>
+              <Icon name="book" size={16} />{t['nav.deploy']}
+            </a>
             {p.shareUrl ? (
-              <Fragment>
-                <a
-                  href={`/${lang}/deploy/${p.key}/`}
-                  class="font-mono text-[9px] tracking-wider text-ink-mute hover:text-accent transition-colors"
-                >
-                  {t['nav.deploy']} →
-                </a>
-                <a
-                  href={p.shareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t['section.platforms.tryLive']} — ${p.name}`}
-                  class="platform-bar bg-ink text-bg hover:bg-accent -mx-4 md:-mx-5 -mb-4 md:-mb-5 px-4 md:px-5 py-2.5"
-                >
-                  <span>{t['section.platforms.tryLive']}</span>
-                  <span class="platform-bar-arrow" aria-hidden="true">↗</span>
-                </a>
-              </Fragment>
+              <a class="btn primary" href={p.shareUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t['section.platforms.tryLive']} — ${NAMES[p.key]}`}>
+                {t['section.platforms.tryLive']}<Icon name="external" size={15} />
+              </a>
             ) : (
-              <Fragment>
-                <span class="font-mono text-[9px] tracking-wider text-ink-faint">
-                  {t['section.platforms.noLive']}
-                </span>
-                <a
-                  href={`/${lang}/deploy/${p.key}/`}
-                  aria-label={`${t['nav.deploy']} — ${p.name}`}
-                  class="platform-bar bg-ink text-bg hover:bg-accent -mx-4 md:-mx-5 -mb-4 md:-mb-5 px-4 md:px-5 py-2.5"
-                >
-                  <span>{t['nav.deploy']}</span>
-                  <span class="platform-bar-arrow" aria-hidden="true">→</span>
-                </a>
-              </Fragment>
+              <span class="nolive">{t['section.platforms.noLive']}</span>
             )}
           </div>
         </div>
       ))}
     </div>
-    <a href={`/${lang}/deploy/chatgpt/`} class="inline-block mt-4 font-mono text-[9px] tracking-wider text-ink-mute hover:text-accent">
-      {t['section.platforms.cta']}
-    </a>
+    <a href={`/${lang}/deploy/chatgpt/`} class="p-more">{t['section.platforms.cta']}<Icon name="arrowRight" size={16} /></a>
   </div>
 </section>
 
 <style>
-  /* Full-bleed footer bar. The card pads its content by p-4 / md:p-5; the bar
-     cancels that with -mx-* / -mb-* to reach the card border, then re-adds the
-     SAME inset via px-* so the bar's label left-edge lands exactly on the
-     card's content column — i.e. flush-left with the name, strength and the
-     deploy link above it. The arrow stays pinned right (justify-between).
-     Font-size mirrors the global --ui-font-bump formula so the size adjuster
-     still scales it (a scoped class can't reuse the global .text-[11px] rule). */
-  .platform-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: calc(11px * var(--ui-font-scale) + var(--ui-font-bump));
-    letter-spacing: 0.1em;
-    font-weight: 700;
-    line-height: 1.2;
-    transition: background-color 200ms ease, color 200ms ease;
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .plat { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  h3 { font-size: 17px; font-weight: 700; }
+  p { font-size: 14.5px; color: var(--ink-mute); line-height: 1.6; flex: 1; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 10px;
+    font-size: 14px; font-weight: 600; white-space: nowrap; transition: border-color .15s, filter .15s;
   }
-  /* global.css `:where(span)` forces 600 on bare spans; re-assert 700 here so
-     the bar label keeps the intended button weight. */
-  .platform-bar span {
-    font-weight: 700;
-  }
-  .platform-bar-arrow {
-    transition: transform 200ms ease;
-  }
-  .platform-bar:hover .platform-bar-arrow {
-    transform: translateX(2px);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .platform-bar, .platform-bar-arrow { transition: none; }
-  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(0.92); }
+  .btn.ghost { border: 1px solid var(--rule); color: var(--ink); background: var(--card); }
+  .btn.ghost:hover { border-color: var(--ink-faint); }
+  .nolive { font-size: 13px; color: var(--ink-faint); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 </style>

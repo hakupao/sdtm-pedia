@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { selectGuideEntries } from '../../lib/guideEntries';
 import platforms from '../../data/platforms.json';
@@ -7,66 +8,116 @@ interface Props { lang: Lang; currentSlug: string; }
 const { lang, currentSlug } = Astro.props;
 const all = selectGuideEntries(await getCollection('guide'), lang);
 const t = getUIStrings(lang);
+const PLATFORM_NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
+const groups = [
+  {
+    icon: 'book' as const,
+    label: t['docs.sidebar.label'],
+    items: all.map(({ entry: doc }) => ({
+      href: `/${lang}/guide/${doc.data.slug}/`,
+      label: doc.data.title || doc.data.slug,
+      active: doc.data.slug === currentSlug,
+    })),
+  },
+  {
+    icon: 'package' as const,
+    label: t['deploy.label'],
+    items: platforms.map((p) => ({
+      href: `/${lang}/deploy/${p.key}/`,
+      label: PLATFORM_NAMES[p.key] ?? p.name,
+      active: `deploy-${p.key}` === currentSlug,
+    })),
+  },
+];
 ---
-<button id="docs-sidebar-toggle" class="lg:hidden font-mono text-[10px] tracking-wider px-3 py-2 border border-rule mx-5 md:mx-7 mt-4" aria-controls="docs-sidebar-content" aria-expanded="false">
-  ☰ {t['docs.sidebar.label']}
-</button>
-<div id="docs-sidebar-backdrop" class="hidden lg:hidden fixed inset-0 bg-ink/40 z-40" aria-hidden="true"></div>
-<aside
-  id="docs-sidebar-content"
-  class="hidden lg:block fixed lg:static inset-y-0 left-0 z-50 lg:z-auto w-72 lg:w-60 max-w-[80vw] lg:max-w-none bg-bg lg:bg-transparent border-r lg:border-r border-b-0 lg:border-b-0 border-rule p-5 shrink-0 overflow-y-auto lg:sticky lg:top-0 lg:self-start lg:max-h-screen"
->
-  <div class="flex items-center justify-between mb-3 lg:block">
-    <div class="font-mono text-[9px] tracking-wider text-ink-mute">{t['docs.sidebar.label']} / {lang.toUpperCase()}</div>
-    <button id="docs-sidebar-close" class="lg:hidden font-mono text-base px-2 -mr-2" aria-label={t['nav.menu.close']}>×</button>
+<div class="side-bar-toggle">
+  <button id="docs-sidebar-toggle" type="button" aria-controls="docs-sidebar-content" aria-expanded="false">
+    <Icon name="list" size={17} />{t['docs.sidebar.label']}
+  </button>
+</div>
+<div id="docs-sidebar-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+<aside id="docs-sidebar-content" class="side">
+  <div class="side-head">
+    <span>{t['docs.sidebar.label']}</span>
+    <button id="docs-sidebar-close" type="button" aria-label={t['nav.menu.close']}><Icon name="x" size={18} /></button>
   </div>
-  <ul class="flex flex-col gap-1 font-serif text-[13px]">
-    {all.map(({ entry: doc }) => (
-      <li>
-        <a href={`/${lang}/guide/${doc.data.slug}`}
-           class={`block py-1 ${doc.data.slug === currentSlug ? 'text-accent font-bold' : 'hover:text-accent'}`}>
-          {doc.data.title || doc.data.slug}
-        </a>
-      </li>
-    ))}
-  </ul>
-  <div class="font-mono text-[9px] tracking-wider text-ink-mute mt-6 mb-2 pt-3 border-t border-rule">
-    {t['deploy.label']} / {lang.toUpperCase()}
-  </div>
-  <ul class="flex flex-col gap-1 font-serif text-[13px]">
-    {platforms.map((p) => (
-      <li>
-        <a href={`/${lang}/deploy/${p.key}/`}
-           class={`block py-1 ${`deploy-${p.key}` === currentSlug ? 'text-accent font-bold' : 'hover:text-accent'}`}>
-          {p.name}
-        </a>
-      </li>
-    ))}
-  </ul>
+  {groups.map((g) => (
+    <div class="group">
+      <div class="group-label"><Icon name={g.icon} size={15} />{g.label}</div>
+      <ul>
+        {g.items.map((i) => (
+          <li><a href={i.href} aria-current={i.active ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
 </aside>
 <script>
   const btn = document.getElementById('docs-sidebar-toggle');
   const drawer = document.getElementById('docs-sidebar-content');
   const backdrop = document.getElementById('docs-sidebar-backdrop');
   const closeBtn = document.getElementById('docs-sidebar-close');
-  function open() {
-    drawer?.classList.remove('hidden');
+  const open = () => {
+    drawer?.classList.add('open');
     backdrop?.classList.remove('hidden');
     btn?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    drawer?.classList.add('hidden');
+  };
+  const close = () => {
+    drawer?.classList.remove('open');
     backdrop?.classList.add('hidden');
     btn?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-  }
-  btn?.addEventListener('click', () => {
-    if (drawer?.classList.contains('hidden')) open(); else close();
-  });
+  };
+  btn?.addEventListener('click', () => (drawer?.classList.contains('open') ? close() : open()));
   backdrop?.addEventListener('click', close);
   closeBtn?.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !drawer?.classList.contains('hidden') && window.matchMedia('(max-width: 1023.98px)').matches) close();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer?.classList.contains('open')) close(); });
 </script>
+
+<style>
+  .side {
+    position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto;
+    padding: 32px 8px 32px 0;
+  }
+  .side-head, .side-bar-toggle { display: none; }
+  .group + .group { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .group-label {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 8px 10px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-faint);
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  li a {
+    display: block; padding: 7px 10px; border-radius: 8px; font-size: 14.5px; line-height: 1.4; color: var(--ink-mute);
+    transition: color .15s, background-color .15s;
+  }
+  li a:hover { color: var(--ink); background: var(--bg-alt); }
+  li a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .backdrop { position: fixed; inset: 0; z-index: 45; background: rgba(15, 23, 42, 0.4); }
+  .backdrop.hidden { display: none; }
+
+  @media (max-width: 1023px) {
+    .side-bar-toggle {
+      display: block; position: sticky; top: 64px; z-index: 30; margin: 0 -24px; padding: 10px 24px;
+      background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .side-bar-toggle button {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+      border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+    .side {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; width: min(300px, 84vw); max-height: none;
+      background: var(--bg); border-right: 1px solid var(--rule); padding: 16px 16px 32px;
+      transform: translateX(-102%); transition: transform .2s ease-out; visibility: hidden;
+    }
+    .side.open { transform: none; visibility: visible; }
+    .side-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+      font-size: 15px; font-weight: 700; color: var(--ink);
+    }
+    .side-head button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; color: var(--ink-mute); cursor: pointer; }
+    .side-head button:hover { background: var(--bg-alt); color: var(--ink); }
+  }
+  @media (max-width: 480px) { .side-bar-toggle { margin: 0 -16px; padding: 10px 16px; } }
+</style>

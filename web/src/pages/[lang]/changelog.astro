@@ -18,7 +18,7 @@ const { Content, headings } = await render(entry);
 ---
 <DocsLayout title={entry.data.title || 'Changelog'} lang={lang} slug="changelog" headings={headings}>
   {fallback && (
-    <div class="bg-bg-alt border border-rule p-3 mb-6 font-mono text-[10px] tracking-wider text-ink-mute">
+    <div class="callout" role="note">
       {t['docs.fallback.en']}
     </div>
   )}

@@ -1,11 +1,9 @@
 # Server-side 301 redirects (Cloudflare Pages). Local astro dev/preview does
-# not honor this file, so root renders the zh landing page directly while
-# /{lang}/guide/ keeps a meta-refresh fallback for old links.
+# not honor this file; /{lang}/guide/ keeps a meta-refresh fallback for old links.
 #
-# Phase 10.1 — kills white-screen flash from
-# `<a>Redirecting from <code>/</code> to <code>/zh/</code></a>` body text.
+# `/` is NOT redirected here (2026-12-10): it picks zh / ja / en from the
+# visitor's remembered choice or browser language, see web/src/pages/index.astro.
 
-/                /zh/                       301
 /zh/guide        /zh/guide/user-guide/      301
 /zh/guide/       /zh/guide/user-guide/      301
 /en/guide        /en/guide/user-guide/      301

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { replaceLangInPath, supportedLangs } from '../i18n/helpers';
 interface Props {
   title: string;
   description?: string;
@@ -8,7 +9,7 @@ interface Props {
 }
 const {
   title,
-  description = 'SDTM Pedia — an open, verified CDISC SDTM knowledge base with sourced Q&A.',
+  description = 'SDTM Pedia — a curated CDISC SDTM knowledge base. Ask in any language, get a sourced answer in the same language.',
   lang = 'zh',
   pagefindIgnore = false,
 } = Astro.props;
@@ -16,6 +17,12 @@ const canonicalHref = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).href
   : Astro.url.pathname;
 const ogImage = Astro.site ? new URL('/og-default.png', Astro.site).href : '/og-default.png';
+// hreflang alternates: same path in every language, `/` (auto-detect) as x-default.
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const langPath = Astro.url.pathname.match(/^\/(zh|en|ja)(\/.*)?$/);
+const alternates = langPath
+  ? supportedLangs.map((l) => ({ hreflang: l === 'zh' ? 'zh-Hans' : l, href: abs(replaceLangInPath(Astro.url.pathname, l)) }))
+  : [];
 ---
 <!DOCTYPE html>
 <html lang={lang} data-pagefind-ignore={pagefindIgnore ? 'all' : undefined}>
@@ -29,19 +36,16 @@ const ogImage = Astro.site ? new URL('/og-default.png', Astro.site).href : '/og-
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalHref} />
     <meta name="description" content={description} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={abs('/')} />}
     <title>{title}</title>
     <script is:inline>
-      // Avoid theme + fontsize flash: read localStorage before paint
+      // Theme follows the OS (prefers-color-scheme) unless the visitor picked
+      // light/dark by hand; apply that pick before paint to avoid a flash.
       (function () {
         try {
           var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') {
-            document.documentElement.dataset.theme = t;
-          }
-          var f = localStorage.getItem('fontsize');
-          if (f === 'sm' || f === 'lg' || f === 'xl') {
-            document.documentElement.dataset.fontsize = f;
-          }
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
         } catch (_) { /* localStorage may throw in Safari private mode */ }
       })();
     </script>

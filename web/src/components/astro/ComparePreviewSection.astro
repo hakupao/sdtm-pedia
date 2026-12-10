@@ -1,49 +1,42 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import Icon from './Icon.astro';
 import dims from '../../data/compare-dimensions.json';
 import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = getUIStrings(lang);
-const subhead = t['section.compare.subhead'];
-// The 4 dims surfaced on the landing first-impression strip. Keyed (not sliced)
-// so JSON reorders or front-inserts don't silently swap them out.
-const LANDING_PREVIEW_KEYS = ['best-at', 'capacity', 'sharing', 'source-boundary'];
-const previewDims = LANDING_PREVIEW_KEYS
+const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
+// The 4 dims surfaced in the preview. Keyed (not sliced) so JSON reorders or
+// front-inserts don't silently swap them out.
+const PREVIEW_KEYS = ['best-at', 'capacity', 'sharing', 'source-boundary'];
+const previewDims = PREVIEW_KEYS
   .map((k) => dims.find((d) => d.key === k))
   .filter((d): d is (typeof dims)[number] => d !== undefined);
 ---
-<section class="enter-fade py-8 border-b border-rule">
-  <div class="max-w-screen-xl mx-auto px-5 md:px-7">
-    <SectionLabel number="02" label={t['section.compare.label']} />
-    <h2 class="font-display text-2xl mb-5 leading-tight">{subhead}</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full font-serif text-[12px] border-collapse min-w-[600px]">
+<section id="compare" class="p-sec">
+  <div class="page-wrap">
+    <div class="p-sec-h"><small class="kicker">{t['section.compare.label']}</small><h2>{t['section.compare.subhead']}</h2></div>
+    <div class="p-table-wrap">
+      <table class="p-table">
         <thead>
-          <tr class="border-b border-rule">
-            <th class="text-left py-2 px-2 font-mono text-[9px] tracking-wider text-ink-mute">{t['table.dimension']}</th>
-            {platforms.map((p) => (
-              <th class="text-left py-2 px-2 font-mono text-[9px] tracking-wider text-ink-mute">{p.name}</th>
-            ))}
+          <tr>
+            <th>{t['table.dimension']}</th>
+            {platforms.map((p) => <th>{NAMES[p.key] ?? p.name}</th>)}
           </tr>
         </thead>
         <tbody>
           {previewDims.map((d) => (
-            <tr class="border-b border-rule">
-              <td class="py-2 px-2 font-mono text-[10px] tracking-wider">{d.label[lang]}</td>
+            <tr>
+              <td>{d.label[lang]}</td>
               {platforms.map((p) => (
-                <td class={`py-2 px-2 ${d.winners.includes(p.key) ? 'text-accent font-bold' : ''}`}>
-                  {d.values[p.key as keyof typeof d.values][lang]}
-                </td>
+                <td class={d.winners.includes(p.key) ? 'win' : ''}>{d.values[p.key as keyof typeof d.values][lang]}</td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <a href={`/${lang}/compare`} class="inline-block mt-4 font-mono text-[10px] tracking-wider text-accent hover:underline">
-      {t['section.compare.cta']}
-    </a>
+    <a href={`/${lang}/compare/`} class="p-more">{t['section.compare.cta']}<Icon name="arrowRight" size={16} /></a>
   </div>
 </section>

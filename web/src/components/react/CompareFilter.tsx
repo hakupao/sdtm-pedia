@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import platforms from '../../data/platforms.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
+import { Icon } from './Icon';
 
 interface Dim {
   key: string;
@@ -11,6 +12,8 @@ interface Dim {
 }
 
 interface Props { dims: Dim[]; lang: Lang; }
+
+const NAMES: Record<string, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini', notebooklm: 'NotebookLM' };
 
 export function CompareFilter({ dims, lang }: Props) {
   const [q, setQ] = useState('');
@@ -22,37 +25,32 @@ export function CompareFilter({ dims, lang }: Props) {
 
   return (
     <>
-      <input
-        type="search"
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder={t['compare.filter.placeholder']}
-        aria-label={t['compare.filter.label']}
-        className="font-mono text-sm px-3 py-2 border border-rule bg-bg w-64 mb-6"
-      />
-      <div className="overflow-x-auto">
-        <table className="w-full font-serif text-sm border-collapse min-w-[600px]">
+      <label className="filter-box">
+        <Icon name="filter" size={16} />
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t['compare.filter.placeholder']}
+          aria-label={t['compare.filter.label']}
+        />
+      </label>
+      <div className="p-table-wrap">
+        <table className="p-table">
           <thead>
-            <tr className="border-b border-rule">
-              <th className="text-left py-2 px-2 font-mono text-[9px] tracking-wider">{t['table.dimension']}</th>
+            <tr>
+              <th>{t['table.dimension']}</th>
               {platforms.map((p) => (
-                <th key={p.key} className="text-left py-2 px-2 font-mono text-[9px] tracking-wider">
-                  {p.name}
-                </th>
+                <th key={p.key}>{NAMES[p.key] ?? p.name}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {filtered.map((d) => (
-              <tr key={d.key} className="border-b border-rule">
-                <td className="py-2 px-2 font-mono text-[10px] tracking-wider">
-                  {d.label[lang]}
-                </td>
+              <tr key={d.key}>
+                <td>{d.label[lang]}</td>
                 {platforms.map((p) => (
-                  <td
-                    key={p.key}
-                    className={`py-2 px-2 ${d.winners.includes(p.key) ? 'text-accent font-bold' : ''}`}
-                  >
+                  <td key={p.key} className={d.winners.includes(p.key) ? 'win' : ''}>
                     {d.values[p.key][lang]}
                   </td>
                 ))}

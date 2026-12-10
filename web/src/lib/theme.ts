@@ -4,13 +4,13 @@ export type EffectiveTheme = 'light' | 'dark';
 const KEY = 'theme';
 
 export function getStoredTheme(): ThemeChoice {
-  if (typeof localStorage === 'undefined') return 'system';
-  const v = localStorage.getItem(KEY);
+  let v: string | null = null;
+  try { v = localStorage.getItem(KEY); } catch { return 'system'; }
   return v === 'light' || v === 'dark' || v === 'system' ? v : 'system';
 }
 
 export function setStoredTheme(t: ThemeChoice): void {
-  localStorage.setItem(KEY, t);
+  try { localStorage.setItem(KEY, t); } catch { /* private mode: not remembered */ }
 }
 
 export function applyTheme(t: ThemeChoice): void {

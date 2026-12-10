@@ -5,25 +5,28 @@ import DocsSidebar from '../components/astro/DocsSidebar.astro';
 import DocsTOC from '../components/astro/DocsTOC.astro';
 import PrevNextNav from '../components/astro/PrevNextNav.astro';
 import Footer from '../components/astro/Footer.astro';
-import type { Lang } from '../i18n/helpers';
+import Icon from '../components/astro/Icon.astro';
+import { getUIStrings, type Lang } from '../i18n/helpers';
 interface Props { title: string; lang: Lang; slug: string; headings: { depth: number; slug: string; text: string }[]; }
 const { title, lang, slug, headings } = Astro.props;
 const pathname = Astro.url.pathname;
+const t = getUIStrings(lang);
+const isDeploy = slug.startsWith('deploy-');
+const section = isDeploy ? t['deploy.label'] : t['docs.sidebar.label'];
+const sectionHref = isDeploy ? `/${lang}/platforms/` : `/${lang}/guide/user-guide/`;
 ---
-<BaseLayout title={title} lang={lang}>
-  <TopNav lang={lang} pathname={pathname} />
-  <div class="flex max-w-screen-xl mx-auto flex-col lg:flex-row">
+<BaseLayout title={`${title} · SDTM Pedia`} lang={lang}>
+  <TopNav lang={lang} pathname={pathname} wide />
+  <div class="docs">
     <DocsSidebar lang={lang} currentSlug={slug} />
-    <article class="flex-1 px-5 md:px-6 py-8 md:py-10 max-w-full lg:max-w-[720px] min-w-0">
-      <div class="font-mono text-[10px] tracking-[0.14em] text-ink-mute uppercase border-t-2 border-b border-ink pt-2 pb-2 mb-8 flex flex-wrap gap-x-4 gap-y-1">
-        <span>STD · SDTMIG v3.4</span>
-        <span aria-hidden="true">·</span>
-        <span>REV · 2026-04</span>
-        <span aria-hidden="true">·</span>
-        <span>DOC · {slug}</span>
-        <span aria-hidden="true">·</span>
-        <span>LANG · {lang.toUpperCase()}</span>
-      </div>
+    <article class="doc-main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={`/${lang}/`}><Icon name="home" size={15} /><span class="sr-only">{t['docs.home']}</span></a>
+        <Icon name="chevronRight" size={14} />
+        <a href={sectionHref}>{section}</a>
+        <Icon name="chevronRight" size={14} />
+        <span aria-current="page">{title}</span>
+      </nav>
       <DocsTOC headings={headings} lang={lang} variant="mobile-inline" />
       <div class="prose-doc" data-pagefind-body>
         <slot />
@@ -32,5 +35,28 @@ const pathname = Astro.url.pathname;
     </article>
     <DocsTOC headings={headings} lang={lang} variant="desktop-aside" />
   </div>
-  <Footer lang={lang} />
+  <Footer lang={lang} wide />
 </BaseLayout>
+
+<style>
+  .docs {
+    max-width: 1280px; margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: 248px minmax(0, 1fr) 220px; gap: 48px;
+  }
+  .doc-main { min-width: 0; max-width: 760px; padding: 32px 0 64px; }
+  .crumbs {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 28px;
+    font-size: 13.5px; color: var(--ink-faint);
+  }
+  .crumbs a { display: inline-flex; align-items: center; color: var(--ink-mute); }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs [aria-current] { color: var(--ink); font-weight: 500; }
+  @media (max-width: 1279px) {
+    .docs { grid-template-columns: 232px minmax(0, 1fr); gap: 40px; }
+  }
+  @media (max-width: 1023px) {
+    .docs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .doc-main { max-width: none; padding-top: 20px; }
+  }
+  @media (max-width: 480px) { .docs { padding: 0 16px; } }
+</style>

@@ -1,44 +1,100 @@
 ---
+// Site footer (2026-12 round 2): brand + pitch, then three link groups
+// (sites / open source / author), then a legal line.
+import Icon from './Icon.astro';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { AUTHOR } from '../../data/author';
-import { KB_TAG, QA_URL, REPO_KB, REPO_RAG } from '../../data/showcase';
-interface Props { lang: Lang; }
-const { lang } = Astro.props;
+import { KB_SITE, KB_TAG, QA_URL, REPO_KB, REPO_RAG } from '../../data/showcase';
+interface Props { lang: Lang; wide?: boolean; }
+const { lang, wide = false } = Astro.props;
 const t = getUIStrings(lang);
+const host = (u: string) => u.replace(/^https?:\/\//, '');
+const ext = { target: '_blank', rel: 'noopener' };
 ---
 <footer class="foot">
-  <div class="wrap">
-    <div class="col">
-      <div class="brand">SDTM Pedia · KB {KB_TAG}</div>
-      <p>{t['footer.disclaimer']}</p>
-      <p>
-        {t['footer.by']} <a href={AUTHOR.homepage} target="_blank" rel="noopener">{AUTHOR.name}</a>
-        · {t['footer.related']} <a href={QA_URL} target="_blank" rel="noopener noreferrer">sdtm.itms.work ↗</a>
-        · <a href={REPO_RAG} target="_blank" rel="noopener">sdtm-rag ↗</a>
-      </p>
-      <p>{t['footer.license']}</p>
+  <div class:list={["wrap grid", { wide }]}>
+    <div class="brand-col">
+      <a href={`/${lang}/`} class="brand"><span class="mark" aria-hidden="true">S</span>SDTM Pedia</a>
+      <p class="tagline">{t['footer.tagline']}</p>
+      <a class="ask" href={QA_URL} {...ext}>
+        <Icon name="message" size={16} />{t['nav.ask']}<Icon name="external" size={14} />
+      </a>
     </div>
-    <div class="links">
+
+    <nav class="col" aria-label={t['footer.product']}>
+      <h2>{t['footer.product']}</h2>
+      <a href={`/${lang}/`}><span>{t['footer.kbSite']}</span><small>{host(KB_SITE)}</small></a>
+      <a href={QA_URL} {...ext}><span>{t['footer.qaSite']} <Icon name="external" size={13} /></span><small>{host(QA_URL)}</small></a>
       <a href={`/${lang}/guide/user-guide/`}>{t['nav.guide']}</a>
-      <a href={`/${lang}/changelog/`}>Changelog</a>
+      <a href={`/${lang}/changelog/`}>{t['footer.changelog']}</a>
       <a href={`/${lang}/platforms/`}>{t['nav.platforms']}</a>
-      <a href={REPO_KB} target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+
+    <nav class="col" aria-label={t['footer.source']}>
+      <h2>{t['footer.source']}</h2>
+      <a href={REPO_KB} {...ext}><Icon name="github" size={15} />{t['footer.kbRepo']}</a>
+      <a href={REPO_RAG} {...ext}><Icon name="github" size={15} />{t['footer.ragRepo']}</a>
+      <a href={`${REPO_KB}/blob/main/METHODOLOGY.md`} {...ext}>{t['footer.methodology']} <Icon name="external" size={13} /></a>
+    </nav>
+
+    <div class="col">
+      <h2>{t['footer.author']}</h2>
+      <p class="who"><b>{AUTHOR.name}</b><span>{AUTHOR.role}</span></p>
+      <a href={AUTHOR.homepage} {...ext}><Icon name="user" size={15} />{host(AUTHOR.homepage)}</a>
+      <a href={AUTHOR.github} {...ext}><Icon name="github" size={15} />@{AUTHOR.githubUser}</a>
+    </div>
+  </div>
+
+  <div class="legal">
+    <div class:list={["wrap legal-row", { wide }]}>
+      <p>{t['footer.disclaimer']}</p>
+      <p class="meta">© 2026 {AUTHOR.name} · {t['footer.license']} · KB <code>{KB_TAG}</code></p>
     </div>
   </div>
 </footer>
 
 <style>
-  .foot { border-top: 1px solid var(--rule); background: var(--bg-alt); }
-  .wrap {
-    max-width: 1160px; margin: 0 auto; padding: 28px 24px;
-    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  .foot { border-top: 1px solid var(--rule); background: var(--bg-alt); color: var(--ink-mute); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .wrap.wide { max-width: 1280px; }
+  .grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-top: 48px; padding-bottom: 40px;
   }
-  .col { max-width: 720px; }
-  .brand { font-size: calc(14px * var(--ui-font-scale)); font-weight: 700; color: var(--ink); }
-  p { font-size: calc(13px * var(--ui-font-scale)); font-weight: 400; color: var(--ink-mute); margin-top: 6px; line-height: 1.6; }
-  p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-  .links { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
-  .links a { font-size: calc(13px * var(--ui-font-scale)); font-weight: 600; color: var(--ink-mute); }
-  .links a:hover, p a:hover { color: var(--accent); }
-  @media (max-width: 480px) { .wrap { padding: 24px 16px; } }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 700; color: var(--ink); }
+  .mark {
+    width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 15px; font-weight: 800;
+  }
+  .tagline { margin-top: 12px; font-size: 14px; line-height: 1.65; max-width: 320px; }
+  .ask {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink);
+    font-size: 14px; font-weight: 600;
+  }
+  .ask:hover { border-color: var(--accent); color: var(--accent); }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .col h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); margin-bottom: 4px; }
+  .col a { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: var(--ink-mute); transition: color .15s; }
+  .col a:hover { color: var(--accent); }
+  .col a > span { display: inline-flex; align-items: center; gap: 5px; }
+  .col a:has(small) { flex-direction: column; align-items: flex-start; gap: 0; }
+  .col a small { font-size: 12px; color: var(--ink-faint); }
+  .who { display: flex; flex-direction: column; font-size: 14px; line-height: 1.5; }
+  .who b { color: var(--ink); font-weight: 600; }
+  .who span { font-size: 13px; color: var(--ink-faint); }
+  .legal { border-top: 1px solid var(--rule); }
+  .legal-row { display: flex; justify-content: space-between; gap: 8px 32px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 22px; }
+  .legal p { font-size: 12.5px; line-height: 1.6; color: var(--ink-faint); max-width: 640px; }
+  .legal .meta { white-space: normal; }
+  .legal code { font-family: var(--font-mono); font-size: 12px; }
+
+  @media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+    .brand-col { grid-column: 1 / -1; }
+    .tagline { max-width: 520px; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+  .grid { grid-template-columns: 1fr; padding-top: 36px; padding-bottom: 28px; gap: 28px; }
+  }
 </style>

@@ -1,27 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopNav from '../../components/astro/TopNav.astro';
+import Footer from '../../components/astro/Footer.astro';
+import Icon from '../../components/astro/Icon.astro';
 import { CompareFilter } from '../../components/react/CompareFilter';
 import dims from '../../data/compare-dimensions.json';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 
 export function getStaticPaths() {
-  return [
-    { params: { lang: 'zh' } },
-    { params: { lang: 'en' } },
-    { params: { lang: 'ja' } },
-  ];
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }, { params: { lang: 'ja' } }];
 }
 
 const lang = Astro.params.lang as Lang;
 const pathname = Astro.url.pathname;
 const t = getUIStrings(lang);
 ---
-<BaseLayout title={t['compare.title']} lang={lang}>
+<BaseLayout title={`${t['compare.title']} · SDTM Pedia`} lang={lang}>
   <TopNav lang={lang} pathname={pathname} />
-  <main class="px-5 md:px-7 py-8 max-w-screen-xl mx-auto" data-pagefind-body>
-    <h1 class="font-display text-2xl md:text-4xl font-bold mb-2">{t['compare.title']}</h1>
-    <p class="font-serif text-ink-mute mb-8">{t['compare.subhead']}</p>
-    <CompareFilter client:load dims={dims} lang={lang} />
+  <main data-pagefind-body>
+    <section class="sub-hero">
+      <div class="page-wrap">
+        <a href={`/${lang}/platforms/`} class="back-link"><Icon name="arrowLeft" size={16} />{t['nav.platforms']}</a>
+        <h1>{t['compare.title']}</h1>
+        <p>{t['compare.subhead']}</p>
+      </div>
+    </section>
+    <section class="p-sec">
+      <div class="page-wrap">
+        <CompareFilter client:load dims={dims} lang={lang} />
+      </div>
+    </section>
   </main>
+  <Footer lang={lang} />
 </BaseLayout>

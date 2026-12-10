@@ -1,58 +1,82 @@
 ---
+// Site header (2026-12 round 2). Wide screens: logo · section links · search ·
+// language · theme · CTA. Below 1120px: logo · search · menu; the menu holds the
+// links, language list, theme switch and CTA.
+import Icon from './Icon.astro';
 import { ThemeToggle } from '../react/ThemeToggle';
-import { FontSizeToggle } from '../react/FontSizeToggle';
-import { LangSwitcher } from '../react/LangSwitcher';
+import { LangMenu } from '../react/LangMenu';
 import { SearchOverlay } from '../react/SearchOverlay';
 import { getUIStrings, type Lang } from '../../i18n/helpers';
 import { QA_URL } from '../../data/showcase';
-interface Props { lang: Lang; pathname: string; }
-const { lang, pathname } = Astro.props;
+interface Props { lang: Lang; pathname: string; wide?: boolean; }
+const { lang, pathname, wide = false } = Astro.props;
 const t = getUIStrings(lang);
 const home = `/${lang}/`;
+const isDocs = /\/(guide|changelog|deploy)\//.test(pathname);
 const links = [
   { href: `${home}#demo`, label: t['nav.demo'] },
   { href: `${home}#kb`, label: t['nav.kb'] },
   { href: `${home}#how`, label: t['nav.how'] },
   { href: `${home}#eval`, label: t['nav.eval'] },
-  { href: `${home}#author`, label: t['nav.author'] },
-  { href: `/${lang}/guide/user-guide/`, label: t['nav.guide'] },
+  { href: `/${lang}/guide/user-guide/`, label: t['nav.guide'], active: isDocs },
 ];
+const themeLabels = { light: t['theme.light'], dark: t['theme.dark'], system: t['theme.system'] };
 ---
 <header class="topnav">
-  <div class="bar">
+  <div class:list={["bar", { wide }]}>
     <a href={home} class="logo" aria-label="SDTM Pedia">
-      <i aria-hidden="true"></i><span>SDTM Pedia</span>
+      <span class="mark" aria-hidden="true">S</span><span class="name">SDTM Pedia</span>
     </a>
-    <button id="mobile-nav-toggle" class="menu-btn" aria-label={t['nav.menu.open']} data-label-open={t['nav.menu.open']} data-label-close={t['nav.menu.close']} aria-expanded="false" aria-controls="mobile-nav-content">☰</button>
-    <nav id="mobile-nav-content" class="nav hidden" aria-label={t['nav.main']}>
-      <div class="links">
-        {links.map((l) => <a href={l.href}>{l.label}</a>)}
-      </div>
-      <div class="tools">
-        <button
-          type="button"
-          class="tool"
-          onclick="document.dispatchEvent(new KeyboardEvent('keydown', {key:'k', metaKey:true}))"
-          aria-label={t['search.label']}
-        >{t['search.label']}</button>
-        <span class="tool"><LangSwitcher client:load currentLang={lang} pathname={pathname} /></span>
-        <span class="tool">
-          <ThemeToggle
-            client:load
-            navLabel={t['theme.label']}
-            labels={{ light: t['theme.light'], dark: t['theme.dark'], system: t['theme.system'] }}
-          />
-        </span>
-        <span class="tool">
-          <FontSizeToggle
-            client:load
-            navLabel={t['fontsize.label']}
-            labels={{ sm: t['fontsize.sm'], md: t['fontsize.md'], lg: t['fontsize.lg'], xl: t['fontsize.xl'] }}
-          />
-        </span>
-        <a class="try" href={QA_URL} target="_blank" rel="noopener noreferrer">{t['nav.ask']} ↗</a>
-      </div>
+    <nav class="primary" aria-label={t['nav.main']}>
+      {links.map((l) => <a href={l.href} aria-current={l.active ? 'page' : undefined}>{l.label}</a>)}
     </nav>
+    <div class="actions">
+      <button
+        type="button"
+        class="search"
+        onclick="document.dispatchEvent(new KeyboardEvent('keydown', {key:'k', metaKey:true}))"
+        aria-label={t['search.label']}
+        title={t['search.open']}
+      >
+        <Icon name="search" size={17} />
+        <span class="search-txt">{t['search.label']}</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+      <div class="wide-only"><LangMenu client:load currentLang={lang} pathname={pathname} label={t['lang.label']} autoLabel={t['lang.auto']} /></div>
+      <div class="wide-only"><ThemeToggle client:load navLabel={t['theme.label']} labels={themeLabels} /></div>
+      <a class="try wide-only" href={QA_URL} target="_blank" rel="noopener noreferrer">{t['nav.ask']}<Icon name="external" size={15} /></a>
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        class="menu-btn"
+        aria-label={t['nav.menu.open']}
+        data-label-open={t['nav.menu.open']}
+        data-label-close={t['nav.menu.close']}
+        aria-expanded="false"
+        aria-controls="mobile-nav-content"
+      >
+        <span class="i-open"><Icon name="menu" size={20} /></span>
+        <span class="i-close"><Icon name="x" size={20} /></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-nav-content" class="drawer hidden">
+    <nav class="drawer-links" aria-label={t['nav.main']}>
+      {links.map((l) => (
+        <a href={l.href} aria-current={l.active ? 'page' : undefined}>
+          <span>{l.label}</span><Icon name="chevronRight" size={16} />
+        </a>
+      ))}
+    </nav>
+    <div class="drawer-group">
+      <div class="drawer-label">{t['lang.label']}</div>
+      <LangMenu client:load variant="list" currentLang={lang} pathname={pathname} label={t['lang.label']} autoLabel={t['lang.auto']} />
+    </div>
+    <div class="drawer-group drawer-row">
+      <div class="drawer-label">{t['theme.label']}</div>
+      <ThemeToggle client:load navLabel={t['theme.label']} labels={themeLabels} />
+    </div>
+    <a class="try try-block" href={QA_URL} target="_blank" rel="noopener noreferrer">{t['nav.ask']}<Icon name="external" size={15} /></a>
   </div>
 </header>
 <SearchOverlay client:load lang={lang} />
@@ -66,67 +90,102 @@ const links = [
     btn.setAttribute('aria-label', (open ? btn.dataset.labelClose : btn.dataset.labelOpen) ?? '');
   };
   btn?.addEventListener('click', () => setOpen(nav?.classList.contains('hidden') ?? false));
-  // Close the overlay menu after following an in-page link, or on Escape.
-  nav?.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  // Close the menu after following an in-page link, on Escape, or when widening past the breakpoint.
+  nav?.querySelectorAll('.drawer-links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
   });
+  window.matchMedia('(min-width: 1120px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 </script>
 
 <style>
   .topnav {
     position: sticky; top: 0; z-index: 40;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--rule);
   }
+  .bar.wide { max-width: 1280px; }
   .bar {
-    max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 60px;
-    display: flex; align-items: center; gap: 20px; position: relative;
+    max-width: 1160px; margin: 0 auto; padding: 0 24px; height: 64px;
+    display: flex; align-items: center; gap: 28px;
   }
-  .logo {
-    display: inline-flex; align-items: center; gap: 10px; flex: none;
-    font-size: calc(16px * var(--ui-font-scale)); font-weight: 700; letter-spacing: -0.01em; color: var(--ink);
-  }
-  .logo span { font-weight: 700; }
-  .logo i {
-    width: 26px; height: 26px; border-radius: 8px; display: inline-block;
+  .logo { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--ink); }
+  .mark {
+    width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-size: 17px; font-weight: 800; line-height: 1;
   }
-  .menu-btn {
-    margin-left: auto; min-width: 36px; min-height: 36px; font-size: 18px; color: var(--ink);
-    border: 1px solid var(--rule); border-radius: 8px;
+  .name { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+
+  .primary { display: none; align-items: center; gap: 4px; }
+  .primary a {
+    position: relative; padding: 8px 10px; border-radius: 8px; white-space: nowrap;
+    font-size: 14.5px; font-weight: 500; color: var(--ink-mute); transition: color .15s, background-color .15s;
   }
-  .nav {
-    position: absolute; left: 0; right: 0; top: 60px; z-index: 40;
-    background: var(--bg); border-bottom: 1px solid var(--rule);
-    padding: 12px 24px 16px; flex-direction: column; gap: 12px;
+  .primary a:hover { color: var(--ink); background: var(--bg-alt); }
+  .primary a[aria-current='page'] { color: var(--ink); }
+  .primary a[aria-current='page']::after {
+    content: ''; position: absolute; left: 10px; right: 10px; bottom: -13px; height: 2px; border-radius: 2px; background: var(--accent);
   }
-  .nav:not(.hidden) { display: flex; }
-  .links, .tools { display: flex; flex-direction: column; gap: 4px; }
-  .tools { border-top: 1px solid var(--rule); padding-top: 10px; }
-  .links a, .tool {
-    display: inline-flex; align-items: center; min-height: 32px; white-space: nowrap;
-    font-size: calc(14px * var(--ui-font-scale)); font-weight: 500; color: var(--ink-mute);
+
+  .actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .search {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--card); color: var(--ink-mute);
+    font-size: 14px; cursor: pointer; transition: border-color .15s, color .15s;
   }
-  .links a:hover, .tool:hover { color: var(--ink); }
+  .search:hover { border-color: var(--ink-faint); color: var(--ink); }
+  .search-txt, .search-kbd { display: none; }
+  .search-kbd {
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint);
+    border: 1px solid var(--rule); border-radius: 5px; padding: 1px 5px; background: var(--bg-alt);
+  }
+  .wide-only { display: none !important; }
   .try {
-    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; align-self: flex-start;
-    background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 7px 14px;
-    font-size: calc(14px * var(--ui-font-scale)); font-weight: 600; margin-top: 4px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; height: 36px;
+    background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 0 14px;
+    font-size: 14px; font-weight: 600; transition: filter .15s;
   }
   .try:hover { filter: brightness(0.92); }
-  /* Inline nav needs ~1255px at the XL font tier in English; below this the
-     hamburger menu is used (checked 1000-1440px x zh/en/ja x md/xl tiers). */
-  @media (min-width: 1360px) {
-    .bar { max-width: 1280px; }
-    .menu-btn { display: none; }
-    .nav, .nav.hidden {
-      display: flex; position: static; flex-direction: row; align-items: center; gap: 18px;
-      padding: 0; border: 0; background: transparent; margin-left: auto;
-    }
-    .links, .tools { flex-direction: row; align-items: center; gap: 16px; }
-    .tools { border-top: 0; padding-top: 0; gap: 12px; }
-    .try { margin-top: 0; align-self: auto; }
+  .menu-btn {
+    width: 40px; height: 40px; display: grid; place-items: center; color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--card); cursor: pointer;
+  }
+  .menu-btn .i-close, .menu-btn[aria-expanded='true'] .i-open { display: none; }
+  .menu-btn[aria-expanded='true'] .i-close { display: inline-flex; }
+  .menu-btn .i-open { display: inline-flex; }
+
+  .drawer {
+    border-top: 1px solid var(--rule); background: var(--bg);
+    padding: 8px 24px 20px; max-height: calc(100dvh - 64px); overflow-y: auto;
+    box-shadow: 0 24px 40px -24px rgba(15, 23, 42, 0.35);
+  }
+  .drawer.hidden { display: none; }
+  .drawer-links { display: flex; flex-direction: column; }
+  .drawer-links a {
+    display: flex; align-items: center; justify-content: space-between; min-height: 48px;
+    font-size: 16px; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--rule);
+  }
+  .drawer-links a :global(.icon) { color: var(--ink-faint); }
+  .drawer-links a[aria-current='page'] { color: var(--accent); }
+  .drawer-group { padding-top: 16px; }
+  .drawer-row { display: flex; align-items: center; justify-content: space-between; }
+  .drawer-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-faint); margin-bottom: 8px; }
+  .drawer-row .drawer-label { margin-bottom: 0; }
+  .try-block { display: flex; width: 100%; height: 44px; margin-top: 20px; font-size: 15px; }
+
+  @media (min-width: 1120px) {
+    .primary { display: flex; }
+    .wide-only { display: inline-flex !important; }
+    .search { padding: 0 8px 0 12px; min-width: 150px; }
+    .search-txt { display: inline; margin-right: auto; }
+    .search-kbd { display: inline; }
+    .menu-btn, .drawer, .drawer.hidden { display: none; }
+  }
+  @media (max-width: 480px) {
+    .bar { padding: 0 16px; gap: 12px; }
+    .drawer { padding: 4px 16px 20px; }
+    .search { width: 40px; height: 40px; justify-content: center; padding: 0; }
   }
 </style>

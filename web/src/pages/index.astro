@@ -1,10 +1,58 @@
 ---
-import LandingLayout from '../layouts/LandingLayout.astro';
-import Landing from '../components/astro/Landing.astro';
-import { LANDING } from '../i18n/landing';
-
-const c = LANDING.zh;
+// `/` picks a language (owner decision 2026-12-10): a remembered manual pick,
+// else the browser language (zh / ja / en), else English. See i18n/detect.ts.
+// The language links stay as a no-JS fallback; they fade in only if the
+// redirect hasn't happened within a moment.
+import '../styles/global.css';
+import { supportedLangs } from '../i18n/helpers';
+import { LANG_NAMES } from '../components/react/LangMenu';
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
 ---
-<LandingLayout title={c.pageTitle} description={c.description} lang="zh" pagefindIgnore={true}>
-  <Landing lang="zh" />
-</LandingLayout>
+<!doctype html>
+<html lang="en" data-pagefind-ignore="all">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDTM Pedia</title>
+    <meta name="description" content="SDTM Pedia — a curated CDISC SDTM knowledge base. Ask in any language, get a sourced answer in the same language." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={abs('/')} />
+    {supportedLangs.map((l) => <link rel="alternate" hreflang={l === 'zh' ? 'zh-Hans' : l} href={abs(`/${l}/`)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs('/')} />
+    <script is:inline>
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <main class="pick">
+      <span class="mark" aria-hidden="true">S</span>
+      <h1>SDTM Pedia</h1>
+      <ul>
+        {supportedLangs.map((l) => <li><a href={`/${l}/`} hreflang={l} lang={l} data-lang={l}>{LANG_NAMES[l]}</a></li>)}
+      </ul>
+    </main>
+    <script>
+      import { browserLanguages, pickLang, readStoredLang, storeLang } from '../i18n/detect';
+      document.querySelectorAll<HTMLAnchorElement>('.pick a[data-lang]').forEach((a) =>
+        a.addEventListener('click', () => storeLang(a.dataset.lang as 'zh' | 'en' | 'ja')));
+      const target = pickLang(readStoredLang(), browserLanguages());
+      window.location.replace(`/${target}/${window.location.hash}`);
+    </script>
+    <style>
+      .pick {
+        min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+        opacity: 0; animation: show 0.2s ease-out 1.2s forwards;
+      }
+      @keyframes show { to { opacity: 1; } }
+      .mark {
+        width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 800;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      }
+      h1 { font-size: 22px; font-weight: 700; }
+      ul { list-style: none; padding: 0; display: flex; gap: 10px; }
+      a { display: inline-flex; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); background: var(--card); }
+      a:hover { border-color: var(--accent); color: var(--accent); }
+    </style>
+    <noscript><style>.pick { opacity: 1; animation: none; }</style></noscript>
+  </body>
+</html>

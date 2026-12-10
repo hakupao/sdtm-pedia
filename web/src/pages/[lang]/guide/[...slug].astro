@@ -20,7 +20,7 @@ const title = entry.data.title || slug;
 ---
 <DocsLayout title={title} lang={lang} slug={slug} headings={headings}>
   {fallback && (
-    <div class="bg-bg-alt border border-rule p-3 mb-6 font-mono text-[10px] tracking-wider text-ink-mute">
+    <div class="callout" role="note">
       {getUIStrings(lang)['docs.fallback.en']}
     </div>
   )}

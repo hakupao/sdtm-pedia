@@ -5,7 +5,7 @@ test.describe('landing', () => {
     test(`/${lang}/ renders the showcase sections`, async ({ page }) => {
       await page.goto(`/${lang}/`);
       await expect(page.locator('main h1')).toBeVisible();
-      for (const id of ['demo', 'how', 'kb', 'arch', 'eval', 'author']) {
+      for (const id of ['demo', 'why', 'how', 'kb', 'arch', 'eval', 'author']) {
         const loc = page.locator(`main #${id}`);
         await loc.scrollIntoViewIfNeeded();
         await expect(loc).toBeVisible();
@@ -23,8 +23,10 @@ test.describe('landing', () => {
       await expect(page.locator('body')).not.toContainText('Internal release');
       await expect(page.locator(`main a[href="/${lang}/guide/user-guide/"]`).first()).toBeVisible();
       await expect(page.locator(`main a[href="/${lang}/platforms/"]`)).toHaveCount(1);
-      // Landing weight reset must not flatten the buttons.
       await expect(page.locator('main .hero .btn.primary')).toHaveCSS('font-weight', '600');
+      // Header and footer carry the author and both sites.
+      await expect(page.locator('footer a[href="https://bojiang.org"]')).toHaveCount(1);
+      await expect(page.locator('footer a[href="https://sdtm.itms.work"]').first()).toBeVisible();
     });
 
     test(`/${lang}/platforms/ keeps the frozen four-platform content and downloads`, async ({ page }) => {
@@ -32,8 +34,7 @@ test.describe('landing', () => {
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('#platforms')).toHaveCount(1);
       await expect(page.locator('#downloads a[href*="/releases/download/"]')).toHaveCount(4);
-      const whichOne = page.locator('section').nth(2);
-      await expect(whichOne.locator('tbody tr')).toHaveCount(4);
+      await expect(page.locator('#compare tbody tr')).toHaveCount(4);
     });
   }
 });
@@ -84,8 +85,10 @@ test('mobile menu closes after following an in-page link', async ({ page }) => {
   await toggle.click();
   await expect(menu).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  // Below 1360px the search entry lives inside the menu.
-  await expect(menu.getByRole('button', { name: '搜索' })).toBeVisible();
+  // The search button stays in the bar; the menu holds links, language, theme and the CTA.
+  await expect(page.getByRole('button', { name: '搜索' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'English' })).toBeVisible();
+  await expect(menu.locator('.seg-btn')).toHaveCount(3);
   await menu.locator('a[href="/zh/#kb"]').click();
   await expect(menu).toBeHidden();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
