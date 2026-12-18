@@ -231,12 +231,12 @@ The ChatGPT GPT and Gemini Gem instances were withdrawn ahead of the scheduled r
 
 ### Option A — Self-deploy an archived platform bundle (frozen 2026-06-15)
 
-Release bundles for **4 deployment options** (Claude Projects, ChatGPT Projects, Gemini Skills, Gemini Notebook) ship at [`releases/v1.5/`](../releases/v1.5/) (prepared 2026-12-10, after the platforms retired ChatGPT GPTs and Gemini Gems). Each sub-directory is self-contained: instructions + files + step-by-step tutorial in 3 languages (zh/en/ja). All four reuse the v1.4 files (knowledge base as of 2026-05-22). A Claude Skills bundle (`kb-2026.11.28`) stays in the repo unpublished: claude.ai caps a skill ZIP at 200 files. Earlier releases (`releases/v1.{0,1,2,3,4}/`) remain immutable for reference; zips appear on [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) once published. Gemini has not been regression-tested since v1.4; users self-verify.
+Release bundles for **4 deployment options** (Claude Projects, ChatGPT Projects, Gemini Skills, Gemini Notebook) ship at [`releases/v1.6/`](../releases/v1.6/) (released 2026-12-18; deployment methods as updated in v1.5 after the platforms retired ChatGPT GPTs and Gemini Gems). Each sub-directory is self-contained: instructions + files + step-by-step tutorial in 3 languages (zh/en/ja). All four were regenerated from knowledge base `kb-2026.11.28`. A Claude Skills bundle (`kb-2026.11.28`) stays in the repo unpublished: claude.ai caps a skill ZIP at 200 files. Earlier releases (`releases/v1.{0,1,2,3,4,5}/`) remain immutable for reference; zips appear on [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) once published. Gemini has not been regression-tested since v1.4; users self-verify.
 
 1. **Clone the repo** (or download a platform zip from GitHub Releases)
    ```bash
    git clone https://github.com/hakupao/sdtm-pedia.git
-   cd sdtm-pedia/releases/v1.5
+   cd sdtm-pedia/releases/v1.6
    ```
 
 2. **Pick a platform** — Read `README.en.md` and `PLATFORM_COMPARISON.en.md` (capacity, sharing, audio overview, etc.)

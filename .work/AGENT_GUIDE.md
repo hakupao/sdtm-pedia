@@ -23,7 +23,7 @@ SDTM 知识库, 从 CDISC PDF + xlsx 抽取. 旁枝: 字面级深审 ✅ / 多�
 | **英文 KB 主成果** | `knowledge_base/` (chapters/ + domains/ + model/ + terminology/ + INDEX/ROUTING/VARIABLE_INDEX) |
 | **静态站源码 + 部署产物** | `web/` (Astro; prod https://sdtm-pedia.pages.dev; 内容读 `releases/v1.4/`) |
 | **发布包 v1.0-v1.4** (冻结) / **v1.5** (2026-12 平台刷新, web 读它) | `releases/v1.{0-5}/` |
-| **多平台部署** (v1.5 刷新) | `.work/13_platforms_refresh/PLAN.md`; v1.4 及以前历史只读 `archive/ai_platforms/` |
+| **多平台部署** (v1.6 现行; v1.5 刷新) | `.work/14_platforms_kb_refresh/PLAN.md`; `.work/13_platforms_refresh/PLAN.md`; v1.4 及以前历史只读 `archive/ai_platforms/` |
 | **历史归档** (不再维护) | `archive/legacy/` |
 
 ## 各 phase 入口表
@@ -39,7 +39,7 @@ SDTM 知识库, 从 CDISC PDF + xlsx 抽取. 旁枝: 字面级深审 ✅ / 多�
 | 06 Deep Verification | `archive/deep_verification/PLAN.md` | ✅ COMPLETE (P1-P7, coverage 99.02%, 2026-05-12) |
 | 6.5 AI Platforms | `archive/ai_platforms/SYNC_BOARD.md` (历史) | 2026-06-15 冻结; **2026-12-10 解冻** → 13 |
 | 13 多平台部署刷新 (v1.5) | `.work/13_platforms_refresh/PLAN.md` | ✅ 2026-12-10 已上线 (Release v1.5); 复盘 `RETROSPECTIVE.md` |
-| 14 四包按当前 KB 重生 (v1.6 候选) | `.work/14_platforms_kb_refresh/PLAN.md` | 🟡 2026-12-18 候选完成, 待实测与发布决定 |
+| 14 四包按当前 KB 重生 (v1.6) | `.work/14_platforms_kb_refresh/PLAN.md` | ✅ 2026-12-18 已上线 (Release v1.6); 复盘 `RETROSPECTIVE.md` |
 | 7 RAG+KG 实现 | 独立公开仓 `hakupao/sdtm-rag` | ↗ 已拆仓 (2026-11); 拆仓过程记录在 sdtm-rag 仓 |
 | 7 Release | `.work/07_release_v1_4/PLAN.md` (latest) + `.work/07_release{,_v1_1,_v1_2,_v1_3,_v1_4}/` | latest v1.4 cut 2026-05-22 (tag `v1.4-company-release`); v1.0-v1.3 closed |
 | 7 Website | `.work/07_website/phase{6,7,8}/` | closed (prod 已发布) |
@@ -59,7 +59,7 @@ SDTM 知识库, 从 CDISC PDF + xlsx 抽取. 旁枝: 字面级深审 ✅ / 多�
 ## 不要做的
 
 - 不要再推进 **archive/jp_delivery (日语納品)** — CLOSED 冻结 2026-06-15, 仅历史只读
-- 不要改 `archive/ai_platforms/` 与 `releases/v1.{0-4}/` (历史只读); 多平台部署的现行工作在 `.work/13_platforms_refresh/` + `releases/v1.5/`
+- 不要改 `archive/ai_platforms/` 与 `releases/v1.{0-4}/` (历史只读); 多平台部署的现行工作在 `.work/14_platforms_kb_refresh/` + `releases/v1.6/` (v1.5 见 `.work/13_platforms_refresh/`)
 - 不要直接读 `archive/legacy/` 内容做主任务 — 那是历史
 - 不要 in-flight 写 06 跨 session 共享文件 (pdf_atoms.jsonl / audit_matrix / _progress.json) — 见 `multi_session/MULTI_SESSION_PROTOCOL.md` 锁规则
 - 不要在 CLAUDE.md 写 round/batch/version 状态 — 见 CLAUDE.md "写作规则"

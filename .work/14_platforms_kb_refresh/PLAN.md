@@ -1,8 +1,8 @@
-# 14 四平台包按当前 KB 重生 (v1.6 候选) — PLAN
+# 14 四平台包按当前 KB 重生 (v1.6) — PLAN
 
 > 状态: **已完成, v1.6 已发布并上线** (2026-12-18): 四平台实测 16/16; Claude 09 已修; 发布记录 `evidence/step_15_release.md`
 > Tier: 2 (约 9 step, 1 天内)
-> 分支: `hakupao/regen-platform-bundles-kb` (只本地提交; 不 push / 不打 tag / 不建 Release / 不部署; 不改 `knowledge_base/` 与 kb-* 标签)
+> 分支: `hakupao/regen-platform-bundles-kb` (第一至三轮只本地提交; 第四轮经主人授权合入 main、打 v1.6、建 Release、上线; 始终不改 `knowledge_base/` 与 kb-* 标签)
 > 依据: 协调方派单 2026-12-18; 13 阶段后续项「按当前 KB 重生四平台包」(`.work/13_platforms_refresh/RETROSPECTIVE.md`)
 
 ## 0. 范围

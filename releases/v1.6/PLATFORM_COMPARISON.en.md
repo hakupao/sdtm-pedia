@@ -37,4 +37,4 @@ If you are an administrator, first maintain one stable, access-controlled, light
 
 ## Quality Context
 
-The 17-question test-set scores are historical records from April–May 2026 on the former deployment methods (Claude Projects, ChatGPT GPT, Gemini Gem, NotebookLM). The deployment methods used since v1.5 have not been re-run on the test set; the v1.5 bundles had only a Basic Verification smoke test on 2026-12-10, and the v1.6 bundles have not yet been tested on the platforms. Platforms differ in style and conservatism, so formal work should be verified against official standards and team procedures.
+The 17-question test-set scores are historical records from April–May 2026 on the former deployment methods (Claude Projects, ChatGPT GPT, Gemini Gem, NotebookLM). The deployment methods used since v1.5 have not been re-run on the test set; the v1.5 bundles had only a Basic Verification smoke test on 2026-12-10, and the v1.6 bundles were checked on 2026-12-18 with four questions per platform (16/16 correct). Platforms differ in style and conservatism, so formal work should be verified against official standards and team procedures.

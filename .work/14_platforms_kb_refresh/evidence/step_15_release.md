@@ -60,3 +60,11 @@ gemini / notebooklm 两个 ZIP 哈希与第三轮相同 (内容与 mtime 未变)
 - `curl -s https://sdtm.bojiangz.com/{en,zh,ja}/platforms/ | grep -o 'releases/download/v1\.[0-9]/[^"]*' | sort -u` → 每种语言 4 条, 都是 v1.6; 页面无 candidate / 候选 / 候補。
 - 从 zh 平台页取 4 个完整链接逐个 `curl -sL` 下载: 全部 HTTP 200, sha256 与上表 (BUILD_MANIFEST) 一致。
 - 截图: `evidence/step_15_live_zh_platforms.png` (整页), `evidence/step_15_live_zh_downloads.png` (下载区, 4 个 v1.6 文件名与大小)。
+
+## 6. 发布后补正 (main 上的文档提交, 不动 tag / ZIP)
+
+无过滤复扫 `grep -rn -E 'candidate|候选|候補|尚未|未実施' releases/v1.6 --include=*.md --include=*.json` (排除 uploads / skill KB / Gemini 01-04):
+- 命中逐条判定: CHANGELOG 中 v1.5 历史段的版本行、「第一版候选丢了小标题」、KNOWN_LIMITATIONS 的 v1.5 段、指令中的 "candidates" (列候选项) — 均为历史或正常用词, 保留。
+- 需改 1 处: PLATFORM_COMPARISON 三语写「v1.6 包尚未在各平台实测」→ 改为 2026-12-18 四平台各 4 题 16/16。顶层文档, 不在 ZIP 内; tag v1.6 中的该文件仍为旧句。
+- 同时: docs/REFERENCE{,_CN}.md 由 v1.5 改指 v1.6; CLAUDE.md 冻结线一节、AGENT_GUIDE、PLAN 标题与分支行更新。
+- 进入 ZIP 的平台目录 (self_deploy/<平台>/) 无「候选」类残留。

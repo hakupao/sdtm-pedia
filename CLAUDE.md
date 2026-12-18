@@ -82,8 +82,8 @@ Full chain definitions are in `.work/MANIFEST.md`.
 ## 冻结线 (不再推进)
 
 日语納品 (`archive/jp_delivery/`) 已于 2026-06-15 收口冻结 (用户决策), 不要再推进, 仅历史只读.
-多平台部署线 2026-12-10 由主人解冻 (平台下线 GPT / Gem, 新增 Claude Skills), 现行入口 `.work/13_platforms_refresh/`
-+ `releases/v1.5/`; `archive/ai_platforms/` 仍只读 (v1.4 及以前的历史).
+多平台部署线 2026-12-10 由主人解冻 (平台下线 GPT / Gem, 新增 Claude Skills), 现行入口 `.work/14_platforms_kb_refresh/`
++ `releases/v1.6/` (v1.5 见 `.work/13_platforms_refresh/`); `archive/ai_platforms/` 仍只读 (v1.4 及以前的历史).
 
 ## Session Wrap-up (收尾)
 
