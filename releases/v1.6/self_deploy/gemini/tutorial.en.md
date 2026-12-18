@@ -4,7 +4,7 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 
 > **Platform change**: Gemini Gems have been replaced by skills. On personal Google accounts, Gems became read-only on 2026-11-17 and are removed from the Gemini app on 2026-12-17; on Workspace business, enterprise and non-profit accounts Gems remain until March 2027, and on education accounts until June 2027. The Gem deployment described in v1.4 no longer applies to personal accounts; this version uses a skill instead. The skill converted automatically from our former Gem is not offered as a demo for this project; please create your own by following this guide.
 >
-> **Knowledge base version**: reference files `01`–`03` in this bundle were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include every knowledge base revision since v1.4 (through `kb-2026.11.28`, 194 files). The business scenario file `04_business_scenarios_and_cross_domain.md` is hand-written and carried over from v1.5.
+> **Knowledge base version**: reference files `01`–`03` in this bundle were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include every knowledge base revision since v1.4 (through `kb-2026.11.28`, 194 files). The business scenario file `04_business_scenarios_and_cross_domain.md` is hand-written and was revised in full against the knowledge base for v1.6.
 
 ## Before You Start
 

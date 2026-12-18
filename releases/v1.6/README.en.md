@@ -31,7 +31,7 @@ It is intended for SDTM mapping, standards lookup, variable-definition checks, d
 
 This release offers four deployment options: Claude Projects, ChatGPT Projects, Gemini Skills, and Gemini Notebook (formerly NotebookLM). ChatGPT custom GPTs are scheduled to retire on 2026-12-11, and on personal accounts Gemini Gems became read-only on 2026-11-17 and are removed on 2026-12-17, so the replacements above are used from v1.5 onward. Most users only need access to an already configured instance. Administrators who need to configure or maintain an instance can use the platform-specific administrator guides.
 
-Knowledge base version: the bundles for all four platforms were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include the 194 files revised since v1.4; the Gemini business scenario file is hand-written and carried over from v1.5.
+Knowledge base version: the bundles for all four platforms were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include the 194 files revised since v1.4; the Gemini business scenario file is hand-written and was revised in full against the knowledge base.
 
 ## Important Boundary
 

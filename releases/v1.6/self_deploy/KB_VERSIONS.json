@@ -10,7 +10,7 @@
   },
   "gemini": {
     "deployment": "Gemini Skills (sdtm-pedia)",
-    "kb": "kb-2026.11.28 (2026-11-28) for reference files 01-03; 04_business_scenarios_and_cross_domain.md is hand-written and carried over from v1.5"
+    "kb": "kb-2026.11.28 (2026-11-28) for reference files 01-03; 04_business_scenarios_and_cross_domain.md is hand-written, revised in full against kb-2026.11.28"
   },
   "notebooklm": {
     "deployment": "Gemini Notebook (formerly NotebookLM)",
