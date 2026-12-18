@@ -2640,6 +2640,8 @@ This example shows concentration data for drug A and a metabolite of drug A from
 
 All PC records used to calculate all pharmacokinetic parameters.
 
+##### Method A (Many to Many, Using PCGRPID and PPGRPID)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
@@ -2648,6 +2650,8 @@ All PC records used to calculate all pharmacokinetic parameters.
 | 2 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX | | 1 |
 | 3 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY8_DRGX | | 2 |
 | 4 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY8DRGX | | 2 |
+
+##### Method B (One to Many, Using PCSEQ and PPGRPID)
 
 **relrec.xpt**
 
@@ -2680,6 +2684,8 @@ All PC records used to calculate all pharmacokinetic parameters.
 | 25 | ABC-123 | PC | ABC-123-0001 | PCSEQ | 24 | | 1 |
 | 26 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX | | 1 |
 
+##### Method C (Many to One, Using PCGRPID and PPSEQ)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
@@ -2700,6 +2706,8 @@ All PC records used to calculate all pharmacokinetic parameters.
 | 14 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 12 | | 2 |
 | 15 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 13 | | 2 |
 | 16 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 14 | | 2 |
+
+##### Method D (One to One, Using PCSEQ and PPSEQ)
 
 **relrec.xpt**
 
@@ -2748,12 +2756,16 @@ All PC records used to calculate all pharmacokinetic parameters.
 
 Only some records in PC were used to calculate all pharmacokinetic parameters; time points 8 and 9 on day 1 were not used for any pharmacokinetic parameters.
 
+##### Method A (Many to Many, Using PCGRPID and PPGRPID)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
 |-----|---------|---------|---------|-------|----------|---------|-------|
 | 1 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY1_DRGX | | 1 |
 | 2 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX | | 1 |
+
+##### Method B (One to Many, Using PCSEQ and PPGRPID)
 
 **relrec.xpt**
 
@@ -2771,6 +2783,8 @@ Only some records in PC were used to calculate all pharmacokinetic parameters; t
 | 10 | ABC-123 | PC | ABC-123-0001 | PCSEQ | 12 | | 1 |
 | 11 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX | | 1 |
 
+##### Method C (Many to One, Using PCGRPID and PPSEQ)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
@@ -2783,6 +2797,8 @@ Only some records in PC were used to calculate all pharmacokinetic parameters; t
 | 6 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 5 | | 1 |
 | 7 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 6 | | 1 |
 | 8 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 7 | | 1 |
+
+##### Method D (One to One, Using PCSEQ and PPSEQ)
 
 **relrec.xpt**
 
@@ -2810,6 +2826,8 @@ Only some records in PC were used to calculate all pharmacokinetic parameters; t
 
 Only some records in PC were used to calculate some parameters; time points 8 and 9 on day 1 were not used for half-life calculations, but were used for other parameters.
 
+##### Method A (Many to Many, Using PCGRPID and PPGRPID)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
@@ -2819,6 +2837,8 @@ Only some records in PC were used to calculate some parameters; time points 8 an
 | 3 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX_A | | 1 |
 | 4 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY1_DRGX_A | | 2 |
 | 5 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX_HALF | | 2 |
+
+##### Method B (One to Many, Using PCSEQ and PPGRPID)
 
 **relrec.xpt**
 
@@ -2849,6 +2869,8 @@ Only some records in PC were used to calculate some parameters; time points 8 an
 | 23 | ABC-123 | PC | ABC-123-0001 | PCSEQ | 12 | | 2 |
 | 24 | ABC-123 | PP | ABC-123-0001 | PPGRPID | DY1DRGX_HALF | | 2 |
 
+##### Method C (Many to One, Using PCGRPID and PPSEQ)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
@@ -2863,6 +2885,8 @@ Only some records in PC were used to calculate some parameters; time points 8 an
 | 8 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY1_DRGX_A | | 2 |
 | 9 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 4 | | 2 |
 | 10 | ABC-123 | PP | ABC-123-0001 | PPSEQ | 5 | | 2 |
+
+##### Method D (One to One, Using PCSEQ and PPSEQ)
 
 **relrec.xpt**
 
@@ -2902,6 +2926,8 @@ Only some records in PC were used to calculate some parameters; time points 8 an
 
 Only some records in PC were used to calculate parameters; time point 5 was excluded from Tmax, time point 6 from Cmax, and time points 11 and 12 from AUC.
 
+##### Method A (Many to Many, Using PCGRPID and PPGRPID)
+
 **relrec.xpt**
 
 | Row | STUDYID | RDOMAIN | USUBJID | IDVAR | IDVARVAL | RELTYPE | RELID |
@@ -2923,6 +2949,8 @@ Only some records in PC were used to calculate parameters; time point 5 was excl
 | 15 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY1DRGX_B | | 4 |
 | 16 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY1DRGX_C | | 4 |
 | 17 | ABC-123 | PC | ABC-123-0001 | PCGRPID | DY1DRGX_D | | 4 |
+
+##### Method D (One to One, Using PCSEQ and PPSEQ)
 
 **relrec.xpt**
 

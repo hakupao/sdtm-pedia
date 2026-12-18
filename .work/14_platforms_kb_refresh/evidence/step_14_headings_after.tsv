@@ -1,0 +1,235 @@
+09	AE	h2	3	Example 1	KEPT
+09	AE	h2	19	Example 2	KEPT
+09	AE	h2	35	Example 3	KEPT
+09	AE	h2	48	Example 4	KEPT
+09	AE	h2	69	Example 5	KEPT
+09	AE	h2	84	Example 6	KEPT
+09	BE	h2	3	Example 1	KEPT
+09	BE	h2	60	Example 2	KEPT
+09	BS	h2	3	Example 1	KEPT
+09	CE	h2	3	Example 1	KEPT
+09	CE	h2	31	Example 2	KEPT
+09	CE	h2	66	Example 3	KEPT
+09	CM	h2	3	Example 1	KEPT
+09	CM	h2	30	Example 2	KEPT
+09	CM	h2	41	Example 3	KEPT
+09	CM	h2	61	Example 4	KEPT
+09	CM	h2	80	Example 5	KEPT
+09	CP	h2	7	Example 1	KEPT
+09	CP	h3	13	Example 1a	KEPT
+09	CP	h3	50	Example 1b	KEPT
+09	CP	h2	67	Example 2	KEPT
+09	CP	h2	99	Example 3	KEPT
+09	CP	h2	142	Example 4	KEPT
+09	CP	h2	167	Example 5	KEPT
+09	CP	h2	188	Example 6	KEPT
+09	CP	h2	241	Example 7	KEPT
+09	CP	h2	261	Example 8	KEPT
+09	CP	h2	293	Example 9	KEPT
+09	DD	h2	3	Example 1	KEPT
+09	DD	h2	25	Example 2	KEPT
+09	DM	h2	3	Example 1	KEPT
+09	DM	h2	16	Example 2	KEPT
+09	DM	h2	66	Example 3	KEPT
+09	DM	h2	103	Example 4	KEPT
+09	DM	h2	228	Example 5	KEPT
+09	DM	h2	280	Example 6	KEPT
+09	DM	h2	378	Example 7	KEPT
+09	DS	h2	3	Example 1	KEPT
+09	DS	h2	47	Example 2	KEPT
+09	DS	h2	63	Example 3	KEPT
+09	DS	h2	85	Example 4	KEPT
+09	DS	h2	116	Example 5	KEPT
+09	DS	h2	136	Example 6	KEPT
+09	DS	h2	154	Example 7	KEPT
+09	DS	h2	171	Example 8	KEPT
+09	DS	h2	190	Example 9	KEPT
+09	DS	h2	210	Example 10	KEPT
+09	DS	h2	334	Example 11	KEPT
+09	EG	h2	3	Example 1	KEPT
+09	EG	h2	38	Example 2	KEPT
+09	EG	h2	56	Example 3	KEPT
+09	EG	h2	89	Example 4	KEPT
+09	EX	h2	3	§6.1.3.3 Exposure/Exposure as Collected Examples	KEPT
+09	EX	h2	7	Example 1	KEPT
+09	EX	h2	61	Example 2	KEPT
+09	EX	h2	111	Example 3	KEPT
+09	EX	h2	150	Example 4	KEPT
+09	EX	h2	167	Example 5	KEPT
+09	EX	h2	235	Example 6	KEPT
+09	EX	h2	327	Example 7	KEPT
+09	EX	h2	418	Example 8	KEPT
+09	FA	h2	3	Example 1	KEPT
+09	FA	h2	72	Example 2	KEPT
+09	FA	h2	127	Example 3	KEPT
+09	FA	h3	131	Rheumatoid Arthritis History	KEPT
+09	FA	h2	170	Example 4	KEPT
+09	FA	h3	174	Prespecified Adverse Events of Clinical Interest	KEPT
+09	FA	h2	215	Example 5	KEPT
+09	FA	h2	257	Example 6	KEPT
+09	GF	h2	3	Example 1	KEPT
+09	GF	h2	50	Example 2	KEPT
+09	GF	h2	68	Example 3	KEPT
+09	GF	h2	116	Example 4	KEPT
+09	GF	h2	135	Example 5	KEPT
+09	IS	h2	3	Example 1	KEPT
+09	IS	h2	23	Example 2	KEPT
+09	IS	h2	51	Example 3	KEPT
+09	IS	h2	69	Example 4	KEPT
+09	IS	h2	97	Example 5	KEPT
+09	IS	h2	125	Example 6	KEPT
+09	IS	h2	147	Example 7	KEPT
+09	IS	h2	169	Example 8	KEPT
+09	IS	h2	189	Example 9	KEPT
+09	IS	h2	209	Example 10	KEPT
+09	IS	h2	234	Example 11	KEPT
+09	LB	h2	3	Example 1	KEPT
+09	LB	h2	43	Example 2	KEPT
+09	LB	h2	58	Example 3	KEPT
+09	LB	h2	72	Example 4	KEPT
+09	LB	h2	88	Example 5	KEPT
+09	MB	h2	3	§6.3.5.7.3 Microbiology Specimen/Microbiology Susceptibility Examples	FOLDED
+09	MB	h3	5	Example 1	KEPT
+09	MB	h3	31	Example 2	KEPT
+09	MB	h3	93	Example 3	KEPT
+09	MB	h3	231	Example 4	KEPT
+09	MH	h2	3	Example 1	KEPT
+09	MH	h2	21	Example 2	KEPT
+09	MH	h2	50	Example 3	KEPT
+09	MH	h2	73	Example 4	KEPT
+09	MH	h2	90	Example 5	KEPT
+09	MI	h2	3	Example 1	KEPT
+09	MI	h2	17	Example 2	KEPT
+09	MI	h2	41	Example 3	KEPT
+09	MS	h2	5	Example 1	KEPT
+09	MS	h2	34	Example 2	KEPT
+09	MS	h2	58	Example 3	KEPT
+09	PC	h2	5	PC – Examples	DROPPED_GROUP
+09	PC	h3	9	Example 1	KEPT
+09	PC	h2	60	§6.3.5.9.3 Relating PP Records to PC Records — Worked Examples	FOLDED
+09	PC	h3	62	Example 1	KEPT
+09	PC	h4	68	Method A (Many to Many, Using PCGRPID and PPGRPID)	KEPT
+09	PC	h4	82	Method B (One to Many, Using PCSEQ and PPGRPID)	KEPT
+09	PC	h4	118	Method C (Many to One, Using PCGRPID and PPSEQ)	KEPT
+09	PC	h4	144	Method D (One to One, Using PCSEQ and PPSEQ)	KEPT
+09	PC	h3	192	Example 2	KEPT
+09	PC	h4	200	Method A (Many to Many, Using PCGRPID and PPGRPID)	KEPT
+09	PC	h4	211	Method B (One to Many, Using PCSEQ and PPGRPID)	KEPT
+09	PC	h4	231	Method C (Many to One, Using PCGRPID and PPSEQ)	KEPT
+09	PC	h4	248	Method D (One to One, Using PCSEQ and PPSEQ)	KEPT
+09	PC	h3	274	Example 3	KEPT
+09	PC	h4	282	Method A (Many to Many, Using PCGRPID and PPGRPID)	KEPT
+09	PC	h4	297	Method B (One to Many, Using PCSEQ and PPGRPID)	KEPT
+09	PC	h4	331	Method C (Many to One, Using PCGRPID and PPSEQ)	KEPT
+09	PC	h4	351	Method D (One to One, Using PCSEQ and PPSEQ)	KEPT
+09	PC	h3	390	Example 4	KEPT
+09	PC	h4	398	Method A (Many to Many, Using PCGRPID and PPGRPID)	KEPT
+09	PC	h4	436	Method D (One to One, Using PCSEQ and PPSEQ)	KEPT
+09	PP	h2	5	Example 1	KEPT
+09	PP	h2	41	Example 2	KEPT
+09	PP	h2	76	Example 3	KEPT
+09	PP	h2	104	Pharmacokinetic Parameters (PP) Dataset for All Examples	DROPPED_PROSE
+09	PR	h2	3	Example 1	KEPT
+09	PR	h2	17	Example 2	KEPT
+09	PR	h2	48	Example 3	KEPT
+09	RS	h2	3	RS — Examples - Disease Response	DROPPED_GROUP
+09	RS	h3	7	Example 1	KEPT
+09	RS	h3	26	Example 2	KEPT
+09	RS	h3	46	Example 3	KEPT
+09	RS	h3	65	References	DROPPED_PROSE
+09	RS	h2	70	RS — Examples - Clinical Classifications	DROPPED_GROUP
+09	RS	h3	74	Example 1	KEPT
+09	SE	h2	5	Example 1	KEPT
+09	SE	h2	50	Example 2	KEPT
+09	SS	h2	3	Example 1	KEPT
+09	SU	h2	3	Example 1	KEPT
+09	TR	h2	5	Example 2 (continued from TU)	KEPT
+09	TR	h2	56	Example 3 (continued from TU)	KEPT
+09	TU	h2	3	§6.3.12.3 Tumor Identification/Tumor Results Examples	KEPT
+09	TU	h2	7	Example 1	KEPT
+09	TU	h2	41	Example 2	KEPT
+09	TU	h2	76	Example 3	KEPT
+10	AG	h2	3	Example 1	KEPT
+10	AG	h2	20	Example 2	KEPT
+10	CO	h2	3	Example 1	KEPT
+10	CV	h2	3	Example 1	KEPT
+10	CV	h2	17	Example 2	KEPT
+10	DA	h2	3	Example 1	KEPT
+10	DA	h2	18	Example 2	KEPT
+10	DA	h2	29	Example 3	KEPT
+10	DV	h2	3	Example 1	KEPT
+10	FT	h2	5	Example 1	KEPT
+10	HO	h2	3	Example 1	KEPT
+10	HO	h2	55	Example 2	KEPT
+10	IE	h2	3	Example 1	KEPT
+10	MK	h2	3	Example 1	KEPT
+10	MK	h2	36	Example 2	KEPT
+10	ML	h2	3	Example 1	KEPT
+10	ML	h2	48	Example 2	KEPT
+10	NV	h2	3	Example 1	KEPT
+10	NV	h2	59	Example 2	KEPT
+10	OE	h2	3	Example 1	KEPT
+10	OE	h2	27	Example 2	KEPT
+10	OE	h2	62	Example 3	KEPT
+10	OE	h2	126	Example 4	KEPT
+10	OI	h2	3	Example 1	KEPT
+10	PE	h2	3	Example 1	KEPT
+10	QS	h2	5	Example 1	KEPT
+10	RE	h2	3	Example 1	KEPT
+10	RE	h2	40	Example 2	KEPT
+10	RELREC	h2	5	Peer Record Examples	DROPPED_GROUP
+10	RELREC	h3	7	Example 1	KEPT
+10	RELREC	h3	26	Example 2	KEPT
+10	RELREC	h3	40	Example 3	KEPT
+10	RELREC	h2	55	Dataset Relationship Example	DROPPED_GROUP
+10	RELREC	h3	57	Example 1	KEPT
+10	RELSPEC	h2	5	Example 1	KEPT
+10	RELSUB	h2	5	Example 1	KEPT
+10	RP	h2	3	Example 1	KEPT
+10	SC	h2	5	Example 1	KEPT
+10	SC	h2	22	Example 2	KEPT
+10	SC	h2	38	Example 3	KEPT
+10	SM	h2	3	Example 1	KEPT
+10	SR	h2	3	Example 1	KEPT
+10	SR	h2	25	Example 2	KEPT
+10	SR	h2	85	Example 3	KEPT
+10	SUPPQUAL	h2	7	Example 1	KEPT
+10	SUPPQUAL	h2	18	Example 2	KEPT
+10	SV	h2	3	Example 1	KEPT
+10	TA	h2	20	Example 1	KEPT
+10	TA	h2	163	Example 2	KEPT
+10	TA	h2	359	Example 3	KEPT
+10	TA	h2	523	Example 4	KEPT
+10	TA	h2	699	Example 5	KEPT
+10	TA	h2	781	Example 6	KEPT
+10	TA	h2	865	Example 7	KEPT
+10	TA	h2	1003	Trial Arms Issues	DROPPED_PROSE
+10	TA	h3	1005	Distinguishing Between Branches and Transitions	DROPPED_PROSE
+10	TA	h3	1013	Subjects Not Assigned to an Arm	DROPPED_PROSE
+10	TA	h3	1017	Defining Epochs	DROPPED_PROSE
+10	TA	h3	1021	Rule Variables	DROPPED_PROSE
+10	TD	h2	3	Example 1	KEPT
+10	TD	h2	56	Example 2	KEPT
+10	TD	h2	107	Example 3	KEPT
+10	TE	h2	5	Example 1	KEPT
+10	TE	h2	19	Example 2	KEPT
+10	TE	h2	34	Example 3	KEPT
+10	TE	h2	48	Trial Elements Issues	DROPPED_TABLE
+10	TE	h3	50	Granularity of Trial Elements	DROPPED_PROSE
+10	TE	h3	65	Distinguishing Elements, Study Cells, and Epochs	DROPPED_PROSE
+10	TE	h3	75	Transitions Between Elements	DROPPED_TABLE
+10	TI	h2	3	Example 1	KEPT
+10	TM	h2	3	Example 1	KEPT
+10	TS	h2	3	Example 1	KEPT
+10	TS	h2	60	Example 2	KEPT
+10	TS	h2	82	Example 3	KEPT
+10	TS	h2	97	Example 4	KEPT
+10	TV	h2	3	Example 1	KEPT
+10	TV	h2	83	Trial Visits Issues	DROPPED_PROSE
+10	TV	h3	85	Identifying Trial Visits	DROPPED_PROSE
+10	TV	h3	91	Trial Visit Rules	DROPPED_PROSE
+10	TV	h3	101	Visit Schedules Expressed with Ranges	DROPPED_PROSE
+10	TV	h3	105	Contingent Visits	DROPPED_PROSE
+10	UR	h2	3	Example 1	KEPT
+10	UR	h2	23	Example 2	KEPT
+10	VS	h2	3	Example 1	KEPT

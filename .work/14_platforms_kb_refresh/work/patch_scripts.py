@@ -10,6 +10,9 @@
 5. Claude compress_var_index: CT 小节标题条数改为按实际行数 (原写死 135).
 6. ChatGPT validate_chatgpt_stage V5: FAIL 线改为平台实际上限 (单文件 2M tokens); 超 2026-04 内部估算只记 WARN, 不影响 rc
    (2026-12-18 bot 受托代裁, 见 PLAN §6).
+7. Claude extract_examples_data: 保留非 Example 的 "#### " 小标题 (PC §6.3.5.9.3 的 Method A-D). 原脚本只认 "^###\s+",
+   "#### " 落入"其余丢弃"分支; 小标题与其 relrec 表之间隔着 "- Rows ..." 列表, 所以单设一个不被正文清掉的待输出槽位,
+   在下一个文件名或表格前输出为 "##### " (嵌在 "#### Example N" 之下), 遇到其他标题即清空 (2026-12-18 实测缺陷, 见 evidence/step_09_live.md).
 用法: python3 patch_scripts.py <sandbox-dir>
 """
 import sys
@@ -33,6 +36,8 @@ def _h3_example_fallback(text):
     return "\\n".join(out)
 
 """
+# 补丁 7 在文件名/表格分支里输出待定 h4 (升一级为 h5).
+H4_EMIT = '\n            if pending_h4 is not None:\n                if out and out[-1].strip() != "":\n                    out.append("")\n                out.append("#" + pending_h4)\n                out.append("")\n                pending_h4 = None\n'
 
 PATCHES = {
     "claude_projects/scripts/compress_assumptions.py": [
@@ -56,6 +61,22 @@ PATCHES = {
         ("        raw = src.read_text(encoding=\"utf-8\", errors=\"strict\")\n",
          "        raw = _h3_example_fallback(src.read_text(encoding=\"utf-8\", errors=\"strict\"))\n"),
         ("\ndef extract_domain(", FALLBACK_FN + "\ndef extract_domain("),
+        # 7. 非 Example 的 h4 小标题 (PC Method A-D): 单独待输出槽位, 不被正文/列表清掉, 下一个文件名或表格前输出为 h5.
+        ('SUB_HDR_RE = re.compile(r"^###\\s+")\n',
+         'SUB_HDR_RE = re.compile(r"^###\\s+")\nH4_HDR_RE = re.compile(r"^####\\s+(?!Example\\b)")\n'),
+        ("    pending_sub_header: str | None = None\n\n",
+         "    pending_sub_header: str | None = None\n    pending_h4: str | None = None\n\n"),
+        ("            pending_sub_header = None\n            i += 1\n            # Try to consume the first description for this example.\n",
+         "            pending_sub_header = None\n            pending_h4 = None\n            i += 1\n            # Try to consume the first description for this example.\n"),
+        ("            pending_sub_header = None\n            i += 1\n            # Try to consume the first description for this section.\n",
+         "            pending_sub_header = None\n            pending_h4 = None\n            i += 1\n            # Try to consume the first description for this section.\n"),
+        ("        if SUB_HDR_RE.match(ln):\n            pending_sub_header = ln.rstrip()\n",
+         "        if H4_HDR_RE.match(ln):\n            pending_h4 = ln.rstrip()\n            pending_sub_header = None\n            i += 1\n            continue\n\n"
+         "        if SUB_HDR_RE.match(ln):\n            pending_sub_header = ln.rstrip()\n            pending_h4 = None\n"),
+        ("        if FILENAME_BOLD_RE.match(ln):\n            _emit_example_header_if_needed()\n",
+         "        if FILENAME_BOLD_RE.match(ln):\n            _emit_example_header_if_needed()" + H4_EMIT),
+        ("        if table:\n            _emit_example_header_if_needed()\n",
+         "        if table:\n            _emit_example_header_if_needed()" + H4_EMIT),
     ],
     "claude_projects/scripts/compress_var_index.py": [
         ('stripped.startswith("## 一、")', 'stripped.startswith(("## 一、", "## 1. "))'),
