@@ -1,6 +1,6 @@
 # 14 交付报告 — 四平台包按 kb-2026.11.28 重生 (v1.6 候选)
 
-> task_61a699b06cc2 / ctx_9ca86f1b1b5d · 2026-12-18
+> 第一轮 task_61a699b06cc2 / ctx_9ca86f1b1b5d; 第二轮 task_d8bc415761d9 / ctx_c490a6e298e6 · 2026-12-18
 > 仓库 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard`, 分支 `hakupao/regen-platform-bundles-kb`
 
 本次只做了本地提交。没有 push, 没有打 tag, 没有建 Release, 没有部署; `knowledge_base/` 和 kb-* 标签都没动。
@@ -13,66 +13,113 @@
 | `65a0a770` | v1.6 文档: KB 版本、体积、CHANGELOG 三语、教程、指令里的来源指针 |
 | `77e4db99` | 网站: 平台页的版本和数字改为 v1.6, 下载链接仍为 v1.5; e2e 断言同步 (**合入时机待主人定**) |
 | `c7d80ced` | Gemini 手写 04 三处修正; CHANGELOG、已知局限、平台对比三语同步 |
-| `3d4d949d` + 末次小提交 | 抽检证据、TEST_PLAN、RETROSPECTIVE、worklog / PROGRESS / MANIFEST / AGENT_GUIDE / CLAUDE.md 索引 |
+| `3d4d949d`, `9b29d49c` | 第一轮抽检证据、TEST_PLAN、RETROSPECTIVE、本报告、索引 |
+| `97d8de25` | 第二轮: Gemini 04 全文修订; SKILL.md token 表与 2 处指针; 三份指令的 Method A–D 措辞; CHANGELOG / 已知局限 / 平台对比三语 |
+| `fe8fe307` | 第二轮: 修订脚本 6 个、6 轮复核报告、4 份失败归档、V5 补丁与证据、Playwright 证据、PLAN / RETRO / worklog / PROGRESS |
+| `b89d0a82` | 第二轮: README 三语、Gemini 教程三语、KB_VERSIONS.json 不再说 04「沿用 v1.5」 |
+| `beec7ea0` | 在干净提交 `b89d0a82` 上重建的 `releases/v1.6/BUILD_MANIFEST.json` |
+| (本报告所在提交) | REPORT 第二轮内容、`evidence/step_13_tests.md` 测试结果 |
 
 ## 2. 四个包
 
 上传目录的根是 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/releases/v1.6/self_deploy/`。
+ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundles/` (gitignored), 由 `bash tools/build_release.sh v1.6 --skip-jp` 在干净提交 `b89d0a82` 上生成。
 
-| 平台 | 上传目录 | 文件数 | 大小 | 相对 v1.5 改动 | ZIP (`web/dist-bundles/`, gitignored) |
-|---|---|---|---|---|---|
-| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4,954,334 B (4.72 MiB), 约 134 万 tokens (+3.4%) | 8/19 | `claude_bundle_v1.6.zip` 830,870 B, 23 个文件 |
-| ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9,968,227 B (9.51 MiB); 单文件最大约 105 万 tokens | 6/9 | `chatgpt_bundle_v1.6.zip` 1,590,843 B, 13 个文件 |
-| Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,554,851 B (2.44 MiB), 约 73 万 tokens | 5/5 (SKILL.md 加 01–04) | `gemini_bundle_v1.6.zip` 576,056 B, 8 个文件 |
-| Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 10,025,107 B (9.56 MiB); 单来源最大 30.2 万词 | 33/42 | `notebooklm_bundle_v1.6.zip` 1,679,732 B, 47 个文件 |
+| 平台 | 上传目录 | 文件数 | 大小 | ZIP | ZIP 字节 | ZIP sha256 |
+|---|---|---|---|---|---|---|
+| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.72 MiB, 约 134 万 tokens | `claude_bundle_v1.6.zip` | 830,933 | `3150d55e85c3f633b6e41b89de881d2188dfff5262c070421a07b180abe9a107` |
+| ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9.51 MiB; 单文件最大约 105 万 tokens | `chatgpt_bundle_v1.6.zip` | 1,590,919 | `1f6580859778ec3c34f5fb8f81929f4ccda999718e05acc7cb21474ca490acc9` |
+| Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,562,802 B (2.44 MiB), 约 72.8 万 tokens | `gemini_bundle_v1.6.zip` | 578,599 | `8b63f8b0ab1f2f070a896ff7ec747aaf2dc71aef6702a551145bff4e38cf2e98` |
+| Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 9.56 MiB; 单来源最大 30.2 万词 | `notebooklm_bundle_v1.6.zip` | 1,679,732 | `6b298c01b67783948bcaf07a81c334576022417af5931af2d0c86717035139e9` |
 
-平台上限:
-- ChatGPT (≤25 文件, 单文件 ≤2M tokens)、Gemini (≤100 文件)、Notebook (≤50 来源, ≤50 万词/来源): 都在上限内。
-- Claude Context 能否装下, 需要网页实测。装不下时的备选: 删 `13a`、`13c` 两个长尾术语文件 (约 0.18M tokens)。
+- 四个 ZIP 共 91 个文件, 与已提交文件逐字节比对一致。
+- 平台上限: ChatGPT (≤25 文件, 单文件 ≤2M tokens)、Gemini (≤100 文件)、Notebook (≤50 来源, ≤50 万词/来源) 都在上限内。Claude Context 能否装下需要网页实测; 装不下时删 `13a`、`13c` (约 0.18M tokens)。
 
-## 3. 核对与抽检结论
+## 3. 第一轮核对与抽检结论
 
-- **复现**: 先用 v1.4 KB 重跑历史脚本, ChatGPT 9/9 逐字节一致, 其余平台的差异都能解释 (`evidence/step_00_baseline.md`)。
-- **全量**:
-  - 原样合并的 809 段与 KB 全部一致。
-  - Claude 压缩文件中各域的变量数、assumption 数、Example 数都对得上 KB。
-  - 抓到 5 处「脚本不报错但丢内容」, 用沙箱补丁修了 (`evidence/step_02_integrity.md`)。
-  - 修好之后: Claude 例子文件补回了 RELREC / RS 示例表, MB / PC 例子带上了标题。
-- **规则 A 抽检** (N=24, 每平台 6 条, 种子 20261218, 独立 verifier): **结论 PARTLY, 23/24 CONFIRMED**。
-  - 脚本生成的 23 条全部一致。
-  - GE6 (Gemini 手写 04 §1.24b) 改了 3 处: 1 处是这次补修弄失效的来源指针, 另外 2 处是早期错误。
-  - 3 处改动由另一个独立 critic 复核, 全部 CORRECT。
-  - 04 里还有 v1.5 就存在的错误, 没有修, 交主人决定。
-  - 详见 `evidence/step_06_audit.md`、`failures/step_06_attempt_{1,2}.md`。
-- **网站**: build 49 页 (页数不变), vitest 65/65, e2e 31/31 (用系统 Chrome), check_links 的 live docs 为 42 (等于基线)。
-  - 下载链接和下载 JSON 仍为 v1.5, 站上没有指向 v1.6 ZIP 的链接。
-  - 文案里没有出现禁用域名。
+- **复现**: 先用 v1.4 KB 重跑历史脚本, ChatGPT 9/9 逐字节一致, 其余平台差异都能解释 (`evidence/step_00_baseline.md`)。
+- **全量**: 原样合并的 809 段与 KB 全部一致; Claude 压缩文件各域变量数 / assumption 数 / Example 数都对得上; 抓到 5 处静默丢内容并修复 (`evidence/step_02_integrity.md`)。
+- **规则 A 抽检** (N=24, 独立 verifier): 23/24 CONFIRMED; GE6 (Gemini 04) 是第二轮全文修订的起点 (`evidence/step_06_audit.md`)。
 
 ## 4. 实测清单
 
 完整内容见 `.work/14_platforms_kb_refresh/TEST_PLAN.md`, 每题附期望答案、KB 出处和 v1.6 命中的文件名。
 
-1. **Q2 (主判据)**: PP Example 1 中第 1 天原药的 TMAX 和 CMAX。
-   - 期望 1.87 h、44.5 ug/L, PPRFTDTC 2001-02-01T08:00。来源 `domains/PP/examples.md` L5–20。
-   - v1.5 会答 0.65 h / 6.92 ng/mL。
-2. **Q1**: Findings 类中 --LLOQ 的类型和 Role (Num, Variable Qualifier)。--EXCLFL 的标签、类型、Role 和限制 (Exclude from Statistics, Char, Record Qualifier, Not in human clinical trials)。来源 `model/02_observation_classes.md` L259/L262。
-3. **Q3**: SDTM v2.0 为什么不给表编号 (每节最多 1 张表)? 版本历史移到了哪一节 (Section 7)? 来源 `model/01_concepts_and_terms.md` L48/L51。
-4. **Q4 (测 Gemini)**: PC/PP Method D 中 RELID 1 有几行。
-   - 期望 19 行 (12 + 7)。来源 `domains/PC/examples.md` L146。
-   - v1.5 的 Gemini 04 写的是相乘。
-
-Q1 和 Q3 是公开内容, 模型凭训练知识也可能答对。每题都应要求模型写出来源文件名或引用原表行。
+1. **Q2 (主判据)**: PP Example 1 第 1 天原药的 TMAX / CMAX。期望 1.87 h、44.5 ug/L, PPRFTDTC 2001-02-01T08:00 (`domains/PP/examples.md` L5–20)。v1.5 会答 0.65 h / 6.92 ng/mL。
+2. **Q1**: Findings 类 --LLOQ 与 --EXCLFL 的属性 (`model/02_observation_classes.md` L259/L262)。
+3. **Q3**: SDTM v2.0 为什么不给表编号、版本历史移到哪一节 (`model/01_concepts_and_terms.md` L48/L51)。
+4. **Q4 (测 Gemini)**: PC/PP Method D 中 RELID 1 的行数, 期望 19 行 (12 + 7, 相加) (`domains/PC/examples.md` L146)。第二轮修订后期望不变。
 
 ## 5. 需主人决定
 
-1. v1.6 是否发布, 何时打 tag 和建 Release。
-   - 网站提交 `77e4db99` 应与 v1.6 发布同时合入, 并在那时把下载链接切到 v1.6。
-   - 发布前要在干净的提交上重建 ZIP 和 `releases/v1.6/BUILD_MANIFEST.json` (现在的哈希是在未提交的工作区上生成的)。
-2. Gemini 04 是否做全文专项修订。以下错误都是 v1.5 就有的:
-   - 7 处 Core / 变量名错误 (AEBODSYS、RFXSTDTC、RFICDTC、RFPENDTC 的 Core 写成 Perm; AESOCD、AELAT、VSMETHOD 在 KB 中不存在);
-   - §1.24b 另有 3 处表述错误、1 处说过头;
-   - BE 写成了 "Bulk Events"。
-3. Claude Context 实测是否超限; 超限时是否删 13a/13c。
-4. ChatGPT 历史 validator V5 的内部预算有 3 个文件超出 (01/03/05)。这是脚本自设的预算, 不是平台上限; 是否调整预算。
-5. KB 补修删了 PP 的「Method label mapping」表 (PDF 里没有)。指令里仍保留这个映射, 示例在 PC §6.3.5.9.3。是否接受。
-6. 本机 Playwright 缺 chromium 1217, e2e 靠临时配置借用系统 Chrome。是否安装。
+1. v1.6 是否发布, 何时打 tag 和建 Release。网站提交 `77e4db99` 应与 v1.6 发布同时合入, 并在那时把下载链接切到 v1.6。ZIP 与 BUILD_MANIFEST 已在干净提交上重建 (§2), 发布时如无新改动可直接用。
+2. Claude Context 实测是否超限; 超限时是否删 13a/13c。
+
+(第一轮的另外 4 项已由协调方裁定, 见 §6。)
+
+## 6. 第二轮: 协调方裁定 (bot 受托代裁)
+
+> 下列 5 条由协调方依主人授权作出, 记为「bot 受托代裁」, 不是主人逐条裁定。同步写在 `PLAN.md` §6。
+
+| # | 裁定 | 结果 | 证据 |
+|---|---|---|---|
+| 1 | Gemini 04 全文专项修订, 独立 verifier (不同 subagent_type) 逐处复核, 失败按规则 B 归档 | **完成, 复核 PASS**: 206 处替换 + §8 重生; 复核 6 轮, 前 4 轮 FAIL 已归档 | `evidence/step_10_summary.md`, `evidence/step_10_g04_edits.md`, `evidence/step_10_audit{,_r2..r6}.md`, `failures/step_10_attempt_{1..4}.md` |
+| 2 | ChatGPT validator V5 不改包内容, 预算改为平台上限或标警告 | **完成**: 超过 2026-04 估算记 WARN, 超过平台上限 (单个文本文件 2M tokens) 才 FAIL; 9/9 rc=0 (01/03/05 为 WARN)。理由: 原预算是 2026-04 按当时文件估的内部数字, 不是平台限制 | `work/patch_scripts.py` 补丁 6, `evidence/step_11_v5.md` |
+| 3 | 接受 PP「Method label mapping」表被删除; 指令中的映射改为指向 PC §6.3.5.9.3 示例 | **完成**: ChatGPT / Claude / Gemini 三份指令的 4 行 A–D 对照改为「复述 PC §6.3.5.9.3 Examples 1-4 的 Method 标题, KB 无单独映射表」 | 三份指令; KNOWN_LIMITATIONS 三语 |
+| 4 | chromium 1217 (含 headless shell) 装到共享缓存, 删临时配置, 标准配置重跑 e2e | **完成**: 官方安装器解压两次卡死, 改用同一 zip `ditto` 解压 + `INSTALLATION_COMPLETE` 标记; ffmpeg 1011 一并装好; 标准 `playwright.config.ts` 未改 | `evidence/step_13_tests.md` §1 |
+| 5 | 在已提交的干净工作区重建四个 ZIP 和 BUILD_MANIFEST; 重跑 build / vitest / e2e; 同步 CHANGELOG 三语和 TEST_PLAN | **完成**: 见 §2、§7 | `evidence/step_13_tests.md` §2 |
+
+### 6.1 Gemini 04 修订清单
+
+- **完整清单** (每条: 原文 → 新文, 附 KB 出处): `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md` (#1-207; #76 为 §8 整节重生)。
+- **派单点名的 v1.5 遗留错误, 全部修掉**:
+
+| 原文 | 新文 | KB 出处 |
+|---|---|---|
+| AEBODSYS Core=Perm | Exp | `domains/AE/spec.md` §AEBODSYS |
+| RFXSTDTC / RFICDTC / RFPENDTC Core=Perm | Exp | `domains/DM/spec.md` 对应变量 |
+| AE Exp 列表含 AESOCD; Perm 列表含 AELAT | AE Exp 恰 16 个 (加 AEBODSYS / AESOCCD / AESTDTC / AEENDTC, 删 AESOCD); 删 AELAT | `domains/AE/spec.md` (KB 无 AESOCD / AELAT) |
+| VS Perm 列表含 VSMETHOD | 删除 | `domains/VS/spec.md` (无 VSMETHOD) |
+| §1.24b: RELID 唯一范围、方法选择依据、GRPID 反模式、"应择一"等 | RELID 在 USUBJID 内唯一; 按 GRPID vs SEQ 区分方法; 可混用但不重复引用; 补数据集级 RELREC | `domains/RELREC/spec.md:68`; `domains/PC/assumptions.md:25,35-36,107,109`; ch08 §8.1 |
+| BE (Bulk Events) | BE (Biospecimen Events), Events 类, SDTMIG-PGx; §1.25 重写 (MB/MS 为 Findings, MS↔MB 经 NHOID / LNKID / REFID 关联) | `domains/BE/spec.md:1-3`, `BE/assumptions.md`, `MS/assumptions.md` |
+
+- **全文同类错误 (按类别, 条目号见清单)**:
+  - Core: CO / QS / DV / EG / EX 表格, RELREC 最小字段集, SUPPQUAL (QORIG=Req, Req 7 个), LB / VS / PC / DM 的 Exp 列表, ACTARM / ACTARMCD = Exp 等。
+  - 变量 / 数据集名: FAREF → FAOBJ + RELREC, NEWLRESP → NEWLIND, PROGR → NEWLPROG, CMREAS → CMRSDISC, --MIDS → MIDS / RELMIDS / MIDSDTC,
+    拆分数据集名 QSHAMA → QS36 (≤4 字符), QNAM AERASHARE / STUDYGROUP 超 8 字符, --TESTCD 取值 (BASELINE TUMOR BURDEN、ORGCOLONY、EQ5-3M、SPEC_GRAV) 改为合规的 KB 代码。
+  - 域名全称: CM / DV / FA / PP / PC / TU / GF / EG / QS / RS / MI / OE。
+  - 计数: §1 条目数 32, AE Exp 16 个, TI 8 个变量, Events 7 个域。
+  - 规则: 记录级 RELREC 的 RELTYPE 为空; 单一 SUPPQUAL 合并数据集已废止; SUPP-- 的 USUBJID 为 Req; AEDECOD 必须有值;
+    多值 qualifier 填 "MULTIPLE"; 长文本 QNAM 后缀规则; ACTARMCD 必须取 TA 的 ARMCD, 未治 / 计划外治疗时 ARMNRS 的填法 (DM §4.a.ii-iv)。
+  - 指针: ch04 §8 → ch08; Study Day §4.4.3 → §4.4.4; Baseline → §4.5.9; Visit → §4.4.5; 拆分 → §4.1.7; EPOCH → §4.1.3.1; MIDS → §4.4.11 等。
+  - codelist 名称 (§3.1 共 11 处) 与 CT 取值: C66789 Not Done, C66726 Pharmaceutical Dosage Form, DSDECOD "SCREEN FAILURE" (NCOMPLT C66727), TSPARMCD TRT / STYPE / TTYPE 等。
+  - §8 域速查表: 原表称 63 域、实列 48 行, 含 KB 不存在的 SA; 现按 KB 重生 64 行 (63 spec 域 + DI)。
+
+### 6.2 复核结论
+
+| 轮 | 条目 | 复核方 | 结论 |
+|---|---|---|---|
+| 1 | #1-76 | oh-my-claudecode:verifier | 74 CORRECT / 2 PARTLY / 0 WRONG, 同类遗漏 22 → FAIL (归档 attempt 1) |
+| 2 | #77-140 | oh-my-claudecode:critic | 63 / 1 / 0, 遗漏 13 → FAIL (归档 attempt 2) |
+| 3 | #141-197 | 同一 critic 续审 | 56 / 1 / 0, 遗漏 1 → FAIL (归档 attempt 3) |
+| 4 | #198-201 | 同上 | 4 / 0 / 0, DM §4.a 专项遗漏 1 → FAIL (归档 attempt 4) |
+| 5 | #202 | 同上 | **PASS** (5 类 + DM §4.a 专项 0 遗漏); 通读规则性措辞另列 5 处口径外矛盾 |
+| 6 | #203-207 | 同上 | 5/5 CORRECT; 全部脚本重跑无新问题 |
+
+- 写作方与复核方分离 (规则 D): 写作方为本 worker 主会话, 复核方为 verifier / critic 子代理, 只读, 每轮先从 9b29d49c 复跑修订链并 `cmp` 一致再审。
+- 复核覆盖范围: 每轮逐条复核; 全文按 Core / 变量存在与命名 / 域名 / 计数 / 指针 5 类脚本扫描; §8 64 行程序全比对; DM §4.a 专项; 111 行规则性措辞人工核对。没有规则性措辞的叙述句没有逐句人工通读 (`evidence/step_10_audit_r5.md`)。KNOWN_LIMITATIONS 已写明 04 与 01-03 不一致时以知识库文件为准。
+
+## 7. 测试结果 (在 `beec7ea0` 上)
+
+| 项 | 命令 | 结果 |
+|---|---|---|
+| 网站构建 | `cd web && npm ci && npm run build` | rc=0, 49 页 (不变) |
+| 单元测试 | `cd web && npx vitest run` | 14 files, 65/65 passed |
+| e2e (标准配置, chromium 1217) | `cd web && CI=1 npx playwright test --reporter=line` | 31/31 passed |
+| 链接 | `python3 tools/check_links.py` | live docs 42 (= 基线) |
+| Gemini validator | `validate_gemini.py --stage all --uploads releases/v1.6/self_deploy/gemini/sdtm-pedia` | rc=0, 727,862 tokens |
+| ChatGPT validator | `validate_chatgpt_stage.py --stage all` (沙箱) | rc=0, 9/9 (V5 为 WARN) |
+| KB 未改 | `git diff --stat kb-2026.11.28 -- knowledge_base` | 空 |
+| 禁用域名 | 对 `releases/v1.6`、`web/src`、`.work/14_platforms_kb_refresh` 做 grep | 无命中 |
+
+详见 `evidence/step_13_tests.md`。

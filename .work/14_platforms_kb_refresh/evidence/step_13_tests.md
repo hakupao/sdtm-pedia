@@ -27,4 +27,22 @@ cd web && npx playwright install --dry-run chromium   # Install location 均指�
 
 ## 2. 重建后测试
 
-(见下方, 在 BUILD_MANIFEST 提交后补)
+- 干净工作区: 内容提交到 `b89d0a82` 后 `git status` 为空, 再运行 `bash tools/build_release.sh v1.6 --skip-jp` (rc=0);
+  `releases/v1.6/BUILD_MANIFEST.json` 记录 `git_commit: b89d0a82e7d1a0e2a293c3a19dcedaf0413f80b4`, 单独提交为 `beec7ea0`。
+- ZIP 内容核对: 解开四个 ZIP 共 91 个文件, 与已提交文件逐字节比对 91/91 一致。
+
+| ZIP (`web/dist-bundles/`, gitignored) | 字节 | sha256 |
+|---|---|---|
+| `chatgpt_bundle_v1.6.zip` | 1,590,919 | `1f6580859778ec3c34f5fb8f81929f4ccda999718e05acc7cb21474ca490acc9` |
+| `claude_bundle_v1.6.zip` | 830,933 | `3150d55e85c3f633b6e41b89de881d2188dfff5262c070421a07b180abe9a107` |
+| `gemini_bundle_v1.6.zip` | 578,599 | `8b63f8b0ab1f2f070a896ff7ec747aaf2dc71aef6702a551145bff4e38cf2e98` |
+| `notebooklm_bundle_v1.6.zip` | 1,679,732 | `6b298c01b67783948bcaf07a81c334576022417af5931af2d0c86717035139e9` |
+
+- 网站 (在 `beec7ea0` 上, `web/`):
+  - `npm ci` rc=0; `npm run build` rc=0, **49 page(s) built** (页数不变)
+  - `npx vitest run` → **14 files, 65/65 passed**
+  - `CI=1 npx playwright test --reporter=line` (标准配置, chromium 1217) → **31 passed (6.9s)**
+- `python3 tools/check_links.py` 末行 `live docs: 42` (= 基线)。
+- 禁用域名: 对 `releases/v1.6`、`web/src`、`.work/14_platforms_kb_refresh` 做 grep, 无命中。
+- `git diff --stat kb-2026.11.28 -- knowledge_base` 为空 (KB 未改)。
+- Gemini validator: `validate_gemini.py --stage all --uploads releases/v1.6/self_deploy/gemini/sdtm-pedia` rc=0, 合计 727,862 tokens (04 = 55,504)。
