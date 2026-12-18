@@ -46,6 +46,8 @@ Claude 的高频域清单 `D1_domain_list.md`、码表分层清单 `F1/G1/V6.1`;
 - **抽样**: N = 每平台 6 条, 共 24 条。种子固定 (`work/sample_audit.py --seed 20261218`) 从 v1.4→kb-2026.11.28 的 KB diff 块抽取; Claude 6 条中至少 3 条落在有损/抽取文件 (04/05/06/07), Gemini 6 条中 1 条为 04 手写文件的事实核对。
   每条由独立 verifier (`oh-my-claudecode:verifier`, 与写作方不同) 判定: 新文本在平台包中出现 (或被正确压缩), 旧文本不再出现。
 - 判定: 24/24 CONFIRMED 才算 PASS; 任一 FAIL 归档 `failures/step_06_attempt_N.md` 后修复重抽。
+- **执行偏差 (2026-12-18)**: 结果 23/24, 只有 GE6 (手写 04) PARTLY。没有整体重抽, 因为另外 23 条所在的脚本产物在抽检后没再改过。
+  GE6 修了 3 行后由独立 critic 复核; 04 中其余早期错误交主人。S6 终判记 PARTLY, 见 `failures/step_06_attempt_{1,2}.md`。
 
 ## 4. 平台上限 (沿用 13 阶段 2026-12-10 官方复核)
 

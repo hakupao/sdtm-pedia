@@ -29,5 +29,5 @@
 - NotebookLM `validate_bucket_coverage.py`: 所有 bucket 引用文件都存在; WARN 1 条 (03 号名称不含 SC, v1.4 起即有, 外观问题)。
 - NotebookLM `cluster_req_variables.py`: Req 变量覆盖 176/176 (见 regen 日志)。
 
-> 补记 (S6 后): Gemini 04 L997 来源指针修正 (见 `failures/step_06_attempt_1.md`), 04 从 53,187 增至 53,225 tokens (+38),
-> Gemini 合计约 731,419 tokens, 仍远低于上限。复跑: `$TMPDIR/sdtm14venv/bin/python -c "import tiktoken;…"` (cl100k_base 计数 04 文件)。
+> 补记 (S6 后): Gemini 04 三处修正 (L954 / L989 / L997, 见 `failures/step_06_attempt_{1,2}.md`)。
+> 04 从 53,187 增至 53,247 tokens (+60), Gemini 合计约 731,441 tokens, 仍远低于上限。复跑: `$TMPDIR/sdtm14venv/bin/python -c "import tiktoken;…"` (cl100k_base 计数 04 文件)。

@@ -23,5 +23,7 @@
   - `90823b70` 四包重生
   - `65a0a770` 文档
   - `77e4db99` 网站
-  - 另有一次收尾提交: Gemini 04 修正、CHANGELOG 与已知局限更新、证据、TEST_PLAN、RETRO、索引。
+  - `c7d80ced` Gemini 04 三处修正 + CHANGELOG / 已知局限
+  - `3d4d949d` 抽检、实测清单、RETRO、索引
+  - 随后一次小提交: 修正 TEST_PLAN Q4、体积单位、Rule B 追记, 并新增 REPORT.md
 - 需主人决定: 见 `RETROSPECTIVE.md` §4。

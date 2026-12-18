@@ -7,10 +7,10 @@
 
 | 平台 | 指令 (粘贴) | 上传文件 | 数量 / 大小 |
 |---|---|---|---|
-| ChatGPT Projects | `$R/chatgpt/system_prompt.md` → Project instructions | `$R/chatgpt/uploads/01…09_*.md` | 9 个 / 9.5 MB |
-| Claude Projects | `$R/claude/system_prompt.md` → Project instructions | `$R/claude/uploads/00…13c_*.md` | 19 个 / 4.8 MB (约 134 万 tokens) |
-| Gemini Skills | 无单独指令 (SKILL.md 即入口) | 把 `$R/gemini/sdtm-pedia/` 整个目录打成 zip 上传 (SKILL.md + 01–04) | 5 个 / 2.4 MB |
-| NotebookLM | `$R/notebooklm/instructions.md` → 笔记本自定义指令 | `$R/notebooklm/uploads/01…42_*.md` (不传 `MANIFEST.md`) | 42 个来源 / 9.6 MB |
+| ChatGPT Projects | `$R/chatgpt/system_prompt.md` → Project instructions | `$R/chatgpt/uploads/01…09_*.md` | 9 个 / 9.51 MiB |
+| Claude Projects | `$R/claude/system_prompt.md` → Project instructions | `$R/claude/uploads/00…13c_*.md` | 19 个 / 4.72 MiB (约 134 万 tokens) |
+| Gemini Skills | 无单独指令 (SKILL.md 即入口) | 把 `$R/gemini/sdtm-pedia/` 整个目录打成 zip 上传 (SKILL.md + 01–04) | 5 个 / 2.44 MiB |
+| NotebookLM | `$R/notebooklm/instructions.md` → 笔记本自定义指令 | `$R/notebooklm/uploads/01…42_*.md` (不传 `MANIFEST.md`) | 42 个来源 / 9.56 MiB (含 MANIFEST) |
 
 各平台的上传步骤详见同目录 `tutorial.zh.md`。
 
@@ -19,8 +19,14 @@ Claude Projects 需要特别确认: 上传后项目知识用量不能超过上�
 
 ## 2. 实测问题 (覆盖 194 处补修)
 
-选题规则: 期望答案的原文在 v1.6 四个包里都能找到 (grep 命中), 在 v1.5 四个包里都找不到。
-用旧包会答出不同结果或答不出, 所以这几题能区分新旧包。复跑命令见 §3。
+选题规则:
+- 期望答案的原文在 v1.6 四个包里都能找到 (grep 命中)。
+- Q1–Q3 的原文在 v1.5 四个包里都找不到; Q4 只对 Gemini 区分新旧, 见该题说明。
+- 复跑命令见 §3。
+
+**Q2 是主判据**: 新旧包给出的数值不同 (v1.5 为 0.65 h / 6.92 ng/mL, v1.6 为 1.87 h / 44.5 ug/L)。
+Q1、Q3 是公开的 SDTM v2.0 内容, 模型凭训练知识也可能答对, 所以答对不能证明用的是新包。
+每题都请模型**写出来源文件名或引用原表行**, 以此判断答案是否来自上传文件。
 
 ### Q1 — Findings 类的 --LLOQ / --EXCLFL (SDTM v2.0 §3.1.3)
 
@@ -70,9 +76,9 @@ Claude Projects 需要特别确认: 上传后项目知识用量不能超过上�
 - **问**: SDTMIG PC/PP Example 1 用 Method D (PCSEQ + PPSEQ, 一对一) 建 RELREC 时, RELID "1" 共有多少行? 是怎么算出来的?
 - **期望**: 19 行, 即 12 条 PC 记录 (PCSEQ 1–12) 加 7 条 PP 记录 (PPSEQ 1–7)。是相加, 不是相乘。
 - **出处**: `knowledge_base/domains/PC/examples.md` L144–L168 (Method D; L146 "Rows 1-19")
-- **用途**: 这题不区分新旧包 (v1.5 也有原文)。它专门用来测 Gemini:
-  - Gemini 手写的 `04_business_scenarios_and_cross_domain.md` L989 写的是「行数 = 浓度数 × 参数数」, 这是 v1.5 就有的错误, 待主人决定改不改。
-  - 如果 Gemini 答成相乘, 说明手写 04 的错误压过了原文, 支持修正 04。
+- **用途**: 对 ChatGPT、Claude、Notebook 不区分新旧包 (v1.5 也有原文)。它主要用来测 Gemini:
+  - v1.5 的 Gemini 手写 04 写的是「行数 = 浓度数 × 参数数」(错误)。v1.6 已改成「浓度数 + 参数数, 12 + 7 = 19」(commit c7d80ced)。
+  - 所以 Gemini 答成相乘, 说明用的是旧包, 或者手写说明压过了原文; 答 19 (相加) 才符合 v1.6。
 
 ## 3. 复跑核对命令 (仓库根)
 

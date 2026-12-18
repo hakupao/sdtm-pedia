@@ -1,6 +1,7 @@
 # 14 四平台包按 kb-2026.11.28 重生 (v1.6 候选) — RETROSPECTIVE
 
 > 状态: **已完成 (待协调方在平台网页实测)** (2026-12-18)
+> 体积单位: MB = 10^6 字节; 网站按 MiB 显示 (4.7 / 9.5 / 2.4 / 9.6)。
 > 分支 `hakupao/regen-platform-bundles-kb`, 只做了本地提交。
 > 没有 push, 没有打 tag, 没有建 Release, 没有部署。`knowledge_base/` 和 kb-* 标签都没动。
 
@@ -8,10 +9,10 @@
 
 | 平台 | 上传文件 | 大小 | 与 v1.5 相比改动 | 上限 |
 |---|---|---|---|---|
-| Claude Projects | 19 | 4.8 MB, 约 134 万 tokens (+3.4%) | 8/19 | Context 能否装下需网页实测; 备选方案: 删 13a/13c |
-| ChatGPT Projects | 9 | 9.5 MB, 单文件最大约 105 万 tokens | 6/9 | ≤25 文件, 单文件 ≤2M tokens: 通过 |
-| Gemini Skills | 5 (SKILL.md + 01–04) | 2.4 MB, 约 73 万 tokens | 4/5 | ≤100 文件: 通过 |
-| Gemini Notebook | 42 + MANIFEST | 9.6 MB, 单来源最大 30.2 万词 | 33/42 | ≤50 来源, ≤50 万词/来源: 通过 |
+| Claude Projects | 19 | 4.95 MB (4.72 MiB), 约 134 万 tokens (+3.4%) | 8/19 | Context 能否装下需网页实测; 备选方案: 删 13a/13c |
+| ChatGPT Projects | 9 | 9.97 MB (9.51 MiB), 单文件最大约 105 万 tokens | 6/9 | ≤25 文件, 单文件 ≤2M tokens: 通过 |
+| Gemini Skills | 5 (SKILL.md + 01–04) | 2.55 MB (2.44 MiB), 约 73 万 tokens | 5/5 (SKILL.md 加 01–04) | ≤100 文件: 通过 |
+| Gemini Notebook | 42 + MANIFEST | 10.03 MB (9.56 MiB), 单来源最大 30.2 万词 | 33/42 | ≤50 来源, ≤50 万词/来源: 通过 |
 
 核对结果:
 - 原样合并的 809 段: 与 KB 逐段比对, 全部一致。
@@ -33,7 +34,7 @@
   - 只跑历史 validator 的话, 这 5 处一处都抓不到。
 - **实测问题先用 grep 证明能区分新旧包**:
   - `find_test_lines.py` 只挑「v1.6 四个包都有、v1.5 四个包都没有」的原文行。
-  - 这样实测答对就说明新包生效, 而不只是模型本来就会答。
+  - 但公开内容 (如 Q1/Q3) 模型凭训练知识也可能答对。真正能区分新旧包的是数值不同的题 (Q2), 并且要让模型写出来源。
 
 ## 3. 必须补上的缺口
 
@@ -64,7 +65,9 @@
 
 ### 需主人决定
 
-1. v1.6 是否发布, 何时打 tag 和建 Release。网站提交 77e4db99 应在 v1.6 发布时一起合入, 同时把下载链接切到 v1.6。
+1. v1.6 是否发布, 何时打 tag 和建 Release。
+   - 网站提交 77e4db99 应在 v1.6 发布时一起合入, 同时把下载链接切到 v1.6。
+   - 发布前要在干净的提交上重建 ZIP 和 `releases/v1.6/BUILD_MANIFEST.json` (现在的哈希是在未提交的工作区上生成的), 做法同 13 阶段。
 2. Gemini 04 是否做全文专项修订。范围包括:
    - step_03 的 7 处 Core / 变量名问题;
    - `failures/step_06_attempt_2.md` 列的 4 处;
