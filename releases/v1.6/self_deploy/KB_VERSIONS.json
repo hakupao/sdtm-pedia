@@ -1,5 +1,5 @@
 {
-  "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
+  "note": "Knowledge base version per bundle (v1.6). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
   "claude": {
     "deployment": "Claude Projects (classic)",
     "kb": "kb-2026.11.28 (2026-11-28)"
@@ -20,7 +20,7 @@
     "claude_skill": {
       "deployment": "Claude Skills (sdtm-pedia)",
       "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)",
-      "reason": "Not a release asset (v1.5, v1.6 candidate): claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
+      "reason": "Not a release asset (v1.5, v1.6): claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
     }
   }
 }
