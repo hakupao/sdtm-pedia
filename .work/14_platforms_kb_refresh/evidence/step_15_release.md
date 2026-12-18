@@ -68,3 +68,10 @@ gemini / notebooklm 两个 ZIP 哈希与第三轮相同 (内容与 mtime 未变)
 - 需改 1 处: PLATFORM_COMPARISON 三语写「v1.6 包尚未在各平台实测」→ 改为 2026-12-18 四平台各 4 题 16/16。顶层文档, 不在 ZIP 内; tag v1.6 中的该文件仍为旧句。
 - 同时: docs/REFERENCE{,_CN}.md 由 v1.5 改指 v1.6; CLAUDE.md 冻结线一节、AGENT_GUIDE、PLAN 标题与分支行更新。
 - 进入 ZIP 的平台目录 (self_deploy/<平台>/) 无「候选」类残留。
+
+## 7. Pages 监听路径 (watch paths) 不含 releases/v1.6
+
+- `f56689b6` (只改 releases/v1.6 与文档) push 后没有 Cloudflare Pages check-run, 线上平台对比页仍是旧句。站点从 v1.6 起读 `releases/v1.6/`, 但 Pages 的 Build watch paths 只在 `web/**` 等路径变化时构建 (设置见 `docs/superpowers/plans/2026-04-27-sdtm-release-website.md` L2853)。
+- 处理: `32a3a9a9` 改 web/ 两处注释 (v1.5 → v1.6 现行) 触发构建; check-run success; `curl -s https://sdtm.bojiangz.com/zh/guide/platform-comparison/` 已显示「v1.6 包于 2026-12-18 在四个平台各测 4 题（16/16 全对）」, 三语平台页仍各 4 个 v1.6 链接。
+- 待主人: 在 Cloudflare Pages 设置里把 `releases/v1.6/**` 加进 Build watch paths (本会话 Cloudflare 未授权, 改不了)。
+- 整页截图已核: 平台卡片均显示「知识库 2026-11-28 版 (kb-2026.11.28)」, 提示条写 v1.6 (2026-12-18 发布), 下载区 4 个 v1.6 文件。
