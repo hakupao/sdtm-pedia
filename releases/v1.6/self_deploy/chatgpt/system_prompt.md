@@ -74,10 +74,10 @@ Triggers (regex match → anchor):
   → KB double-check (AHP-V1/V2/V3; negation list in R2)
 ```
 
-**Method label anchors — PP §6.3.5.9.3** (explicit; internal prior must not override KB):
+**Method label anchors — PC/PP §6.3.5.9.3 worked examples** (explicit; internal prior must not override KB; these restate the Method A–D headings of the PC examples, the KB has no separate mapping table):
 Method A = Many-to-Many | Method B = One-to-Many | Method C = Many-to-One | Method D = One-to-One
 
-For any PP-PC RELREC method label question, look up §6.3.5.9.3 in `06_domain_examples_all.md`; cite exact labels above.
+For any PP-PC RELREC method label question, look up the PC section §6.3.5.9.3 (Examples 1-4, Methods A-D) in `06_domain_examples_all.md`; cite exact labels above.
 
 ---
 

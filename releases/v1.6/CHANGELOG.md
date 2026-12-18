@@ -18,7 +18,7 @@ title: "Changelog"
 | --- | --- | --- | --- |
 | Claude Projects | 2026-05-22 | `kb-2026.11.28` | 8 of 19 |
 | ChatGPT Projects | 2026-05-22 | `kb-2026.11.28` | 6 of 9 |
-| Gemini Skills | 2026-05-20 | `kb-2026.11.28` (files 01–03); file 04 is hand-written, 3 lines corrected | 4 of 4 reference files |
+| Gemini Skills | 2026-05-20 | `kb-2026.11.28` (files 01–03); file 04 is hand-written, fully revised against the knowledge base | 4 of 4 reference files |
 | Gemini Notebook | 2026-05-22 | `kb-2026.11.28` | 33 of 42 sources |
 
 The bundles now include the 194 knowledge base files revised since v1.4. Controlled terminology files are unchanged, so the terminology files in each bundle are the same as in v1.5. Deployment methods, file names and file counts are unchanged.
@@ -29,13 +29,16 @@ The bundles now include the 194 knowledge base files revised since v1.4. Control
 - Five script issues that would have dropped content without an error on the current knowledge base were fixed: the variable index headings are now in English; the Claude spec table would have dropped its Notes column; MB examples (and PC, RELREC and RS examples) were not recognized in the Claude example files; the CT count in the Claude variable index was fixed at 135 (now 147).
 - As a result, the Claude example files now contain the RELREC and RS example tables, which were missing in v1.5, and the MB and PC (§6.3.5.9.3, Methods A–D) examples now carry their example headings.
 - Claude instructions: file descriptions corrected (19 files of about 1.34 million tokens; chapters in full) and the source of the Method A–D mapping now points to the PC examples. Gemini skill instructions: token counts and the same source pointer updated.
-- The "Method label mapping" table that the knowledge base had added to the PP examples was removed in the knowledge base repair (it is not in the PDF), so it is no longer in the bundles; the instructions keep the mapping.
+- The "Method label mapping" table that the knowledge base had added to the PP examples was removed in the knowledge base repair (it is not in the PDF), so it is no longer in the bundles. The ChatGPT, Claude and Gemini instructions keep a four-line Method A–D summary, which now restates the method headings of the PC worked examples (§6.3.5.9.3) instead of citing the removed table.
+- Gemini file 04 (hand-written business scenarios) was revised in full against the knowledge base: the domain quick-reference table (§8) was regenerated from the domain specifications (64 rows), and 206 further statements were corrected, including Core designations, variable and dataset names that do not exist or break naming rules, domain names, counts, RELREC and SUPP-- rules, source pointers and codelist names. Every correction is listed with its knowledge base source in `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md`. The Gemini skill instructions now give the file's current size (55,504 tokens) and two corrected section pointers.
 - Guides, README, Platform Selection and Known Limitations updated for the new knowledge base version and sizes.
 
 ### Verification
 
 - Every merged segment taken verbatim from the knowledge base (809 segments in the ChatGPT, Gemini, Gemini Notebook and Claude files) was compared with `kb-2026.11.28`: all identical. Per-domain counts of variables, assumptions and examples in the condensed Claude files match the knowledge base.
-- Sample check (Rule A): 24 revised passages, 6 per platform, checked by an independent reviewer against the knowledge base. All 23 passages in the script-generated files match. In the hand-written Gemini file 04, three statements in the PC–PP RELREC section were corrected (a source pointer, the Method D row count, and the methods that use PPGRPID); other known errors in that file that date from earlier releases are not fixed in this version. See `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`.
+- Sample check (Rule A): 24 revised passages, 6 per platform, checked by an independent reviewer against the knowledge base. All 23 passages in the script-generated files match. See `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`.
+- Gemini file 04: each round of corrections was checked line by line by an independent reviewer against the knowledge base, together with a fresh scan of the whole file for the same kinds of error, until no errors or omissions remained. See `.work/14_platforms_kb_refresh/evidence/step_10_audit*.md`.
+- Tooling only (no bundle change): the 2026-04 per-file token budgets in the ChatGPT validator are now warnings; only the platform limit (2 million tokens per text file) fails the check.
 - The v1.6 bundles have not yet been deployed and tested on the platforms.
 
 ---

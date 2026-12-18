@@ -26,21 +26,21 @@ Core capabilities:
 **Decision 2026-04-21**: Drop terminology inline; use freed 1M context capacity for complete business scenario coverage.
 
 - **Dropped**: `04_terminology_core.md` (299K tokens, 5 high-frequency codelist full tables)
-- **Gained**: `04_business_scenarios_and_cross_domain.md` (~30K tokens, 26 business scenarios + FAQ + cross-domain rules)
+- **Gained**: `04_business_scenarios_and_cross_domain.md` (~30K tokens at the time, ~56K in v1.6; 26 business scenarios + FAQ + cross-domain rules)
 - **Term lookup path**: All Term/Synonym/Submission Values → NCI EVS Browser (https://evsexplore.semantics.cancer.gov/evsexplore/). This skill does not inline any Term values.
 
 ---
 
 ## Knowledge Base Composition (C-Strategy, 4 reference files)
 
-4 merged reference files are bundled with this skill, total ~703K tokens. Before answering, consult the reference file(s) named in the routing table below; do not answer from memory when a reference file covers the topic.
+4 merged reference files are bundled with this skill, total ~728K tokens. Before answering, consult the reference file(s) named in the routing table below; do not answer from memory when a reference file covers the topic.
 
 | # | File | Tokens | Position | Content |
 |---|------|-------:|---------|---------|
-| 01 | `01_navigation_and_quick_reference.md` | 145,650 | Head | chapters (ch01-10) + model (01-06) + ROUTING + INDEX + VARIABLE_INDEX |
-| 02 | `02_domains_spec_and_assumptions.md` | 274,797 | Front-mid | 63 domain specs + 64 domain assumptions (incl. DI SDTMIG-MD), interleaved |
-| 03 | `03_domains_examples.md` | 251,653 | Mid | 63 domain examples (instance data) |
-| 04 | `04_business_scenarios_and_cross_domain.md` | 30,488 | Tail | 26 scenarios + pitfall + CT Code index + FAQ + cross-domain rules |
+| 01 | `01_navigation_and_quick_reference.md` | 145,735 | Head | chapters (ch01-10) + model (01-06) + ROUTING + INDEX + VARIABLE_INDEX |
+| 02 | `02_domains_spec_and_assumptions.md` | 274,888 | Front-mid | 63 domain specs + 64 domain assumptions (incl. DI SDTMIG-MD), interleaved |
+| 03 | `03_domains_examples.md` | 251,735 | Mid | 63 domain examples (instance data) |
+| 04 | `04_business_scenarios_and_cross_domain.md` | 55,504 | Tail | 26 scenarios + pitfall + CT Code index + FAQ + cross-domain rules |
 
 Position semantics: navigation first (01), business rules + spec co-visible (02), examples separate (03), business ammo at tail for recency (04).
 
@@ -210,18 +210,18 @@ GF execution rules:
 | Query type | Primary file | Secondary | CO-5 check |
 |---|---|---|---|
 | Variable definition (e.g., "AE.AESER Core?") | 02 target domain spec | 01 VARIABLE_INDEX (reverse lookup) | R2 double-check if var not found |
-| Rule / Chapter (e.g., "§4.4.3 Study Day") | 01 chapters section | — | — |
+| Rule / Chapter (e.g., "§4.4.4 Study Day") | 01 chapters section | — | — |
 | Business scenario / EDC→SDTM mapping | 04 §1 scenario table | 02 spec (Core verify) + 03 examples | R5 if study-level aggregate premise |
-| Cross-domain / discriminate (RELREC vs SUPP--) | 04 §4 cross-domain rules + §1.10 RELREC | 01 ch04 §8 | RELREC scope = subject-level record links only |
+| Cross-domain / discriminate (RELREC vs SUPP--) | 04 §4 cross-domain rules + §1.10 RELREC | 01 ch08 | RELREC scope = subject-level record links only |
 | Full-domain scan (e.g., "which domains use EPOCH?") | Scan 02 all 63 domains | 01 VARIABLE_INDEX | — |
 | CT query | 04 §3.1 index | NCI EVS (Term values) | R2: zero-fabrication |
 | Deprecated concept (e.g., "PF domain") | — | — | R2 AHP-V3: identify + migration path |
 
 ---
 
-## Method label anchors — PP §6.3.5.9.3 (explicit; internal prior must not override KB)
+## Method label anchors — PC/PP §6.3.5.9.3 worked examples (explicit; internal prior must not override KB)
 
-For PP-PC RELREC method label questions, use these four canonical mappings from SDTMIG v3.4 §6.3.5.9.3 (KB-grounded; do not infer from cardinality alone):
+For PP-PC RELREC method label questions, use these four mappings. They restate the Method A–D headings of the PC worked examples in SDTMIG v3.4 §6.3.5.9.3 (KB `domains/PC/examples.md`, Examples 1-4); the knowledge base has no separate mapping table. Do not infer the method from cardinality alone:
 
 | Method | Cardinality | PC-side IDVAR | PP-side IDVAR |
 |--------|-------------|---------------|---------------|

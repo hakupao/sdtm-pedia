@@ -27,7 +27,7 @@ SDTM Pedia offers four deployment options. They differ mainly in plan requiremen
 | Gemini Skills | Signed-in personal Google account, aged 18 or over; free and paid plans not distinguished | Web app only, by email (Viewer / Editor) | 2026-11-28 | Gems replaced by skills; not regression-tested since v1.4 |
 | Gemini Notebook | Free (50 sources); paid plans raise limits | By email (up to 50 people on personal accounts) or public link (Google sign-in required) | 2026-11-28 | Answers only from uploaded sources; says so when a question is out of scope |
 
-All four bundles were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`); the Gemini business scenario file is hand-written and carried over from v1.5 with three corrections (see Known Limitations).
+All four bundles were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`); the hand-written Gemini business scenario file was revised in full against the knowledge base (see Known Limitations).
 
 ## How To Choose
 

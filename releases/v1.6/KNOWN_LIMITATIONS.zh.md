@@ -13,8 +13,8 @@ release: v1.6
 ## v1.6 知识库更新 (2026-12-18，候选版)
 
 - **知识库已更新**：四个平台的包均按 2026-11-28 版知识库（`kb-2026.11.28`）重新生成，已包含 v1.4 之后修订的 194 个文件。文件数与 v1.5 相同（Claude 19、ChatGPT 9、Gemini 5、Gemini Notebook 42）。
-- **Gemini 业务场景文件**：`04_business_scenarios_and_cross_domain.md` 为人工编写，不能由知识库自动生成，沿用 v1.5。PC–PP RELREC 一节修正了 3 处：1 处因本次补修而失效的来源指针、Method D 行数算法、使用 PPGRPID 的方法。尚未修正的早期错误有：7 处变量属性错误（4 个变量的 Core 写为 Perm，知识库为 Exp；3 个变量名在知识库中不存在）；PC–PP RELREC 一节另有 3 处表述错误（RELID 的唯一范围、1 条反模式、选择方法的依据）；BE 写成了 "Bulk Events"，应为 Biospecimen Events。
-- **PP/PC 关联方法对照表**：补修时删除了知识库自行添加的「Method label mapping」表（PDF 中没有该表），四个包中也随之不再包含。Method A–D 的完整示例仍在 PC 示例（§6.3.5.9.3）中，ChatGPT、Claude 和 Gemini 的指令中仍保留该对照。
+- **Gemini 业务场景文件**：`04_business_scenarios_and_cross_domain.md` 为人工编写，不能由知识库自动生成。v1.6 已对照知识库全文修订（重新生成域速查表，修正 206 处表述，清单见 `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md`），并由独立审阅者复核到没有错误为止。它仍是为回答业务问题写的摘要：与知识库文件（01–03）不一致时，以知识库文件为准。
+- **PP/PC 关联方法对照表**：补修时删除了知识库自行添加的「Method label mapping」表（PDF 中没有该表），四个包中也随之不再包含。Method A–D 的完整示例仍在 PC 示例（§6.3.5.9.3）中，ChatGPT、Claude 和 Gemini 的指令保留了 Method A–D 的四行对照，现改为复述 PC 示例（§6.3.5.9.3）中各方法的标题，不再引用已删除的表。
 - **未实测**：v1.6 包尚未在各平台部署验证。Claude 包合计约 134 万 tokens，比 v1.5 增加约 3.4%，需在 Claude Projects 中确认能否全部装入。
 
 ## v1.5 平台变更说明 (2026-12-10)

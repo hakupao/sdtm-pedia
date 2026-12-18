@@ -103,9 +103,9 @@ Start with 00_routing.md; if ambiguous, use index (01/04) to locate, then jump t
 
 ---
 
-## Method label anchors — PP §6.3.5.9.3 (explicit; internal prior must not override KB)
+## Method label anchors — PC/PP §6.3.5.9.3 worked examples (explicit; internal prior must not override KB)
 
-For PP-PC RELREC method label questions, use these four canonical mappings from SDTMIG v3.4 §6.3.5.9.3 (KB-grounded; do not infer from cardinality alone):
+For PP-PC RELREC method label questions, use these four mappings. They restate the Method A–D headings of the PC worked examples in SDTMIG v3.4 §6.3.5.9.3 (KB `domains/PC/examples.md`, Examples 1-4); the knowledge base has no separate mapping table. Do not infer the method from cardinality alone:
 
 | Method | Cardinality | PC-side IDVAR | PP-side IDVAR |
 |--------|-------------|---------------|---------------|
