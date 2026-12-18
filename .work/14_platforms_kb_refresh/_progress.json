@@ -3,15 +3,76 @@
   "tier": 2,
   "branch": "hakupao/regen-platform-bundles-kb",
   "started": "2026-12-18",
-  "status": "in_progress",
-  "current_step": 5,
+  "status": "done_pending_live_test",
+  "current_step": 8,
   "completed": [
-    {"step": 0, "name": "orientation + sandbox + v1.4 baseline reproduction", "status": "PASS", "evidence": "evidence/step_00_baseline.md"},
-    {"step": 1, "name": "regen four platforms on kb-2026.11.28", "status": "PASS", "note": "patch_scripts.py 5 patches"},
-    {"step": 2, "name": "integrity (silent-drop guard)", "status": "PASS", "evidence": "evidence/step_02_integrity.md", "result": "verbatim segments 809/809 EXACT; 5 silent drops found and patched"},
-    {"step": 3, "name": "Gemini 04 hand-written check", "status": "PASS", "evidence": "evidence/step_03_gemini04.md", "result": "0 new mismatches; 7 pre-existing -> owner"},
-    {"step": 4, "name": "assemble releases/v1.6 + limits + validators", "status": "PASS", "evidence": "evidence/step_04_limits.md"}
+    {
+      "step": 0,
+      "name": "orientation + sandbox + v1.4 baseline reproduction",
+      "status": "PASS",
+      "evidence": "evidence/step_00_baseline.md"
+    },
+    {
+      "step": 1,
+      "name": "regen four platforms on kb-2026.11.28",
+      "status": "PASS",
+      "note": "patch_scripts.py 5 patches"
+    },
+    {
+      "step": 2,
+      "name": "integrity (silent-drop guard)",
+      "status": "PASS",
+      "evidence": "evidence/step_02_integrity.md",
+      "result": "verbatim segments 809/809 EXACT; 5 silent drops found and patched"
+    },
+    {
+      "step": 3,
+      "name": "Gemini 04 hand-written check",
+      "status": "PASS",
+      "evidence": "evidence/step_03_gemini04.md",
+      "result": "0 new mismatches; 7 pre-existing -> owner"
+    },
+    {
+      "step": 4,
+      "name": "assemble releases/v1.6 + limits + validators",
+      "status": "PASS",
+      "evidence": "evidence/step_04_limits.md"
+    },
+    {
+      "step": 5,
+      "name": "docs (KB_VERSIONS/CHANGELOG/tutorials/instructions pointers)",
+      "status": "PASS",
+      "commit": "65a0a770"
+    },
+    {
+      "step": 6,
+      "name": "Rule A audit (independent verifier, N=24)",
+      "status": "PARTLY",
+      "evidence": "evidence/step_06_audit.md",
+      "result": "23/24 CONFIRMED; GE6 (hand-written Gemini 04): 3 lines fixed + re-verified CORRECT; further v1.5-era errors in 04 -> owner",
+      "failures": [
+        "failures/step_06_attempt_1.md",
+        "failures/step_06_attempt_2.md"
+      ]
+    },
+    {
+      "step": 7,
+      "name": "bundles + site v1.6 + tests",
+      "status": "PASS",
+      "evidence": "evidence/step_07_tests.md",
+      "commit": "77e4db99",
+      "result": "build 49 pages; vitest 65/65; e2e 31/31 (system Chrome)"
+    },
+    {
+      "step": 8,
+      "name": "test plan + retro + index",
+      "status": "PASS",
+      "evidence": "TEST_PLAN.md, RETROSPECTIVE.md"
+    }
   ],
-  "pending": ["S5 docs", "S6 Rule A audit (verifier)", "S7 bundles + site + tests", "S8 test plan + retro + commit"],
+  "pending": [
+    "coordinator live tests on 4 platforms (TEST_PLAN.md)",
+    "owner decisions (see RETROSPECTIVE.md §4)"
+  ],
   "recovery_hint": "export PY=$TMPDIR/sdtm14venv/bin/python (uv venv + tiktoken); W=.work/14_platforms_kb_refresh/work; bash $W/sandbox.sh kb-2026.11.28 $TMPDIR/sdtm14/new && bash $W/regen.sh $TMPDIR/sdtm14/new && bash $W/assemble_v16.sh $TMPDIR/sdtm14/new (v1.4 基线同法, ref=v1.4)"
 }

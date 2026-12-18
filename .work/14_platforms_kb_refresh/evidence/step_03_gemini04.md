@@ -40,3 +40,6 @@ C117711 出现在第 1519-1525 行, 是「KB 未收录时如何回答」的反�
 - 早已存在的不符 (v1.4 KB 时就不符, 与补修无关) 7 处: AEBODSYS / RFXSTDTC / RFICDTC / RFPENDTC 的 Core 写成 Perm (KB 为 Exp); AESOCD (应为 AESOCCD)、AELAT、VSMETHOD 在 KB 中不存在。
   本任务不改手写文件, 列入「需主人决定」(建议按 KB 改这 7 处)。
 - 机械核对只覆盖 Core 与 C-code; 其余叙述性内容由规则 A 抽检 (step_06) 抽 1 条人工核对。
+
+> 补注 (S6): 本步只机械核对 Core= 和 C-code, 没覆盖来源指针。S6 抽检 GE6 发现 L997 指向已删的 PP Method 节,
+> 这是本次刷新引入的, 已修 (见 `failures/step_06_attempt_1.md`)。所以「补修引起的新不符 0 条」只对 Core / C-code 成立。

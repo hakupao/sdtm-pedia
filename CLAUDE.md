@@ -66,6 +66,7 @@ Full chain definitions are in `.work/MANIFEST.md`.
 | 新旧路径对照 (2026-11-25 重组) | `docs/PATH_MAP.md` |
 | 已收口工作线 (只读) | `archive/` (deep_verification / ai_platforms / jp_delivery / legacy) |
 | 多平台部署 v1.5 刷新 (2026-12 解冻) | `.work/13_platforms_refresh/{PLAN,OWNER_CHECKLIST}.md` |
+| 四包按新 KB 重生 (v1.6 候选; 复跑 work/regen.sh) | `.work/14_platforms_kb_refresh/{PLAN,TEST_PLAN}.md` |
 | 06 深审入口 + 终态数字 | `archive/deep_verification/{PLAN,RETROSPECTIVE}.md` |
 | Tier B 补修入口 + 复盘 | `.work/10_tier_b_repair/{PLAN,RETROSPECTIVE,HANDOFF}.md` |
 | PDF 笔误登记 (KB≠PDF 先查) | `.work/10_tier_b_repair/work/t2_pdf_typo_registry.jsonl` |

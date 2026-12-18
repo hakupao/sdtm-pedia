@@ -1,6 +1,6 @@
 # 14 四平台包按当前 KB 重生 (v1.6 候选) — PLAN
 
-> 状态: 进行中 (2026-12-18)
+> 状态: **已完成 (待协调方实测)** (2026-12-18)
 > Tier: 2 (约 9 step, 1 天内)
 > 分支: `hakupao/regen-platform-bundles-kb` (只本地提交; 不 push / 不打 tag / 不建 Release / 不部署; 不改 `knowledge_base/` 与 kb-* 标签)
 > 依据: 协调方派单 2026-12-18; 13 阶段后续项「按当前 KB 重生四平台包」(`.work/13_platforms_refresh/RETROSPECTIVE.md`)
@@ -15,7 +15,7 @@
 ## 1. 方法: 沙箱重跑历史脚本
 
 `work/sandbox.sh <ref> <dir>`: 把 `<ref>` 的 `knowledge_base/` 和 `archive/ai_platforms/*/` 下的历史脚本按原目录层级放进仓库外的临时目录, 脚本内容不改。
-`work/regen.sh <dir>`: 在沙箱内按 v1.4 的参数跑全部脚本。唯一补丁: Claude `compress_assumptions.py` 的 DOMAINS 加 `DI` (v1.4 的 06 是在脚本产物上手工补的 DI 段, 补丁位置与 v1.4 一致)。
+`work/regen.sh <dir>`: 在沙箱内按 v1.4 的参数跑全部脚本。补丁只打在沙箱副本上, 由 `work/patch_scripts.py` 先断言原文再替换, 共 5 类 (DI 段; VARIABLE_INDEX 中英骨架兼容; Notes 列阈值 66000→70000; H3 Example 回退; CT 计数改实数), 理由见 `RETROSPECTIVE.md`。
 
 **先证可复现 (S0 已做)**: 用 v1.4 标签的 KB 重跑, 与 `releases/v1.4/` 比对 (`evidence/step_00_baseline.md`):
 ChatGPT 9/9 字节一致; NotebookLM 41/42 一致 (42 号仅 chars 计数差 9, 见证据); Gemini 01-03 仅生成时间与 v1.4 追加的 PP 表差异; Claude 18 个脚本产物仅首行生成注释不同, 00 = `ROUTING.md` 原样。
@@ -43,7 +43,7 @@ Claude 的高频域清单 `D1_domain_list.md`、码表分层清单 `F1/G1/V6.1`;
 合并 (含 Claude 有损压缩 04/06/07/12/13) 属高压缩/改写步骤。
 
 - **全量 (非抽样)**: 原样合并的文件 (ChatGPT 9、Gemini 01-03、NotebookLM 01-41 的 KB 段、Claude 00/02/03/05/09/10 的 KB 段), 每个 `<!-- source: -->` 段与 `kb-2026.11.28` 的对应文件比对; 结果进 `evidence/step_02_integrity.md`。
-- **抽样**: N = 每平台 6 条, 共 24 条。种子固定 (`work/sample_audit.py --seed 20261218`) 从 v1.4→kb-2026.11.28 的 KB diff 块抽取; Claude 6 条中至少 3 条落在有损压缩文件 (04/06/07), Gemini 6 条中 1 条为 04 手写文件的事实核对。
+- **抽样**: N = 每平台 6 条, 共 24 条。种子固定 (`work/sample_audit.py --seed 20261218`) 从 v1.4→kb-2026.11.28 的 KB diff 块抽取; Claude 6 条中至少 3 条落在有损/抽取文件 (04/05/06/07), Gemini 6 条中 1 条为 04 手写文件的事实核对。
   每条由独立 verifier (`oh-my-claudecode:verifier`, 与写作方不同) 判定: 新文本在平台包中出现 (或被正确压缩), 旧文本不再出现。
 - 判定: 24/24 CONFIRMED 才算 PASS; 任一 FAIL 归档 `failures/step_06_attempt_N.md` 后修复重抽。
 
