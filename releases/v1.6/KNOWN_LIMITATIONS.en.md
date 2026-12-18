@@ -10,7 +10,7 @@ release: v1.6
 
 This page explains the boundaries of v1.4. These are not simply defects; they help users decide which questions are suitable for direct lookup and which require official-source or internal-process confirmation.
 
-## v1.6 Knowledge Base Update (2026-12-18, candidate)
+## v1.6 Knowledge Base Update (2026-12-18)
 
 - **Knowledge base updated**: the bundles for all four platforms were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include the 194 files revised since v1.4. File counts are unchanged from v1.5 (Claude 19, ChatGPT 9, Gemini 5, Gemini Notebook 42).
 - **Gemini business scenario file**: `04_business_scenarios_and_cross_domain.md` is hand-written and cannot be generated from the knowledge base. For v1.6 it was revised in full against the knowledge base (domain table regenerated, 216 statements corrected; list in `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md`) and checked by an independent reviewer; the final round found no errors in the checked categories (Core, names, domain names, counts, source pointers and rule statements). It is still a summary written for answering business questions: where it differs from the knowledge base files (01–03), those files are authoritative.

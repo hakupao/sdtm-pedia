@@ -7,7 +7,7 @@ title: "更新日志"
 
 # SDTM 知识库 — Release v1.6 变更说明 (中文)
 
-> 版本：v1.6 候选版（2026-12-18 准备，尚未打标签或发布）
+> 版本：v1.6（2026-12-18 发布）
 > 上一版：`v1.5`（2026-12-10）
 > 起因：v1.5 的四个部署包仍为 2026-05 版知识库；v1.6 按当前知识库（`kb-2026.11.28`）重新生成。
 
@@ -30,6 +30,7 @@ title: "更新日志"
 - 修正了 5 处在当前知识库上会无报错地漏掉内容的脚本问题：变量索引的标题已改为英文；Claude 的变量定义表会整列删除 Notes；Claude 的示例文件无法识别 MB（以及 PC、RELREC、RS）的示例；Claude 变量索引中的 CT 条数固定写为 135（现为 147）。
 - 因此，Claude 的示例文件补上了 v1.5 缺少的 RELREC 和 RS 示例数据表，MB 和 PC（§6.3.5.9.3）的示例也带上了示例标题。PC 各 RELREC 表上方的 Method A–D 小标题也已保留（v1.6 第一版候选丢了这些小标题，平台实测时发现，已在抽取脚本中修复）。
 - Claude 指令：更正文件说明（19 个文件，约 134 万 tokens；各章为全文），Method A–D 对照的出处改为 PC 示例。Gemini skill 指令：更新 token 数和同一出处。
+- Claude 和 ChatGPT 指令：PC §6.3.5.9.3 的指针改为与知识库一致——Examples 1-3 有 Method A–D，Example 4 只有 Method A 和 D（原写法像是每个示例都有四种方法）。
 - 知识库补修删除了知识库自行添加到 PP 示例中的「Method label mapping」表（PDF 中没有该表），各包中也不再包含该表。ChatGPT、Claude 和 Gemini 的指令保留了 Method A–D 的四行对照，现改为复述 PC 示例（§6.3.5.9.3）中各方法的标题，不再引用已删除的表。
 - Gemini 文件 04（人工编写的业务场景）对照知识库全文修订：§8 域速查表按各域 spec 重新生成（64 行），另修正 216 处表述，涉及 Core 属性、不存在或不合命名规则的变量名和数据集名、域名、计数、RELREC 和 SUPP-- 规则、来源指针、codelist 名称。每处修正及其知识库出处见 `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md`。Gemini skill 指令同步更新了该文件的 token 数（55,560）和 2 处章节指针。指令也与知识库对齐：Gemini skill 的 AE Expected 列表（16 个）、ARMCD / ARM 的 Core（Expected）、RELREC 适用范围一行，以及 ChatGPT 和 Claude 指令中 AEDECOD 的 Role 示例（Synonym Qualifier）。Gemini skill 还补正了 BSTEST 的 codelist（C124299）和 XPT v5 的 label 上限（40 字符）。NotebookLM 指令改为：bucket 42 只列出 186 个 Req 变量名中的 176 个；STUDYID 在全部 63 个域中；Day 1 是 RFSTDTC 当天；LBNRIND 的 codelist 是 C78736；VISITNUM 在多数域中为 Expected。Claude 指令中两个示例 codelist 的名称已改正（C65047 Laboratory Test Code、C67154 Laboratory Test Name），不再称其为 MedDRA。
 - 管理员部署指南、README、平台选择和已知局限按新的知识库版本和文件大小更新。
@@ -40,7 +41,7 @@ title: "更新日志"
 - 抽样核对（规则 A）：从修订内容中抽取 24 处（每个平台 6 处），由独立审阅者对照知识库逐条核对。脚本生成文件中的 23 处全部一致。结果见 `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`。
 - Gemini 文件 04：每一轮修正都由独立审阅者对照知识库逐条复核，并对全文重新扫描同类错误，直到最后一轮在所查类别（Core、名称、域名、计数、来源指针和规则性陈述）中没有发现错误和遗漏。见 `.work/14_platforms_kb_refresh/evidence/step_10_audit*.md`。
 - 仅工具（包内容不变）：ChatGPT 校验脚本中 2026-04 设的单文件 token 预算改为警告，只有超过平台上限（单个文本文件 200 万 tokens）才判不通过。
-- 平台实测（2026-12-18）：四个平台各 4 题，16/16 全对。Claude 包占 Claude Projects 容量的 80%（v1.5 为 77%）。Claude 的 Method A–D 小标题修复（只改 09 号文件，+224 tokens）在这次实测之后。
+- 平台实测（2026-12-18）：四个平台各 4 题，16/16 全对。Claude 包占 Claude Projects 容量的 80%（v1.5 为 77%）。Claude 的 Method A–D 小标题修复（只改 09 号文件，+224 tokens）以及 Claude、ChatGPT 指令中 Example 4 的措辞修正，都在这次实测之后。
 
 ---
 

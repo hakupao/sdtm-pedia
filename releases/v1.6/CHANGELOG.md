@@ -6,7 +6,7 @@ title: "Changelog"
 
 # SDTM Knowledge Base — Release v1.6 Changelog (EN)
 
-> Version: v1.6 candidate (prepared 2026-12-18; not tagged or published)
+> Version: v1.6 (released 2026-12-18)
 > Previous release: `v1.5` (2026-12-10)
 > Driver: the four v1.5 bundles still carried the 2026-05 knowledge base; v1.6 regenerates them from the current knowledge base (`kb-2026.11.28`).
 
@@ -29,6 +29,7 @@ The bundles now include the 194 knowledge base files revised since v1.4. Control
 - Five script issues that would have dropped content without an error on the current knowledge base were fixed: the variable index headings are now in English; the Claude spec table would have dropped its Notes column; MB examples (and PC, RELREC and RS examples) were not recognized in the Claude example files; the CT count in the Claude variable index was fixed at 135 (now 147).
 - As a result, the Claude example files now contain the RELREC and RS example tables, which were missing in v1.5, and the MB and PC (§6.3.5.9.3) examples now carry their example headings. The PC Method A–D subheadings above each RELREC table are also kept (the first v1.6 candidate dropped them; found in platform testing and fixed in the extraction script).
 - Claude instructions: file descriptions corrected (19 files of about 1.34 million tokens; chapters in full) and the source of the Method A–D mapping now points to the PC examples. Gemini skill instructions: token counts and the same source pointer updated.
+- Claude and ChatGPT instructions: the PC §6.3.5.9.3 pointer now states that Examples 1-3 show Methods A-D and Example 4 shows only Methods A and D, as in the knowledge base (previously worded as if every example had all four methods).
 - The "Method label mapping" table that the knowledge base had added to the PP examples was removed in the knowledge base repair (it is not in the PDF), so it is no longer in the bundles. The ChatGPT, Claude and Gemini instructions keep a four-line Method A–D summary, which now restates the method headings of the PC worked examples (§6.3.5.9.3) instead of citing the removed table.
 - Gemini file 04 (hand-written business scenarios) was revised in full against the knowledge base: the domain quick-reference table (§8) was regenerated from the domain specifications (64 rows), and 216 further statements were corrected, including Core designations, variable and dataset names that do not exist or break naming rules, domain names, counts, RELREC and SUPP-- rules, source pointers and codelist names. Every correction is listed with its knowledge base source in `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md`. The Gemini skill instructions now give the file's current size (55,560 tokens) and two corrected section pointers. The instructions were also aligned with the knowledge base: the Gemini skill's AE Expected list (16 variables) and ARMCD / ARM Core (Expected), its RELREC scope line, and the AEDECOD Role example in the ChatGPT and Claude instructions (Synonym Qualifier). The Gemini skill also gives the BSTEST codelist (C124299) and the 40-character label limit of XPT v5. The NotebookLM instructions now say that bucket 42 lists 176 of the 186 Req variable names, that STUDYID is in all 63 domains, that Day 1 is the date of RFSTDTC, that the LBNRIND codelist is C78736, and that VISITNUM is Expected in most domains. The Claude instructions now name the two example codelists correctly (C65047 Laboratory Test Code, C67154 Laboratory Test Name) instead of calling them MedDRA.
 - Guides, README, Platform Selection and Known Limitations updated for the new knowledge base version and sizes.
@@ -39,7 +40,7 @@ The bundles now include the 194 knowledge base files revised since v1.4. Control
 - Sample check (Rule A): 24 revised passages, 6 per platform, checked by an independent reviewer against the knowledge base. All 23 passages in the script-generated files match. See `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`.
 - Gemini file 04: each round of corrections was checked line by line by an independent reviewer against the knowledge base, together with a fresh scan of the whole file for the same kinds of error, until a final round found no errors or omissions in the checked categories (Core, names, domain names, counts, source pointers and rule statements). See `.work/14_platforms_kb_refresh/evidence/step_10_audit*.md`.
 - Tooling only (no bundle change): the 2026-04 per-file token budgets in the ChatGPT validator are now warnings; only the platform limit (2 million tokens per text file) fails the check.
-- Platform test (2026-12-18): four test questions on each of the four platforms, 16/16 correct. The Claude bundle uses 80% of the Claude Projects capacity (v1.5: 77%). The Claude Method A–D subheading fix (+224 tokens, file 09 only) was made after this test.
+- Platform test (2026-12-18): four test questions on each of the four platforms, 16/16 correct. The Claude bundle uses 80% of the Claude Projects capacity (v1.5: 77%). The Claude Method A–D subheading fix (+224 tokens, file 09 only) and the Example 4 wording fix in the Claude and ChatGPT instructions were made after this test.
 
 ---
 

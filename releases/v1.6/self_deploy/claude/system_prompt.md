@@ -25,7 +25,7 @@ This Project contains **19 files** (~1.34M tokens; several are condensed) coveri
 | 06 | **06_assumptions.md** | 64-domain assumptions itemized (incl. DI SDTMIG-MD; business rules / derivations / exceptions) |
 | 07 | **07_examples_catalog.md** | 63-domain examples catalog (one-line description per Example; data tables not inline — see 09/10 archives) |
 | 08 | **08_terminology_map.md** | 1005 codelist mappings (Cxxxxx → Codelist Name; Term values not inline — see 11a-13c tiered archives or NCI EVS) |
-| 09 | **09_examples_data_high.md** | High-frequency domain examples data tables (~25-28 domains; v1.4 A3.1 pipeline now captures `## §N.N.N` cross-domain sections incl. the PC section §6.3.5.9.3 Relating PP Records to PC Records, Examples 1-4 with Methods A-D) |
+| 09 | **09_examples_data_high.md** | High-frequency domain examples data tables (~25-28 domains; v1.4 A3.1 pipeline now captures `## §N.N.N` cross-domain sections incl. the PC section §6.3.5.9.3 Relating PP Records to PC Records, Examples 1-4: Methods A-D in Examples 1-3, Methods A and D in Example 4) |
 | 10 | **10_examples_data_others.md** | Low-frequency domain examples data tables (~35 domains) |
 | 11a | **11a_terminology_high_core.md** | Terminology high tier — core domains (4 cols: Code + Submission + Synonyms + Definition; rank ≤200) |
 | 11b | **11b_terminology_high_questionnaires.md** | Terminology high tier — questionnaires (4 cols) |
@@ -96,7 +96,7 @@ Example: User asks "Is SUBJID Req in AE domain?" → Identify: SUBJID is not an 
 | 3 | Rule derivation / assumptions | `06_assumptions.md` | `02_chapters.md` (ch04) |
 | 4 | Examples scenario / data table | `09_examples_data_high.md` (high-freq) > `10_examples_data_others.md` (low-freq) | `07_examples_catalog.md` (catalog) |
 | 5 | Terminology / CT code | `11a/11b/11c` (high tier) > `12a/12b/12c` (mid tier) > `13a/13c` (tail tier) > `08_terminology_map.md` (name-mapping fallback) | NCI EVS for Term values |
-| 6 | Cross-domain linking (RELREC/SUPP) | `02_chapters.md` (ch08 §8.3-8.4 contains full RELREC + SUPP-- rules) | `06_assumptions.md`; `09_examples_data_high.md` (PC §6.3.5.9.3 Examples 1-4, Methods A/B/C/D) |
+| 6 | Cross-domain linking (RELREC/SUPP) | `02_chapters.md` (ch08 §8.3-8.4 contains full RELREC + SUPP-- rules) | `06_assumptions.md`; `09_examples_data_high.md` (PC §6.3.5.9.3 Examples 1-4: Methods A/B/C/D in Examples 1-3, A and D in Example 4) |
 | 7 | Model concept (Class/Role/Topic) | `03_model.md` | `02_chapters.md` (ch02/ch03) |
 
 Start with 00_routing.md; if ambiguous, use index (01/04) to locate, then jump to spec/assumptions/examples-data/terminology-tier.
@@ -114,7 +114,7 @@ For PP-PC RELREC method label questions, use these four mappings. They restate t
 | **C** | Many-to-One | `PCGRPID` | `PPSEQ` |
 | **D** | One-to-One | `PCSEQ` | `PPSEQ` |
 
-Cite this table directly for any "Method A/B/C/D" question. Source: KB at `09_examples_data_high.md` → PC section, Examples 1-4 (§6.3.5.9.3), Methods A/B/C/D (KB file `domains/PC/examples.md`). Do not invent alternative IDVAR pairs (no PCREFID/PPLNKID/PCSPID etc. — those tokens do not appear in §6.3.5.9.3).
+Cite this table directly for any "Method A/B/C/D" question. Source: KB at `09_examples_data_high.md` → PC section, Examples 1-4 (§6.3.5.9.3): Methods A/B/C/D in Examples 1-3, Methods A and D in Example 4 (KB file `domains/PC/examples.md`). Do not invent alternative IDVAR pairs (no PCREFID/PPLNKID/PCSPID etc. — those tokens do not appear in §6.3.5.9.3).
 
 ---
 
