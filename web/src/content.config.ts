@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import path from 'node:path';
 
-const RELEASE_DIR = path.resolve('../releases/v1.5');
+const RELEASE_DIR = path.resolve('../releases/v1.6');
 
 const guide = defineCollection({
   loader: glob({
@@ -34,7 +34,7 @@ const guide = defineCollection({
 });
 
 // Per-platform deployment tutorials, sourced from
-// releases/v1.5/self_deploy/<folder>/tutorial.<lang>.md (claude_skill is kept in the repo but not published: claude.ai caps a skill ZIP at 200 files). These markdown files
+// releases/v1.6/self_deploy/<folder>/tutorial.<lang>.md (claude_skill is kept in the repo but not published: claude.ai caps a skill ZIP at 200 files). These markdown files
 // ship verbatim inside the user-facing release zip and intentionally carry no
 // frontmatter — platform/lang are derived from the file path instead.
 const deploy = defineCollection({

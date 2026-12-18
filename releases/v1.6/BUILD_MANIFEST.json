@@ -1,39 +1,39 @@
 {
-  "version": "v1.5",
-  "built_at": "2026-12-10T11:00:30Z",
-  "git_commit": "3362bc2a3f90ce1ea927e0471f6a524f9a825ebd",
+  "version": "v1.6",
+  "built_at": "2026-12-18T01:07:11Z",
+  "git_commit": "65a0a770456205476e1448a1073377654c8b42b1",
   "source_md_count": 417,
   "kb_versions": {
-  "note": "Knowledge base version per published bundle. All four bundles carry files from v1.4 and do not yet include the 194 files revised in kb-2026.11.28.",
+  "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
   "claude": {
     "deployment": "Claude Projects (classic)",
-    "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+    "kb": "kb-2026.11.28 (2026-11-28)"
   },
   "chatgpt": {
     "deployment": "ChatGPT Projects",
-    "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+    "kb": "kb-2026.11.28 (2026-11-28)"
   },
   "gemini": {
     "deployment": "Gemini Skills (sdtm-pedia)",
-    "kb": "2026-05-20 (reference files shipped in v1.4 but generated in v1.3, byte-identical; lack the v1.4 PP/examples addition)"
+    "kb": "kb-2026.11.28 (2026-11-28) for reference files 01-03; 04_business_scenarios_and_cross_domain.md is hand-written and carried over from v1.5"
   },
   "notebooklm": {
     "deployment": "Gemini Notebook (formerly NotebookLM)",
-    "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+    "kb": "kb-2026.11.28 (2026-11-28)"
   },
   "unpublished": {
     "claude_skill": {
       "deployment": "Claude Skills (sdtm-pedia)",
       "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)",
-      "reason": "Not a v1.5 release asset: claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
+      "reason": "Not a release asset (v1.5, v1.6 candidate): claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
     }
   }
 },
   "artifacts": [
-    {"path": "web/dist-bundles/chatgpt_bundle_v1.5.zip", "size": 1545883, "sha256": "7fe20248dc909e71a787be25ade7311e2af71a402e50a1d0957243ba0848dd63"},
-    {"path": "web/dist-bundles/claude_bundle_v1.5.zip", "size": 803933, "sha256": "c86254be71104e7efea5694f2eec43204843da299e0552998366e72079bdfa34"},
-    {"path": "web/dist-bundles/gemini_bundle_v1.5.zip", "size": 529643, "sha256": "f3cd91e0a5de976359343f09555c34ff9a96a3000768f7537ddeb4d30d0dea9d"},
-    {"path": "web/dist-bundles/notebooklm_bundle_v1.5.zip", "size": 1628820, "sha256": "954874968b95db1b8a6d431e9ddf111af4c66b58146994a410bd62f017398711"},
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590843, "sha256": "232e6691a1dd0c0cf839791fc57ed6766866a3ce9805144d74350653285a63e3"},
+    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 830870, "sha256": "372554c4176de3dcc4076f390ffadccfc9db5305a2551525b37da0a79e872df7"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 575996, "sha256": "37238ad0ea2642cf88bb9b97ef316b6e90efab905c3bfe5a28cbf21733a71657"},
+    {"path": "web/dist-bundles/notebooklm_bundle_v1.6.zip", "size": 1679732, "sha256": "6b298c01b67783948bcaf07a81c334576022417af5931af2d0c86717035139e9"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
     {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
   ]
