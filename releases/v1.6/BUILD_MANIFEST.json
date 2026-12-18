@@ -1,7 +1,7 @@
 {
   "version": "v1.6",
-  "built_at": "2026-12-18T01:18:32Z",
-  "git_commit": "77e4db999fabdd9d7493607e1630faf9c25d60a7",
+  "built_at": "2026-12-18T02:30:02Z",
+  "git_commit": "b89d0a82e7d1a0e2a293c3a19dcedaf0413f80b4",
   "source_md_count": 417,
   "kb_versions": {
   "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
@@ -15,7 +15,7 @@
   },
   "gemini": {
     "deployment": "Gemini Skills (sdtm-pedia)",
-    "kb": "kb-2026.11.28 (2026-11-28) for reference files 01-03; 04_business_scenarios_and_cross_domain.md is hand-written and carried over from v1.5"
+    "kb": "kb-2026.11.28 (2026-11-28) for reference files 01-03; 04_business_scenarios_and_cross_domain.md is hand-written, revised in full against kb-2026.11.28"
   },
   "notebooklm": {
     "deployment": "Gemini Notebook (formerly NotebookLM)",
@@ -30,9 +30,9 @@
   }
 },
   "artifacts": [
-    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590843, "sha256": "232e6691a1dd0c0cf839791fc57ed6766866a3ce9805144d74350653285a63e3"},
-    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 830870, "sha256": "372554c4176de3dcc4076f390ffadccfc9db5305a2551525b37da0a79e872df7"},
-    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 576056, "sha256": "5922c0682ad50b6137207e8cea1966bffb7ab48e79e9c2f8db923b86998dc650"},
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590919, "sha256": "1f6580859778ec3c34f5fb8f81929f4ccda999718e05acc7cb21474ca490acc9"},
+    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 830933, "sha256": "3150d55e85c3f633b6e41b89de881d2188dfff5262c070421a07b180abe9a107"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 578599, "sha256": "8b63f8b0ab1f2f070a896ff7ec747aaf2dc71aef6702a551145bff4e38cf2e98"},
     {"path": "web/dist-bundles/notebooklm_bundle_v1.6.zip", "size": 1679732, "sha256": "6b298c01b67783948bcaf07a81c334576022417af5931af2d0c86717035139e9"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
     {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
