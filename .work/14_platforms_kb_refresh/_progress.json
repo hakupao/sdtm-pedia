@@ -3,8 +3,8 @@
   "tier": 2,
   "branch": "hakupao/regen-platform-bundles-kb",
   "started": "2026-12-18",
-  "status": "done_round2_pending_live_test",
-  "current_step": 13,
+  "status": "done_round3_live_tested_pending_owner_release",
+  "current_step": 14,
   "completed": [
     {
       "step": 0,
@@ -70,6 +70,13 @@
       "evidence": "TEST_PLAN.md, RETROSPECTIVE.md"
     },
     {
+      "step": 9,
+      "name": "live test on 4 platforms (coordinator, Chrome)",
+      "status": "PASS",
+      "evidence": "evidence/step_09_live.md",
+      "result": "16/16 (ChatGPT/Claude/Gemini Skills/Notebook 4/4 each); Claude capacity 80% (v1.5 77%), no need to drop 13a/13c; Gemini 'replace skill' upload error twice -> workaround: delete old skill, create, upload 5 files, wait and refresh (do not create twice); 1 defect: Claude 09 lacked PC Method A-D subheadings"
+    },
+    {
       "step": 10,
       "name": "Gemini 04 full revision (ruling 1, bot 受托代裁)",
       "status": "PASS",
@@ -101,12 +108,23 @@
       "name": "Playwright 1217 + rebuild ZIP/BUILD_MANIFEST on clean tree + tests (rulings 4-5)",
       "status": "PASS",
       "evidence": "evidence/step_13_tests.md",
-      "failures": ["failures/step_13_attempt_1.md"]
+      "failures": [
+        "failures/step_13_attempt_1.md"
+      ]
+    },
+    {
+      "step": 14,
+      "name": "Claude 09 keeps PC Method A-D subheadings (patch 7) + rebuild ZIP/BUILD_MANIFEST + tests",
+      "status": "PASS",
+      "evidence": "evidence/step_14_claude09.md, evidence/step_14_audit.md, evidence/step_14_headings_{before,after}.tsv",
+      "commit": "a7b7ddeb, 0a00568b",
+      "result": "09 +14 h5 Method headings only (+770 B / +224 tokens); integrity unchanged; Rule A N=9 independent verifier PASS 9/9; build 49 pages, vitest 65/65, e2e 31/31, validators rc=0; fix not yet re-tested on Claude platform"
     }
   ],
   "pending": [
-    "coordinator live tests on 4 platforms (TEST_PLAN.md)",
-    "owner decisions: release v1.6 / merge site commit / Claude context fit (REPORT.md §5)"
+    "owner decisions: release v1.6 (push/tag/Release/site download switch) (REPORT.md §5)",
+    "optional: Claude 09/10 h2/h3 group headings (RS/RELREC) and TE table headings dropped (REPORT.md §5 item 4)",
+    "optional: re-test Claude Q4 on platform with fixed 09"
   ],
-  "recovery_hint": "export PY=$TMPDIR/sdtm14venv/bin/python (uv venv + tiktoken); W=.work/14_platforms_kb_refresh/work; bash $W/sandbox.sh kb-2026.11.28 $TMPDIR/sdtm14/new && bash $W/regen.sh $TMPDIR/sdtm14/new && bash $W/assemble_v16.sh $TMPDIR/sdtm14/new (v1.4 基线同法, ref=v1.4); Gemini 04 不由 regen 生成: 从 9b29d49c 版本依次跑 work/fix_gemini04.py 与 fix_gemini04_r{2..7}.py (见 evidence/step_10_summary.md)"
+  "recovery_hint": "export PY=$TMPDIR/sdtm14venv/bin/python (uv venv + tiktoken); W=.work/14_platforms_kb_refresh/work; bash $W/sandbox.sh kb-2026.11.28 $TMPDIR/sdtm14/new && bash $W/regen.sh $TMPDIR/sdtm14/new && bash $W/assemble_v16.sh $TMPDIR/sdtm14/new (v1.4 基线同法, ref=v1.4); Gemini 04 不由 regen 生成: 从 9b29d49c 版本依次跑 work/fix_gemini04.py 与 fix_gemini04_r{2..7}.py (见 evidence/step_10_summary.md); 第三轮: 重建沙箱后 regen (patch_scripts.py 含补丁 7), assemble 后把仅生成时间行不同的 02_chapters 与 Gemini 01-03 git checkout 回去 (见 evidence/step_14_claude09.md §3)"
 }

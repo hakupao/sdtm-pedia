@@ -38,3 +38,14 @@
 - 三份指令的 Method A–D 对照改为复述 PC §6.3.5.9.3 示例标题, 不再引用已删的表。
 - Playwright chromium 1217 + headless shell + ffmpeg 1011 装入共享缓存 (官方安装器解压卡死, 改用 ditto 手动解压), 标准配置 e2e 通过。
 - 在已提交的干净工作区重建四个 ZIP 和 BUILD_MANIFEST; build / vitest / e2e 重跑, 结果见 `evidence/step_13_tests.md`。
+
+## 2026-12-18 — 第三轮: 平台实测 + Claude 09 修复 (bot 受托代裁)
+
+- 来源: 派单 task_517251dea17e。仍只做本地提交。
+- 协调方实测四平台 16/16 (`evidence/step_09_live.md`, 原样提交); Claude 容量 80%; Gemini「替换技能」报错, 删除后重建可绕过。
+- 缺陷: Claude 09 无 PC Method A–D 小标题。抽取脚本只认 `###`, 且小标题与表之间的 `- Rows …` 列表会清掉待输出槽位。
+  `patch_scripts.py` 补丁 7 修复; 09 只增 14 个 `#####` 小标题 (+224 tokens), 全量核对不变。
+- 规则 A 抽检 N=9, 独立 verifier PASS (`evidence/step_14_audit.md`)。ZIP / BUILD_MANIFEST 在 `a7b7ddeb` 上重建 (`0a00568b`)。
+- build 49 页、vitest 65/65、e2e 31/31、两个 validator rc=0。
+- 待主人: v1.6 发布; 可选修 RS / RELREC / TE 的 h2/h3 标题丢失 (REPORT §5)。
+

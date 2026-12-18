@@ -1,6 +1,6 @@
 # 14 四平台包按当前 KB 重生 (v1.6 候选) — PLAN
 
-> 状态: **第二轮已完成** (2026-12-18): 协调方 5 条裁定全部执行 (见 §6); 待协调方平台实测与主人发布决定
+> 状态: **第三轮已完成** (2026-12-18): 四平台实测 16/16; Claude 09 Method A–D 小标题已修 (见 §7); 待主人发布决定
 > Tier: 2 (约 9 step, 1 天内)
 > 分支: `hakupao/regen-platform-bundles-kb` (只本地提交; 不 push / 不打 tag / 不建 Release / 不部署; 不改 `knowledge_base/` 与 kb-* 标签)
 > 依据: 协调方派单 2026-12-18; 13 阶段后续项「按当前 KB 重生四平台包」(`.work/13_platforms_refresh/RETROSPECTIVE.md`)
@@ -84,3 +84,12 @@ ChatGPT Projects: Go/Plus 25 文件, 单文本文件 2M tokens · Gemini skill: 
 
 **S11-S13 结果**: V5 改 WARN (9/9 rc=0, `evidence/step_11_v5.md`); 指令映射改指 PC §6.3.5.9.3;
 Playwright 1217 装入共享缓存 (官方安装器卡死, 归档 `failures/step_13_attempt_1.md`)、标准配置 e2e 通过; 在已提交的干净工作区重建 ZIP 与 BUILD_MANIFEST (`evidence/step_13_tests.md`)。
+
+## 7. 第三轮: 实测后修 Claude 09 (bot 受托代裁, 2026-12-18)
+
+> 来源: 派单 task_517251dea17e。边界不变: 只做本地提交。
+
+- 实测 (`evidence/step_09_live.md`): 四平台 16/16; Claude 容量 80%; Gemini「替换技能」报错, 删除后重建可绕过。
+- 缺陷: Claude 09 缺 PC §6.3.5.9.3 的 Method A–D 小标题。原因与修法见 `evidence/step_14_claude09.md`; `work/patch_scripts.py` 补丁 7。
+- S14: 重生 → 全量核对 (`integrity.py` 结果不变) → 规则 A 抽检 N=9, 独立 verifier PASS (`evidence/step_14_audit.md`) →
+  干净提交上重建 ZIP / BUILD_MANIFEST → build / vitest / e2e / 两个 validator。

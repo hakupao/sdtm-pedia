@@ -1,6 +1,6 @@
 # 14 交付报告 — 四平台包按 kb-2026.11.28 重生 (v1.6 候选)
 
-> 第一轮 task_61a699b06cc2 / ctx_9ca86f1b1b5d; 第二轮 task_d8bc415761d9 / ctx_c490a6e298e6 · 2026-12-18
+> 第一轮 task_61a699b06cc2 / ctx_9ca86f1b1b5d; 第二轮 task_d8bc415761d9 / ctx_c490a6e298e6; 第三轮 (实测后修 Claude 09) task_517251dea17e / ctx_5ba2671e3312 · 2026-12-18
 > 仓库 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard`, 分支 `hakupao/regen-platform-bundles-kb`
 
 本次只做了本地提交。没有 push, 没有打 tag, 没有建 Release, 没有部署; `knowledge_base/` 和 kb-* 标签都没动。
@@ -21,22 +21,26 @@
 | `21192d16` | REPORT 第二轮内容、`evidence/step_13_tests.md` 测试结果 |
 | `41ef829f` | 第二轮收尾: Gemini 04 第七轮 (#208-217); 四份指令对 KB 对齐 19 处 (I1-I19); 复核 r7-r9、attempt 7 / S13 attempt 1 归档; CHANGELOG / 已知局限三语与索引同步 |
 | `8db2d06b` | 在干净提交 `41ef829f` 上重建的 `releases/v1.6/BUILD_MANIFEST.json` |
-| (本报告所在提交) | REPORT 与 `evidence/step_13_tests.md` 的新 ZIP 哈希和测试结果 |
+| `04c062a6`, `fded79c7` | REPORT 与 `evidence/step_13_tests.md` 的 ZIP 哈希和测试结果; 收尾指针 |
+| `a7b7ddeb` | 第三轮: Claude 09 保留 PC Method A–D 小标题 (抽取脚本补丁 7, 重新生成); CHANGELOG / 已知局限三语写入实测结论; 提交实测记录 `evidence/step_09_live.md` |
+| `0a00568b` | 在干净提交 `a7b7ddeb` 上重建的 `releases/v1.6/BUILD_MANIFEST.json` |
+| (本报告所在提交) | 第三轮证据、抽检、REPORT / TEST_PLAN / _progress / 索引 |
 
 ## 2. 四个包
 
 上传目录的根是 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/releases/v1.6/self_deploy/`。
-ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundles/` (gitignored), 由 `bash tools/build_release.sh v1.6 --skip-jp` 在干净提交 `41ef829f` 上生成。
+ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundles/` (gitignored), 由 `bash tools/build_release.sh v1.6 --skip-jp` 在干净提交 `a7b7ddeb` 上生成 (第三轮)。
 
 | 平台 | 上传目录 | 文件数 | 大小 | ZIP | ZIP 字节 | ZIP sha256 |
 |---|---|---|---|---|---|---|
-| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.72 MiB, 约 134 万 tokens | `claude_bundle_v1.6.zip` | 830,948 | `806c3f6d6ab4ca8ae63a52bb6d7ebd7c46ff17344f518ac1f5dc67d0bc789037` |
-| ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9.51 MiB; 单文件最大约 105 万 tokens | `chatgpt_bundle_v1.6.zip` | 1,590,926 | `08ee155099f96a5256ed35ab56363d1d434f810a0f89d7b4eb6cac1c665421ac` |
-| Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,563,167 B (2.44 MiB), 约 72.8 万 tokens | `gemini_bundle_v1.6.zip` | 578,724 | `2ec6b6e33ad7f1a36abb1540f0d24915682ce37854a24e9c6b9ab32e85e6bca7` |
-| Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 9.56 MiB; 单来源最大 30.2 万词 | `notebooklm_bundle_v1.6.zip` | 1,679,869 | `52510e8c7dd53169184140138da92b6c9750c35b4fd67ba68b7e694d3478b985` |
+| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.72 MiB (4,955,104 B), 1,339,834 tokens; 加指令 1,342,898 | `claude_bundle_v1.6.zip` | 831,024 | `1c8b267f7125007d65005023a5bbae72aba73141018f85770aa17d3ff6039e89` |
+| ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9.51 MiB; 单文件最大约 105 万 tokens | `chatgpt_bundle_v1.6.zip` | 1,590,926 | `fcf7322132e3d18f49434fca9ad666c4d7d97898d8c082fe79be7b06748ccf3f` |
+| Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,563,167 B (2.44 MiB), 约 72.8 万 tokens | `gemini_bundle_v1.6.zip` | 578,724 | `cb05f9d4f6b38ef84f1262af90c77b202443a6e0b1251baecf0df1a6e5789c11` |
+| Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 9.56 MiB; 单来源最大 30.2 万词 | `notebooklm_bundle_v1.6.zip` | 1,679,869 | `aacbf2a3a82e17ff9734f24c03eb92e7609ddb7473f79a9f2952c092d6e2546c` |
 
 - 四个 ZIP 共 91 个文件, 与已提交文件逐字节比对一致。
-- 平台上限: ChatGPT (≤25 文件, 单文件 ≤2M tokens)、Gemini (≤100 文件)、Notebook (≤50 来源, ≤50 万词/来源) 都在上限内。Claude Context 能否装下需要网页实测; 装不下时删 `13a`、`13c` (约 0.18M tokens)。
+- 平台上限: ChatGPT (≤25 文件, 单文件 ≤2M tokens)、Gemini (≤100 文件)、Notebook (≤50 来源, ≤50 万词/来源) 都在上限内。Claude 实测容量占用 80% (v1.5 为 77%), 装得下, 不用删 `13a`、`13c`。
+- 第三轮只改了 Claude 09 (+770 B / +224 tokens); 其他三个 ZIP 字节数不变, 哈希变化来自 ZIP 内时间戳。
 
 ## 3. 第一轮核对与抽检结论
 
@@ -56,7 +60,8 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 ## 5. 需主人决定
 
 1. v1.6 是否发布, 何时打 tag 和建 Release。网站提交 `77e4db99` 应与 v1.6 发布同时合入, 并在那时把下载链接切到 v1.6。ZIP 与 BUILD_MANIFEST 已在干净提交上重建 (§2), 发布时如无新改动可直接用。
-2. Claude Context 实测是否超限; 超限时是否删 13a/13c。
+2. ~~Claude Context 实测是否超限~~ 已实测: 占用 80%, 装得下 (§8)。
+4. (第三轮新增, 可选) Claude 09/10 还有 h2/h3 级非示例标题被丢: RS、RELREC 的分组标题 (包内出现两组同号的 Example 1)、TE 两个带表的 Issues 小标题。不在本次派单范围, 没有改; 要修需再加补丁、重建 Claude 包并重新抽检 (`evidence/step_14_claude09.md` §4)。另: Claude 指令 L28 写「Examples 1-4 with Methods A-D」, 而 Example 4 只有 A、D (既有笼统写法, 复核方指出)。
 3. (遗留, 可选) NotebookLM 上传文件 42 (`42_req_variable_coverage_audit.md`, 2026-04 审计) 仍写「176 个 Req 变量 / ∅ gap」; KB 共 186 个 Req 变量名, 另 10 个只在 TA/TE/TV/SV/SM/OI/RELREC 中为 Req。指令已写明这一点并以 spec 为准, 上传文件本身未改。是否在 KNOWN_LIMITATIONS 三语补一句, 由主人决定 (改了要重建 ZIP)。
 
 (第一轮的另外 4 项已由协调方裁定, 见 §6。)
@@ -132,3 +137,35 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 | 禁用域名 | 对 `releases/v1.6`、`web/src`、`.work/14_platforms_kb_refresh` 做 grep | 无命中 |
 
 详见 `evidence/step_13_tests.md`。
+
+## 8. 第三轮: 平台实测与 Claude 09 修复 (bot 受托代裁)
+
+### 8.1 实测结论 (协调方用 Chrome, 2026-12-18, `evidence/step_09_live.md`)
+
+| 平台 | 结果 | 备注 |
+|---|---|---|
+| ChatGPT Projects | 4/4 PASS | 指令 6,254 字符, 重开核对通过 |
+| Claude Projects | 4/4 PASS | 容量占用 80% (v1.5 为 77%), 不用删 13a/13c; 发现 09 缺 Method A–D 小标题 (§8.2) |
+| Gemini Skills | 4/4 PASS | 「替换技能」连续两次报上传错误; 绕过: 删除旧 skill → 创建 → 上传 5 个文件。列表更新慢, 创建后等待并刷新, 不要重复创建 (否则报「名称已存在」并多出一个副本) |
+| Gemini Notebook | 4/4 PASS | 新建测试笔记本, 42 来源 |
+
+- 合计 16/16; 主判据 Q2 四个平台都答出 v1.6 的值 (TMAX 1.87 h / CMAX 44.5 ug/L)。
+- 模型另指出的两处 KB 原文情况 (relrec 示例与 PC Example 1 不是同一套数据; PP Day 1 的 PPSEQ 不连续) 不是包缺陷, 记录备查。
+- 第三轮的 Claude 09 修复在实测之后, 还没有在平台上复测。
+
+### 8.2 Claude 09 缺 Method A–D 小标题
+
+- **原因**: 抽取脚本 `extract_examples_data.py` 只认 `###` 小标题; `#### Method …` 落入「其余丢弃」分支。即使放宽正则也不够: 小标题和 relrec 表之间隔着 `- Rows …` 列表, 原槽位遇到正文就清空。v1.4、v1.5 同样没有这些小标题。
+- **修法**: `work/patch_scripts.py` 补丁 7 (只改沙箱副本): 非 Example 的 h4 单独存槽位, 正文不清空, 在下一个文件名或表格前输出为 `#####`。
+- **结果**: 09 只增加 14 个小标题 (Example 1-3 各 A–D, Example 4 为 A、D) 和空行, 无删除; 其他 73 个产物与已提交文件一致 (生成时间行除外); 全量核对 (`integrity.py`) 与修复前完全相同。KB 的 `grep -c` 是 15, 多出的一行是正文「Method D uses only PCSEQ and PPSEQ values.」, 按设计丢弃。
+- **体积**: 09 为 358,103 B / 138,514 tokens (+770 B / +224 tokens); Claude 19 个上传文件 4,955,104 B (4.72 MiB) / 1,339,834 tokens, 加指令 1,342,898 tokens。文档中的约数都不变。
+- **09/10 其他丢失的小标题**: 再没有 h4 丢失。h2/h3 中有分组标题 (PC、RS、RELREC) 和 TE 两个带表的小标题被丢, 列为 §5 第 4 条; 其余是纯叙述节, 按设计丢弃。明细见 `evidence/step_14_claude09.md` §4 和 `evidence/step_14_headings_{before,after}.tsv`。
+- **规则 A 抽检**: 见 §8.3。
+
+### 8.3 规则 A 抽检
+
+独立 verifier (`oh-my-claudecode:verifier`, 只读) 复核 9 项, **PASS (9/9 CORRECT)**: Method A/B/C/D 各至少一处 (Ex1 A、Ex2 B、Ex3 C、Ex4 D, 加 Ex4 A 与 Ex1 D), 每个小标题位于正确的 Example 之下、紧跟的 relrec 表与 KB 逐行相同; diff 只有新增; 文档数字与实测记录一致; 补丁 7 只影响 PC。复核方自建沙箱重跑新旧补丁对比。口径外 5 条 (不阻断) 及处理见 `evidence/step_14_audit.md`。
+
+### 8.4 测试 (在 `0a00568b` 上)
+
+build rc=0 49 页; vitest 65/65; e2e 31/31; check_links live docs 42 (= 基线); ChatGPT validator rc=0 (9/9, V5 三个 WARN); Gemini validator rc=0 (727,918 tokens); KB 未改。命令见 `evidence/step_14_claude09.md` §7。

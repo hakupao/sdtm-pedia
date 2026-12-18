@@ -1,6 +1,6 @@
 # v1.6 候选包 — 各平台实测清单 (交协调方用 Chrome 执行)
 
-> 状态: 待实测 (2026-12-18)。本文件只列上传清单和问题; 实测结果由协调方回填到 `evidence/step_09_live.md`。
+> 状态: **已实测** (2026-12-18, 协调方用 Chrome): 四平台 16/16 PASS, 结果见 §4 和 `evidence/step_09_live.md`。
 > 根目录 `R=releases/v1.6/self_deploy`。ZIP 由 `bash tools/build_release.sh v1.6 --skip-jp` 生成在 `web/dist-bundles/` (gitignored)。
 
 ## 1. 各平台上传清单
@@ -15,7 +15,7 @@
 各平台的上传步骤详见同目录 `tutorial.zh.md`。
 
 Claude Projects 需要特别确认: 上传后项目知识用量不能超过上下文窗口。如果超了, 先删 `13a_terminology_tail_core.md`、`13c_terminology_tail_supp.md`
-(约 0.18M tokens, 属长尾术语), 再重新确认。
+(约 0.18M tokens, 属长尾术语), 再重新确认。实测结果: 占用 80% (v1.5 为 77%), 装得下, 不用删。
 
 ## 2. 实测问题 (覆盖 194 处补修)
 
@@ -96,3 +96,18 @@ done
 # 候选行全集 (KB 新增行里, v1.6 四包都有、v1.5 四包都没有的):
 python3 .work/14_platforms_kb_refresh/work/find_test_lines.py | less
 ```
+
+## 4. 实测结果 (2026-12-18, 协调方用 Chrome)
+
+| 平台 | Q1 | Q2 (主判据) | Q3 | Q4 | 合计 | 备注 |
+|---|---|---|---|---|---|---|
+| ChatGPT Projects | PASS | PASS | PASS | PASS | 4/4 | 来源写到 03 / 06 |
+| Claude Projects | PASS | PASS | PASS | PASS | 4/4 | 容量占用 80% (v1.5 为 77%); 发现 09 缺 Method A–D 小标题, 第三轮已修 (`evidence/step_14_claude09.md`), 修复后未在平台复测 |
+| Gemini Skills | PASS | PASS | PASS | PASS | 4/4 | Q4 答 12 + 7 = 19 (相加), 没有 v1.5 的相乘说法 |
+| Gemini Notebook | PASS | PASS | PASS | PASS | 4/4 | 新建测试笔记本, 42 来源 |
+
+- 合计 16/16; Q2 四个平台都答 TMAX 1.87 h / CMAX 44.5 ug/L / PPRFTDTC 2001-02-01T08:00。
+- Gemini 上传: 「替换技能」连续两次报「上传技能时出错，请重试」。绕过办法: 删除旧 skill → 创建 → 上传 5 个文件。
+  技能列表更新慢, 创建后要等待并刷新; 重复创建会报「该技能名称已存在」并多出一个副本, 需删掉。
+- Notebook: 原生文件选择框一次传 42 个不稳定, 分两批 (35 + 7) 上传。
+
