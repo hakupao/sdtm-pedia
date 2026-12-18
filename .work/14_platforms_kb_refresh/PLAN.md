@@ -1,6 +1,6 @@
 # 14 四平台包按当前 KB 重生 (v1.6 候选) — PLAN
 
-> 状态: **第三轮已完成** (2026-12-18): 四平台实测 16/16; Claude 09 Method A–D 小标题已修 (见 §7); 待主人发布决定
+> 状态: **已完成, v1.6 已发布并上线** (2026-12-18): 四平台实测 16/16; Claude 09 已修; 发布记录 `evidence/step_15_release.md`
 > Tier: 2 (约 9 step, 1 天内)
 > 分支: `hakupao/regen-platform-bundles-kb` (只本地提交; 不 push / 不打 tag / 不建 Release / 不部署; 不改 `knowledge_base/` 与 kb-* 标签)
 > 依据: 协调方派单 2026-12-18; 13 阶段后续项「按当前 KB 重生四平台包」(`.work/13_platforms_refresh/RETROSPECTIVE.md`)

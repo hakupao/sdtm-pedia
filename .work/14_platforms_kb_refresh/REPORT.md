@@ -3,7 +3,7 @@
 > 第一轮 task_61a699b06cc2 / ctx_9ca86f1b1b5d; 第二轮 task_d8bc415761d9 / ctx_c490a6e298e6; 第三轮 (实测后修 Claude 09) task_517251dea17e / ctx_5ba2671e3312 · 2026-12-18
 > 仓库 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard`, 分支 `hakupao/regen-platform-bundles-kb`
 
-本次只做了本地提交。没有 push, 没有打 tag, 没有建 Release, 没有部署; `knowledge_base/` 和 kb-* 标签都没动。
+第四轮 (发布, task_9e139cee652d): 已合入 main、打 v1.6 标签、建 Release、站点上线, 见 §9。`knowledge_base/` 和 kb-* 标签都没动。
 
 ## 1. 提交 (基于 745264be)
 
@@ -169,3 +169,16 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 ### 8.4 测试 (在 `0a00568b` 上)
 
 build rc=0 49 页; vitest 65/65; e2e 31/31; check_links live docs 42 (= 基线); ChatGPT validator rc=0 (9/9, V5 三个 WARN); Gemini validator rc=0 (727,918 tokens); KB 未改。命令见 `evidence/step_14_claude09.md` §7。
+
+## 9. 第四轮: 发布 v1.6 (主人授权, 2026-12-18)
+
+| 项 | 结果 |
+|---|---|
+| 发布前小修 | `ad405612` Claude L28/L99/L117、ChatGPT L80: Example 4 只有 Method A 和 D; CHANGELOG / 已知局限 / README / `65bd3113` KB_VERSIONS 去掉候选 |
+| 站点 | `f6f79753` 下载切 v1.6; build 49 页, vitest 65/65, e2e 31/31, live docs 42 |
+| 构建 | `cd48c78e` BUILD_MANIFEST; ZIP 与 `git archive` 逐一 diff 一致 |
+| main / tag | push 745264be..cd48c78e (快进); `v1.6` → `cd48c78e` |
+| Release | https://github.com/hakupao/sdtm-pedia/releases/tag/v1.6 , 4 个 ZIP, Latest 仍为 kb-2026.11.28 |
+| 线上 | Pages success; 三语平台页各 4 个 v1.6 链接; 4 个下载 200 且 sha256 = BUILD_MANIFEST; 截图 `evidence/step_15_live_zh_{platforms,downloads}.png` |
+
+详见 `evidence/step_15_release.md`。

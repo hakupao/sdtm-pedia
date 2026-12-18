@@ -1,9 +1,8 @@
-# 14 四平台包按 kb-2026.11.28 重生 (v1.6 候选) — RETROSPECTIVE
+# 14 四平台包按 kb-2026.11.28 重生 (v1.6) — RETROSPECTIVE
 
-> 状态: **第二轮已完成 (待协调方在平台网页实测)** (2026-12-18); 第二轮复盘见 §5
+> 状态: **已完成, v1.6 已发布并上线** (2026-12-18); 第二轮复盘见 §5, 第三轮 §6, 发布 §7
 > 体积单位: MB = 10^6 字节; 网站按 MiB 显示 (4.7 / 9.5 / 2.4 / 9.6)。
-> 分支 `hakupao/regen-platform-bundles-kb`, 只做了本地提交。
-> 没有 push, 没有打 tag, 没有建 Release, 没有部署。`knowledge_base/` 和 kb-* 标签都没动。
+> 分支 `hakupao/regen-platform-bundles-kb` 已快进合入 main (`cd48c78e`), 标签 v1.6, Release 已建, 站点已上线。`knowledge_base/` 和 kb-* 标签都没动。
 
 ## 1. 结果
 
@@ -118,3 +117,21 @@
 |---|---|---|
 | Method 小标题输出为 h5 而不是原样 h4 | 包内 Example 标题已是 h4, 原样 h4 会与 Example 同级, 层级错乱 | 对。grep `Method [ABCD]` 仍能命中 |
 | 只修 h4, 不顺手修 h2/h3 分组标题 | 派单只要求修 Method 并说明其他; 多改会扩大重抽范围 | 对。已列为待决项 |
+
+## 7. 发布复盘 (2026-12-18, 主人授权直接发布)
+
+### 保留下来的做法
+- **打 tag 前把「候选」字样扫干净**: 标签不能改写, 所以先 grep `candidate|候选|候補` (releases/v1.6、web/src、KB_VERSIONS), 结果抓到 CHANGELOG 版本行、KNOWN_LIMITATIONS 标题、站点提示和 archive note、BUILD_MANIFEST 内嵌的 KB_VERSIONS 说明。
+- **只构建一次, 上传构建出的那份**: 在干净提交上跑 build_release, ZIP 先复制出来; 用 `git archive <tag 提交>` 解压后 `diff -r` 核对, 再从线上链接下载核 sha256。
+- **push main → tag → Release 连续执行**: 站点随 main 部署, Release 晚建会让下载链接短暂 404。
+
+### 必须补上的缺口
+- KB_VERSIONS.json 被 build_release.sh 原样嵌进 BUILD_MANIFEST, 第一次构建后才发现它还写着 candidate, 只好再提交一次后重建。候选期的版本字样应集中在一处, 或在发布清单里列出所有出处。
+- 本次发布前小修 (Example 4 措辞) 因派单禁止子代理, 没有独立复核, 只有 KB grep 证据; 指令中同类「Examples 1-4」合指写法也没逐处判定是否会误导。
+
+### 关键决策复盘
+| 决策 | 理由 | 回看 |
+|---|---|---|
+| Release 不设 Latest | v1.5 做法与 worklog 记录: Latest 保持 KB 版本 kb-2026.11.28 | 对。`gh release list` 已核 |
+| 同步改 ChatGPT L80 与 Claude L99/L117 | 派单要求同步相同说法; 这三处同样把 Example 4 说成有 A-D | 对。Gemini 只有合指写法, 不改 |
+| tag 用附注标签 | 便于说明; v1.5 为轻量标签, 不影响 `--verify-tag` | 可接受 |

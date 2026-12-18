@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-18 (14 四平台包按 kb-2026.11.28 重生, v1.6 候选四平台实测 16/16, 待主人发布决定)
+> 最后更新: 2026-12-18 (14 四平台包按 kb-2026.11.28 重生, v1.6 已发布并上线)
 
 ---
 
@@ -23,7 +23,7 @@
 | **11 旁枝** README 作品展示改版 | ✅ 已上线 (2026-12-10) | README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 已合入 main | GitHub 设置 (topics / 社交预览) 主人手动; 记录 `.work/11_readme_redesign/README.md` |
 | **12 旁枝** 对外内容审查 | 🟢 本仓条目已改, 待合入 | 2026-12-10 审查清单中属于本仓的条目已改 (分支 `hakupao/content-polish-pedia`, 本地提交, **未推送**) | 合入 main → 「网站更新」; 待主人决定的事项见审查清单「需要主人决定」节 |
 | **13 旁枝** 多平台部署刷新 (v1.5) | ✅ 已上线 (2026-12-10) | 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 已合入 main; GitHub Release v1.5 (标签指 `7a148406`, 4 个 ZIP); 站点平台页 4 个下载链接已上线; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布 | 主人可选: OWNER_CHECKLIST C5 / D5 / E2-E4、F3 是否另打 tag; 后续: 按当前 KB 重生四平台包; Claude Skills 待 KB 合并到 ≤200 文件; GPT→plugin 另开任务; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` |
-| **14 旁枝** 四平台包按当前 KB 重生 (v1.6 候选) | 🟡 候选完成并实测 16/16 (2026-12-18), 待发布决定 | `releases/v1.6/` 由 kb-2026.11.28 重生 (含 194 处补修); 809 段原样核对全一致; 规则 A 23/24; 手写 Gemini 04 已全文修订 (216 处) 且四份指令对齐 19 处, 独立复核 PASS; 实测后修了 Claude 09 缺 Method A–D 小标题 (独立复核 PASS); 站点改动已提交到分支但未合入, 下载仍为 v1.5 | 主人决定 v1.6 是否发布 (`.work/14_platforms_kb_refresh/REPORT.md` §5) |
+| **14 旁枝** 四平台包按当前 KB 重生 (v1.6) | ✅ 已上线 (2026-12-18) | `releases/v1.6/` 由 kb-2026.11.28 重生; Gemini 04 全文修订 + 指令对齐; 四平台实测 16/16; 已合入 main; GitHub Release v1.6 (标签指 `cd48c78e`, 4 个 ZIP, 未设 Latest); 站点平台页 4 个 v1.6 下载链接已上线, sha256 核对一致 | 可选: Claude 09/10 h2/h3 分组标题; Claude 09 修复上平台复测; 复盘 `.work/14_platforms_kb_refresh/RETROSPECTIVE.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞
@@ -61,5 +61,5 @@ RAG 问答服务已拆到独立的公开仓 [hakupao/sdtm-rag](https://github.co
 - 07 旁枝 → `.work/meta/worklog/phase07_website.md` + `.work/07_website/phase{6,7,8,9}/PLAN.md`
 - Phase 6.5 多平台部署 (2026-06-15 冻结, 历史只读) → `archive/ai_platforms/SYNC_BOARD.md` + `retrospectives/` + `releases/v1.{0-4}/`
 - 13 多平台部署刷新 (2026-12-10 解冻) → `.work/13_platforms_refresh/PLAN.md` + `releases/v1.5/`
-- 14 四平台包按新 KB 重生 (v1.6 候选) → `.work/14_platforms_kb_refresh/PLAN.md` + `releases/v1.6/`
+- 14 四平台包按新 KB 重生 (v1.6 已发布) → `.work/14_platforms_kb_refresh/PLAN.md` + `releases/v1.6/`
 - refactor v1 → `.work/refactor_v1/PLAN.md` + `_progress.json` + `phase_meta_refactor.md`

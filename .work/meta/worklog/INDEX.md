@@ -18,7 +18,7 @@
 | `phase_jp_delivery.md` | docs/jp/ iTMS 様 納品 (Chain J) | 98 | 2026-06-15 | **FROZEN** — 线 CLOSED 冻结, 不再 append |
 | `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | (new) | 2026-11-26 | T 阶段 close 时 append |
 | `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | (new) | 2026-12-10 | 后续工作 (重生四包 / Claude Skills) 时 append |
-| `phase14_platforms_kb_refresh.md` | 14 四平台包按 kb-2026.11.28 重生 (v1.6 候选, 未发布) | (new) | 2026-12-18 | 实测 / 发布时 append |
+| `phase14_platforms_kb_refresh.md` | 14 四平台包按 kb-2026.11.28 重生 (v1.6, 2026-12-18 发布) | (new) | 2026-12-18 | 实测 / 发布时 append |
 | `phase_meta_refactor.md` | refactor v1 段 1/2/3 (Chain REFACTOR-v1) | (生成) | 2026-05-06 | 段 close 时 append, 段 3 close 后可归档 |
 
 ## 按 Phase 反向查找
@@ -39,7 +39,7 @@
 | 07 Release (公司发布) | `phase_07_release.md` | **CLOSED 冻结** — v1.0-v1.4 全 closed (tag v1.4-company-release) |
 | docs/jp 旁枝 | `phase_jp_delivery.md` | **CLOSED 冻结** 2026-06-15 — 停于 P0 2/4 + 01 v1.1-draft |
 | 10 旁枝 (Tier B 补修) | `phase10_tier_b_repair.md` | 完成 2026-11-28 (标签 `kb-2026.11.28`) |
-| 14 旁枝 (四包按新 KB 重生) | `phase14_platforms_kb_refresh.md` | v1.6 候选 2026-12-18, 待实测与发布决定 |
+| 14 旁枝 (四包按新 KB 重生) | `phase14_platforms_kb_refresh.md` | v1.6 已发布并上线 2026-12-18 |
 | refactor v1 (临时) | `phase_meta_refactor.md` | 段 2 close 2026-05-06 |
 
 ## 写入约定

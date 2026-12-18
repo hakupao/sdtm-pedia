@@ -49,3 +49,14 @@
 - build 49 页、vitest 65/65、e2e 31/31、两个 validator rc=0。
 - 待主人: v1.6 发布; 可选修 RS / RELREC / TE 的 h2/h3 标题丢失 (REPORT §5)。
 
+
+## 2026-12-18 — 发布 v1.6 + 站点上线 (阶段收口)
+
+- 主人授权「修好后直接发布」(派单 task_9e139cee652d): 合入 main、push、v1.6 tag、Release、站点下载切 v1.6。
+- 发布前小修 (bot 受托代裁) `ad405612`: Claude 指令 L28/L99/L117 与 ChatGPT L80 改为「Examples 1-3 有 Method A-D, Example 4 只有 A 和 D」(按 KB `domains/PC/examples.md`);
+  CHANGELOG / KNOWN_LIMITATIONS / KB_VERSIONS (`65bd3113`) / README 去掉「候选」。未做独立复核 (派单禁子代理), 证据为 KB 小标题 grep。
+- 站点 `f6f79753`: downloads.json 切 v1.6, 平台页提示与 archive note 去掉候选, e2e 断言 v1.6 链接。build 49 页、vitest 65/65、e2e 31/31、live docs 42。
+- `cd48c78e` BUILD_MANIFEST (干净提交 `65bd3113` 上重建); ZIP 解压与 `git archive` 逐一 `diff -r` 一致。
+- push main (745264be..cd48c78e, 快进); 标签 `v1.6` → `cd48c78e`; Release https://github.com/hakupao/sdtm-pedia/releases/tag/v1.6 (4 个 ZIP, 未设 Latest, Latest 仍为 kb-2026.11.28)。
+- 线上: Cloudflare Pages check-run success; 三语平台页各 4 个 v1.6 链接; 4 个下载 HTTP 200 且 sha256 = BUILD_MANIFEST。截图与命令见 `.work/14_platforms_kb_refresh/evidence/step_15_release.md`。
+- 遗留 (可选): Claude 09/10 h2/h3 分组标题 (RS/RELREC/TE); bucket 42 说明; Claude 09 修复与 Example 4 措辞未上平台复测。

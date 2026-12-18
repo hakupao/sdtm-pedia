@@ -43,7 +43,7 @@ Then summarize to the user: current status, open issues, and suggested next step
   正文一段英文: 修复范围、改动文件数 (`git diff --shortstat <上个 kb tag> <tag> -- knowledge_base`)、
   sdtm-rag 钉在此 tag、compare 链接 (样例: Release `kb-2026.11.28`) →
   提醒用户到 sdtm-rag 仓说「KB 更新」, submodule 钉到该 tag
-- **「网站更新」** — 改 `web/` 或 `releases/v1.5/` → `cd web && npm ci && npm run build`
+- **「网站更新」** — 改 `web/` 或 `releases/v1.6/` → `cd web && npm ci && npm run build`
   (页数不应无故变化) → commit + push → 确认 Cloudflare Pages 部署成功、
   https://sdtm.bojiangz.com/ 正常
 - **「收尾」/「wrap up」/「提交收尾」** — 见下方 Session Wrap-up
@@ -59,14 +59,14 @@ Full chain definitions are in `.work/MANIFEST.md`.
 |------|-------|
 | Knowledge base (产品本体) | `knowledge_base/` |
 | Source files (PDF/xlsx, gitignored) | `source/` |
-| 发布包 v1.0-v1.4 (冻结) / v1.5 (web 读 v1.5) | `releases/v1.{0-5}/` |
+| 发布包 v1.0-v1.5 (冻结) / v1.6 (web 读 v1.6) | `releases/v1.{0-6}/` |
 | Web 站点 (Astro; prod sdtm.bojiangz.com, 亦 sdtm-pedia.pages.dev) | `web/` |
 | Web 落地页数据 (数字查法 / 63 域 / 作者) | `web/src/data/{showcase.ts,domains.json,author.ts}` |
 | 构建 / 校验工具 | `tools/build_release.sh`, `tools/build_claude_skill.py`, `tools/check_links.py` |
 | 新旧路径对照 (2026-11-25 重组) | `docs/PATH_MAP.md` |
 | 已收口工作线 (只读) | `archive/` (deep_verification / ai_platforms / jp_delivery / legacy) |
 | 多平台部署 v1.5 刷新 (2026-12 解冻) | `.work/13_platforms_refresh/{PLAN,OWNER_CHECKLIST}.md` |
-| 四包按新 KB 重生 (v1.6 候选; 复跑 work/regen.sh) | `.work/14_platforms_kb_refresh/{PLAN,TEST_PLAN}.md` |
+| 四包按新 KB 重生 (v1.6 已发布; 复跑 work/regen.sh) | `.work/14_platforms_kb_refresh/{PLAN,TEST_PLAN}.md` |
 | 06 深审入口 + 终态数字 | `archive/deep_verification/{PLAN,RETROSPECTIVE}.md` |
 | Tier B 补修入口 + 复盘 | `.work/10_tier_b_repair/{PLAN,RETROSPECTIVE,HANDOFF}.md` |
 | PDF 笔误登记 (KB≠PDF 先查) | `.work/10_tier_b_repair/work/t2_pdf_typo_registry.jsonl` |
