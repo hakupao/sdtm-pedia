@@ -17,20 +17,23 @@
 | `97d8de25` | 第二轮: Gemini 04 全文修订; SKILL.md token 表与 2 处指针; 三份指令的 Method A–D 措辞; CHANGELOG / 已知局限 / 平台对比三语 |
 | `fe8fe307` | 第二轮: 修订脚本 6 个、6 轮复核报告、4 份失败归档、V5 补丁与证据、Playwright 证据、PLAN / RETRO / worklog / PROGRESS |
 | `b89d0a82` | 第二轮: README 三语、Gemini 教程三语、KB_VERSIONS.json 不再说 04「沿用 v1.5」 |
-| `beec7ea0` | 在干净提交 `b89d0a82` 上重建的 `releases/v1.6/BUILD_MANIFEST.json` |
-| (本报告所在提交) | REPORT 第二轮内容、`evidence/step_13_tests.md` 测试结果 |
+| `beec7ea0` | 在干净提交 `b89d0a82` 上重建的 `releases/v1.6/BUILD_MANIFEST.json` (已被 `8db2d06b` 取代) |
+| `21192d16` | REPORT 第二轮内容、`evidence/step_13_tests.md` 测试结果 |
+| `41ef829f` | 第二轮收尾: Gemini 04 第七轮 (#208-217); 四份指令对 KB 对齐 19 处 (I1-I19); 复核 r7-r9、attempt 7 / S13 attempt 1 归档; CHANGELOG / 已知局限三语与索引同步 |
+| `8db2d06b` | 在干净提交 `41ef829f` 上重建的 `releases/v1.6/BUILD_MANIFEST.json` |
+| (本报告所在提交) | REPORT 与 `evidence/step_13_tests.md` 的新 ZIP 哈希和测试结果 |
 
 ## 2. 四个包
 
 上传目录的根是 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/releases/v1.6/self_deploy/`。
-ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundles/` (gitignored), 由 `bash tools/build_release.sh v1.6 --skip-jp` 在干净提交 `b89d0a82` 上生成。
+ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundles/` (gitignored), 由 `bash tools/build_release.sh v1.6 --skip-jp` 在干净提交 `41ef829f` 上生成。
 
 | 平台 | 上传目录 | 文件数 | 大小 | ZIP | ZIP 字节 | ZIP sha256 |
 |---|---|---|---|---|---|---|
-| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.72 MiB, 约 134 万 tokens | `claude_bundle_v1.6.zip` | 830,933 | `3150d55e85c3f633b6e41b89de881d2188dfff5262c070421a07b180abe9a107` |
-| ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9.51 MiB; 单文件最大约 105 万 tokens | `chatgpt_bundle_v1.6.zip` | 1,590,919 | `1f6580859778ec3c34f5fb8f81929f4ccda999718e05acc7cb21474ca490acc9` |
-| Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,562,802 B (2.44 MiB), 约 72.8 万 tokens | `gemini_bundle_v1.6.zip` | 578,599 | `8b63f8b0ab1f2f070a896ff7ec747aaf2dc71aef6702a551145bff4e38cf2e98` |
-| Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 9.56 MiB; 单来源最大 30.2 万词 | `notebooklm_bundle_v1.6.zip` | 1,679,732 | `6b298c01b67783948bcaf07a81c334576022417af5931af2d0c86717035139e9` |
+| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.72 MiB, 约 134 万 tokens | `claude_bundle_v1.6.zip` | 830,948 | `806c3f6d6ab4ca8ae63a52bb6d7ebd7c46ff17344f518ac1f5dc67d0bc789037` |
+| ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9.51 MiB; 单文件最大约 105 万 tokens | `chatgpt_bundle_v1.6.zip` | 1,590,926 | `08ee155099f96a5256ed35ab56363d1d434f810a0f89d7b4eb6cac1c665421ac` |
+| Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,563,167 B (2.44 MiB), 约 72.8 万 tokens | `gemini_bundle_v1.6.zip` | 578,724 | `2ec6b6e33ad7f1a36abb1540f0d24915682ce37854a24e9c6b9ab32e85e6bca7` |
+| Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 9.56 MiB; 单来源最大 30.2 万词 | `notebooklm_bundle_v1.6.zip` | 1,679,869 | `52510e8c7dd53169184140138da92b6c9750c35b4fd67ba68b7e694d3478b985` |
 
 - 四个 ZIP 共 91 个文件, 与已提交文件逐字节比对一致。
 - 平台上限: ChatGPT (≤25 文件, 单文件 ≤2M tokens)、Gemini (≤100 文件)、Notebook (≤50 来源, ≤50 万词/来源) 都在上限内。Claude Context 能否装下需要网页实测; 装不下时删 `13a`、`13c` (约 0.18M tokens)。
@@ -113,7 +116,7 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 - 写作方与复核方分离 (规则 D): 写作方为本 worker 主会话, 复核方为 verifier / critic 子代理, 只读, 每轮先从 9b29d49c 复跑修订链并 `cmp` 一致再审。
 - 复核覆盖范围: 每轮逐条复核; 全文按 Core / 变量存在与命名 / 域名 / 计数 / 指针 5 类脚本扫描; §8 64 行程序全比对; DM §4.a 专项; 111 行规则性措辞人工核对。没有规则性措辞的叙述句没有逐句人工通读 (`evidence/step_10_audit_r5.md`)。KNOWN_LIMITATIONS 已写明 04 与 01-03 不一致时以知识库文件为准。
 
-## 7. 测试结果 (在 `beec7ea0` 上)
+## 7. 测试结果 (在 `8db2d06b` 上)
 
 | 项 | 命令 | 结果 |
 |---|---|---|
