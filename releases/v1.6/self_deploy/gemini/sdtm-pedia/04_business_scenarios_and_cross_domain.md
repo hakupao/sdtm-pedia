@@ -951,7 +951,7 @@ RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定
 - PPTESTCD / PPTEST (如 "AUCIFO" / "CMAX")
 - PPORRES / PPSTRESC / PPSTRESN
 - PPRFTDTC (reference time point date — **同时作为 PC↔PP 软链接**, 见 §1.24b)
-- PPGRPID (Perm — 在 PP 内分组相关参数, 用于 RELREC Method A/C, 见 §1.24b)
+- PPGRPID (Perm — 在 PP 内分组相关参数, 用于 RELREC Method A/B, 见 §1.24b)
 
 **PC vs PP 区别**:
 - PC = 血药浓度 (原始采样数据)
@@ -986,7 +986,7 @@ RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定
 
 **推荐选择**:
 - 首选 Method A 当所有 PP 参数共用所有 PC 浓度 (最常见 NCA 场景, 记录数最少)
-- Method D 用于实现门槛低 (无 GRPID 编排, 但 relrec.xpt 行数 = PC 浓度数 × 相关 PP 参数数)
+- Method D 用于实现门槛低 (无 GRPID 编排, 但每个 RELID 下 relrec.xpt 行数 = 相关 PC 浓度数 + 相关 PP 参数数, 如 KB 示例 12 + 7 = 19 行)
 - analysis dataset metadata 是 RELREC 之外的合法替代 (满足 regulatory 文档要求)
 
 **Anti-pattern**:
@@ -994,7 +994,7 @@ RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定
 - ❌ 跨 USUBJID 共用 PCGRPID/PPGRPID → 违反 --GRPID 同 subject scope
 - ❌ Method A 同时填 PCSEQ + PCGRPID → 应择一 (Method A 用 GRPID, Method D 用 SEQ)
 
-**源路径**: `knowledge_base/domains/PC/assumptions.md` §6.3.5.9 + §6.3.5.9.3 (Methods A-D 表格 + relrec.xpt 样例), `knowledge_base/domains/PP/examples.md` (PPGRPID 共享表格 + Method B/C/A 示例)
+**源路径**: `knowledge_base/domains/PC/assumptions.md` §6.3.5.9 + §6.3.5.9.3 (Methods A-D 表格 + relrec.xpt 样例), `knowledge_base/domains/PC/examples.md` §6.3.5.9.3 (Methods A-D 四个 worked examples + relrec.xpt 表), `knowledge_base/domains/PP/examples.md` (PPGRPID 共享表格; 指回 PC 示例)
 
 ---
 

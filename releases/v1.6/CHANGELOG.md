@@ -18,7 +18,7 @@ title: "Changelog"
 | --- | --- | --- | --- |
 | Claude Projects | 2026-05-22 | `kb-2026.11.28` | 8 of 19 |
 | ChatGPT Projects | 2026-05-22 | `kb-2026.11.28` | 6 of 9 |
-| Gemini Skills | 2026-05-20 | `kb-2026.11.28` (files 01–03); file 04 hand-written, unchanged | 3 of 4 reference files |
+| Gemini Skills | 2026-05-20 | `kb-2026.11.28` (files 01–03); file 04 is hand-written, 3 lines corrected | 4 of 4 reference files |
 | Gemini Notebook | 2026-05-22 | `kb-2026.11.28` | 33 of 42 sources |
 
 The bundles now include the 194 knowledge base files revised since v1.4. Controlled terminology files are unchanged, so the terminology files in each bundle are the same as in v1.5. Deployment methods, file names and file counts are unchanged.
@@ -35,7 +35,7 @@ The bundles now include the 194 knowledge base files revised since v1.4. Control
 ### Verification
 
 - Every merged segment taken verbatim from the knowledge base (809 segments in the ChatGPT, Gemini, Gemini Notebook and Claude files) was compared with `kb-2026.11.28`: all identical. Per-domain counts of variables, assumptions and examples in the condensed Claude files match the knowledge base.
-- Sample check (Rule A): 24 revised passages, 6 per platform, checked by an independent reviewer against the knowledge base; see `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`.
+- Sample check (Rule A): 24 revised passages, 6 per platform, checked by an independent reviewer against the knowledge base. All 23 passages in the script-generated files match. In the hand-written Gemini file 04, three statements in the PC–PP RELREC section were corrected (a source pointer, the Method D row count, and the methods that use PPGRPID); other known errors in that file that date from earlier releases are not fixed in this version. See `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`.
 - The v1.6 bundles have not yet been deployed and tested on the platforms.
 
 ---

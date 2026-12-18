@@ -1,7 +1,7 @@
 {
   "version": "v1.6",
-  "built_at": "2026-12-18T01:07:11Z",
-  "git_commit": "65a0a770456205476e1448a1073377654c8b42b1",
+  "built_at": "2026-12-18T01:18:32Z",
+  "git_commit": "77e4db999fabdd9d7493607e1630faf9c25d60a7",
   "source_md_count": 417,
   "kb_versions": {
   "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
@@ -32,7 +32,7 @@
   "artifacts": [
     {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590843, "sha256": "232e6691a1dd0c0cf839791fc57ed6766866a3ce9805144d74350653285a63e3"},
     {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 830870, "sha256": "372554c4176de3dcc4076f390ffadccfc9db5305a2551525b37da0a79e872df7"},
-    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 575996, "sha256": "37238ad0ea2642cf88bb9b97ef316b6e90efab905c3bfe5a28cbf21733a71657"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 576056, "sha256": "5922c0682ad50b6137207e8cea1966bffb7ab48e79e9c2f8db923b86998dc650"},
     {"path": "web/dist-bundles/notebooklm_bundle_v1.6.zip", "size": 1679732, "sha256": "6b298c01b67783948bcaf07a81c334576022417af5931af2d0c86717035139e9"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
     {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
