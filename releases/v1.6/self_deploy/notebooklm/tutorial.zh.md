@@ -4,14 +4,14 @@
 
 > **平台变更**：NotebookLM 已于 2026-07-16 更名为 **Gemini Notebook**，仍是独立产品；Google 在 Workspace 更新公告中说明，原有的共享 notebook 和链接会自动重定向（2026-12-10 实测：`notebooklm.google.com/notebook/…` 旧链接会跳转到 `notebook.google.com/notebook/…` 的同一 notebook）。部署步骤与 v1.4 基本相同，主要变化是名称，以及免费版即可容纳本包。
 >
-> **知识库版本**：本包的来源文件随 v1.4 生成，对应 2026-05-22 版知识库，尚未包含 2026-11-28 知识库补修（`kb-2026.11.28`，共修订 194 个文件）。需要最新内容时，请直接查阅 GitHub 上本仓库的 `knowledge_base/`。
+> **知识库版本**：本包的来源文件按 2026-11-28 版知识库（`kb-2026.11.28`）重新生成，已包含 v1.4 之后的全部知识库修订（至 `kb-2026.11.28`，共 194 个文件）。
 
 ## 部署前确认
 
 | 项目 | 说明 |
 | --- | --- |
 | 账号 | Google 账号即可免费使用；免费版每个 notebook 最多 50 个来源，足以容纳本包。付费档（Plus / Pro / Ultra）放宽来源数和使用额度。 |
-| 部署资料 | 本包 `instructions.md`（聊天指令，约 8,100 字符）和 `uploads/` 下的 42 个来源文件，合计约 9.4 MB。`uploads/MANIFEST.md` 是清单，不要上传。 |
+| 部署资料 | 本包 `instructions.md`（聊天指令，约 8,100 字符）和 `uploads/` 下的 42 个来源文件，合计约 9.6 MB。`uploads/MANIFEST.md` 是清单，不要上传。 |
 | 数据合规 | 确认组织允许在 Gemini Notebook 中使用上述资料，并遵守数据安全要求。 |
 
 ## 平台上限与本包
@@ -27,7 +27,7 @@
 
 1. 打开 Gemini Notebook（https://notebook.google.com/ ），新建 notebook，名称例如 `SDTM Pedia - Internal Reference`。
 2. 在左侧点击 **Add sources**（或在新建弹窗中选择 **Upload a source**），上传 `uploads/` 下的 42 个来源文件，不要上传 `MANIFEST.md`。
-3. 等待全部来源处理完成，确认来源列表共 42 项。从 v1.4 的 notebook 升级时来源文件无需替换（与 v1.4 逐字节一致）；仅 v1.2 及更早的 notebook 需删除旧来源 `25_td_meta_ti_ts_oi.md`（新文件为 `25_td_meta_ti_ts_oi_di.md`）。
+3. 等待全部来源处理完成，确认来源列表共 42 项。从 v1.5 或更早版本的 notebook 升级时，42 个来源中有 33 个内容已更新，建议删除全部旧来源后重新上传；仅 v1.2 及更早的 notebook 需删除旧来源 `25_td_meta_ti_ts_oi.md`（新文件为 `25_td_meta_ti_ts_oi_di.md`）。
 4. 在 **Chat** 面板选择 **Configure Chat**，选择 **Custom**，粘贴 `instructions.md` 的全部内容，按需选择回答长度后保存。
 5. 按下方「基础验证」提问，确认回答正常。
 

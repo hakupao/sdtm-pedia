@@ -5,7 +5,7 @@ order: 0
 title: "README"
 ---
 
-# SDTM Pedia v1.5
+# SDTM Pedia v1.6
 
 SDTM Pedia 是一个面向临床研究数据标准的 AI 辅助知识库，帮助用户更快查询 CDISC SDTM 变量、域、受控术语和跨域关系，并在回答中保留可回查的依据。
 
@@ -29,9 +29,9 @@ SDTM Pedia 是一个面向临床研究数据标准的 AI 辅助知识库，帮�
 
 ## 平台入口
 
-本版本提供四种部署方式：Claude Projects、ChatGPT Projects、Gemini Skills 和 Gemini Notebook（原 NotebookLM）。ChatGPT 自定义 GPT 定于 2026-12-11 退役，Gemini Gems 在个人账号上已于 2026-11-17 转为只读并将于 2026-12-17 移除，v1.5 因此改用上述替代方式。普通用户通常只需要访问已经配置好的实例；需要自行配置或维护实例的管理员，可查看对应平台的管理员部署指南。
+本版本提供四种部署方式：Claude Projects、ChatGPT Projects、Gemini Skills 和 Gemini Notebook（原 NotebookLM）。ChatGPT 自定义 GPT 定于 2026-12-11 退役，Gemini Gems 在个人账号上已于 2026-11-17 转为只读并将于 2026-12-17 移除，因此自 v1.5 起改用上述替代方式。普通用户通常只需要访问已经配置好的实例；需要自行配置或维护实例的管理员，可查看对应平台的管理员部署指南。
 
-知识库版本：四个平台的包均沿用 v1.4 发布包中的文件（2026-05-22 版知识库；Gemini 参考文件为 2026-05-20 版），尚未包含 2026-11-28 的 194 个文件修订。
+知识库版本：四个平台的包均按 2026-11-28 版知识库（`kb-2026.11.28`）重新生成，已包含 v1.4 之后修订的 194 个文件；Gemini 的业务场景文件为人工编写，沿用 v1.5。
 
 ## 重要边界
 

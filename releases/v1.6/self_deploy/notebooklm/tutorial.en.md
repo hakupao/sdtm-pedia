@@ -4,14 +4,14 @@ This guide is for administrators who deploy SDTM Pedia in Gemini Notebook themse
 
 > **Platform change**: NotebookLM was renamed **Gemini Notebook** on 2026-07-16 and remains a standalone product; Google's Workspace update notes that existing shared notebooks and links redirect automatically (tested on 2026-12-10: an old `notebooklm.google.com/notebook/…` link opens the same notebook at `notebook.google.com/notebook/…`). The deployment steps are largely the same as in v1.4. The main changes are the name and the fact that the free plan can hold this bundle.
 >
-> **Knowledge base version**: the source files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, see `knowledge_base/` in this project's GitHub repository.
+> **Knowledge base version**: the source files in this bundle were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include every knowledge base revision since v1.4 (through `kb-2026.11.28`, 194 files).
 
 ## Before You Start
 
 | Item | Details |
 | --- | --- |
 | Account | Any Google account can use it at no charge. The free plan allows up to 50 sources per notebook, which is enough for this bundle. Paid plans (Plus / Pro / Ultra) raise the source and usage limits. |
-| Material | `instructions.md` (chat instructions, about 8,100 characters) and the 42 source files in `uploads/`, about 9.4 MB in total. `uploads/MANIFEST.md` is a list of contents; do not upload it. |
+| Material | `instructions.md` (chat instructions, about 8,100 characters) and the 42 source files in `uploads/`, about 9.6 MB in total. `uploads/MANIFEST.md` is a list of contents; do not upload it. |
 | Data compliance | Confirm that your organization permits this material to be used in Gemini Notebook and that data-security requirements are met. |
 
 ## Platform Limits and This Bundle
@@ -27,7 +27,7 @@ This guide is for administrators who deploy SDTM Pedia in Gemini Notebook themse
 
 1. Open Gemini Notebook (https://notebook.google.com/) and create a notebook, for example `SDTM Pedia - Internal Reference`.
 2. Click **Add sources** on the left (or **Upload a source** in the creation dialog) and upload the 42 source files from `uploads/`. Do not upload `MANIFEST.md`.
-3. Wait until all sources finish processing and confirm that the source list shows 42 items. When upgrading a v1.4 notebook, no source needs replacing (the files are byte-identical to v1.4); only notebooks from v1.2 or earlier need the old source `25_td_meta_ti_ts_oi.md` deleted (the new file is `25_td_meta_ti_ts_oi_di.md`).
+3. Wait until all sources finish processing and confirm that the source list shows 42 items. When upgrading a notebook built from v1.5 or earlier, 33 of the 42 sources have changed, so delete all old sources and upload the files again; only notebooks from v1.2 or earlier need the old source `25_td_meta_ti_ts_oi.md` deleted (the new file is `25_td_meta_ti_ts_oi_di.md`).
 4. In the **Chat** panel, select **Configure Chat**, choose **Custom**, paste the full contents of `instructions.md`, choose a response length if needed, and save.
 5. Ask the questions in Basic Verification below.
 

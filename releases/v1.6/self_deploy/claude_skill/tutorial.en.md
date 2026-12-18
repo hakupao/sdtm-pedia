@@ -2,7 +2,7 @@
 
 This guide is for administrators who deploy SDTM Pedia as a Claude skill. The skill consists of `SKILL.md` (name, description and usage rules) and the complete knowledge base (the `kb/` folder, 296 Markdown files). Based on its description, Claude loads the skill automatically for SDTM questions and reads the relevant files as needed.
 
-> **Knowledge base version**: this skill contains the knowledge base as of 2026-11-28 (`kb-2026.11.28`), the newest content among the v1.5 bundles; the bundles for the other four platforms remain at the 2026-05-22 version. Unlike the other bundles, this skill is not compressed or merged: it includes the full variable definitions, assumptions, examples and controlled terminology values.
+> **Knowledge base version**: this skill contains the knowledge base as of 2026-11-28 (`kb-2026.11.28`), the same version as the other four v1.6 bundles. Unlike the other bundles, this skill is not compressed or merged: it includes the full variable definitions, assumptions, examples and controlled terminology values.
 
 ## Before You Start
 
@@ -10,7 +10,7 @@ This guide is for administrators who deploy SDTM Pedia as a Claude skill. The sk
 | --- | --- |
 | Account | The Claude Help Center lists skills for Free, Pro, Max, Ultra, Team and Enterprise. The Claude developer documentation lists custom skills for paid plans only. The two sources differ; what your account shows takes precedence. |
 | Code execution | Code execution must be on. On individual plans, turn on **Code execution and file creation** (called **Create and edit files** in the updated layout) under **Settings > Capabilities**. On Team / Enterprise plans, organization owners control it (on by default for Team). |
-| Material | `sdtm-pedia-skill_v1.5.zip` from the release page (about 1.8 MB; the ZIP root is the `sdtm-pedia/` folder), or the `sdtm-pedia/` folder in this bundle, zipped yourself with the folder at the root of the ZIP. |
+| Material | `sdtm-pedia-skill_v1.6.zip` from the release page (about 1.8 MB; the ZIP root is the `sdtm-pedia/` folder), or the `sdtm-pedia/` folder in this bundle, zipped yourself with the folder at the root of the ZIP. |
 | Data compliance | Confirm that your organization permits this material to be used in Claude and that data-security requirements are met. |
 
 ## Platform Requirements and This Bundle
@@ -26,7 +26,7 @@ This guide is for administrators who deploy SDTM Pedia as a Claude skill. The sk
 ## Deployment Steps (claude.ai)
 
 1. Turn on code execution as described above.
-2. Click **Plugins** in the left sidebar (or go to claude.ai/plugins), click **Add**, choose **Upload plugin**, and select `sdtm-pedia-skill_v1.5.zip`. If your sidebar still shows **Customize**, go to **Customize > Skills**, click **+**, choose **+ Create skill**, then **Upload a skill**.
+2. Click **Plugins** in the left sidebar (or go to claude.ai/plugins), click **Add**, choose **Upload plugin**, and select `sdtm-pedia-skill_v1.6.zip`. If your sidebar still shows **Customize**, go to **Customize > Skills**, click **+**, choose **+ Create skill**, then **Upload a skill**.
 3. After the upload, confirm that `sdtm-pedia` appears in the list and that its switch is on. Claude does not use a skill whose switch is off.
 4. Start a conversation and ask an SDTM question. According to the official documentation, Claude invokes the skill automatically based on its description; you do not need to select it. Ask the questions in Basic Verification below.
 

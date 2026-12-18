@@ -22,12 +22,12 @@ SDTM Pedia offers four deployment options. They differ mainly in plan requiremen
 
 | Option | Plan Requirement | Sharing | Knowledge Base | Notes |
 | --- | --- | --- | --- | --- |
-| Claude Projects | Pro / Max / Ultra / Team / Enterprise (this bundle relies on project retrieval, which Free lacks) | Organization sharing on Team / Enterprise only | 2026-05-22 | Use classic projects; projects on the new version (beta) cannot be shared |
-| ChatGPT Projects | Go / Plus or higher (Free allows only 5 files per project) | Invitation or join by link; collaborators: Free 5, Go / Plus 10, Pro and business plans 100 | 2026-05-22 | Custom GPTs scheduled to retire on 2026-12-11; a shared project is collaboration, not a public demo |
-| Gemini Skills | Signed-in personal Google account, aged 18 or over; free and paid plans not distinguished | Web app only, by email (Viewer / Editor) | 2026-05-20 | Gems replaced by skills; not regression-tested since v1.4 |
-| Gemini Notebook | Free (50 sources); paid plans raise limits | By email (up to 50 people on personal accounts) or public link (Google sign-in required) | 2026-05-22 | Answers only from uploaded sources; says so when a question is out of scope |
+| Claude Projects | Pro / Max / Ultra / Team / Enterprise (this bundle relies on project retrieval, which Free lacks) | Organization sharing on Team / Enterprise only | 2026-11-28 | Use classic projects; projects on the new version (beta) cannot be shared |
+| ChatGPT Projects | Go / Plus or higher (Free allows only 5 files per project) | Invitation or join by link; collaborators: Free 5, Go / Plus 10, Pro and business plans 100 | 2026-11-28 | Custom GPTs scheduled to retire on 2026-12-11; a shared project is collaboration, not a public demo |
+| Gemini Skills | Signed-in personal Google account, aged 18 or over; free and paid plans not distinguished | Web app only, by email (Viewer / Editor) | 2026-11-28 | Gems replaced by skills; not regression-tested since v1.4 |
+| Gemini Notebook | Free (50 sources); paid plans raise limits | By email (up to 50 people on personal accounts) or public link (Google sign-in required) | 2026-11-28 | Answers only from uploaded sources; says so when a question is out of scope |
 
-All four bundles are at the 2026-05 versions and do not yet include the 194 files revised in the 2026-11-28 knowledge base repair.
+All four bundles were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`); the Gemini business scenario file is hand-written and carried over from v1.5.
 
 ## How To Choose
 
@@ -37,4 +37,4 @@ If you are an administrator, first maintain one stable, access-controlled, light
 
 ## Quality Context
 
-The 17-question test-set scores are historical records from April–May 2026 on the former deployment methods (Claude Projects, ChatGPT GPT, Gemini Gem, NotebookLM). The v1.5 deployment methods have not been re-run on the test set; they had only a Basic Verification smoke test on 2026-12-10. Platforms differ in style and conservatism, so formal work should be verified against official standards and team procedures.
+The 17-question test-set scores are historical records from April–May 2026 on the former deployment methods (Claude Projects, ChatGPT GPT, Gemini Gem, NotebookLM). The deployment methods used since v1.5 have not been re-run on the test set; the v1.5 bundles had only a Basic Verification smoke test on 2026-12-10, and the v1.6 bundles have not yet been tested on the platforms. Platforms differ in style and conservatism, so formal work should be verified against official standards and team procedures.

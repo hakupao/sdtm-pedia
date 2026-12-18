@@ -5,7 +5,43 @@ order: 60
 title: "Changelog"
 ---
 
-# SDTM Knowledge Base — Release v1.5 Changelog (EN)
+# SDTM Knowledge Base — Release v1.6 Changelog (EN)
+
+> Version: v1.6 candidate (prepared 2026-12-18; not tagged or published)
+> Previous release: `v1.5` (2026-12-10)
+> Driver: the four v1.5 bundles still carried the 2026-05 knowledge base; v1.6 regenerates them from the current knowledge base (`kb-2026.11.28`).
+
+## v1.6 — Knowledge base refresh of the four bundles
+
+### Knowledge base
+
+| Bundle | v1.5 | v1.6 | Files changed |
+| --- | --- | --- | --- |
+| Claude Projects | 2026-05-22 | `kb-2026.11.28` | 8 of 19 |
+| ChatGPT Projects | 2026-05-22 | `kb-2026.11.28` | 6 of 9 |
+| Gemini Skills | 2026-05-20 | `kb-2026.11.28` (files 01–03); file 04 hand-written, unchanged | 3 of 4 reference files |
+| Gemini Notebook | 2026-05-22 | `kb-2026.11.28` | 33 of 42 sources |
+
+The bundles now include the 194 knowledge base files revised since v1.4. Controlled terminology files are unchanged, so the terminology files in each bundle are the same as in v1.5. Deployment methods, file names and file counts are unchanged.
+
+### Changes
+
+- Bundles regenerated with the original merge scripts, run on the current knowledge base. The scripts were first re-run on the v1.4 knowledge base and reproduced the v1.4 files.
+- Five script issues that would have dropped content without an error on the current knowledge base were fixed: the variable index headings are now in English; the Claude spec table would have dropped its Notes column; MB examples (and PC, RELREC and RS examples) were not recognized in the Claude example files; the CT count in the Claude variable index was fixed at 135 (now 147).
+- As a result, the Claude example files now contain the RELREC and RS example tables, which were missing in v1.5, and the MB and PC (§6.3.5.9.3, Methods A–D) examples now carry their example headings.
+- Claude instructions: file descriptions corrected (19 files of about 1.34 million tokens; chapters in full) and the source of the Method A–D mapping now points to the PC examples. Gemini skill instructions: token counts and the same source pointer updated.
+- The "Method label mapping" table that the knowledge base had added to the PP examples was removed in the knowledge base repair (it is not in the PDF), so it is no longer in the bundles; the instructions keep the mapping.
+- Guides, README, Platform Selection and Known Limitations updated for the new knowledge base version and sizes.
+
+### Verification
+
+- Every merged segment taken verbatim from the knowledge base (809 segments in the ChatGPT, Gemini, Gemini Notebook and Claude files) was compared with `kb-2026.11.28`: all identical. Per-domain counts of variables, assumptions and examples in the condensed Claude files match the knowledge base.
+- Sample check (Rule A): 24 revised passages, 6 per platform, checked by an independent reviewer against the knowledge base; see `.work/14_platforms_kb_refresh/evidence/step_06_audit.md`.
+- The v1.6 bundles have not yet been deployed and tested on the platforms.
+
+---
+
+## SDTM Knowledge Base — Release v1.5 Changelog (EN)
 
 > Version: v1.5 (prepared 2026-12-10; not yet tagged or published)
 > Previous release: `v1.4-company-release` (2026-05-22)

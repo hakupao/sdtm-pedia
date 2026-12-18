@@ -4,21 +4,21 @@ This guide is for administrators who deploy SDTM Pedia in Gemini themselves. The
 
 > **Platform change**: Gemini Gems have been replaced by skills. On personal Google accounts, Gems became read-only on 2026-11-17 and are removed from the Gemini app on 2026-12-17; on Workspace business, enterprise and non-profit accounts Gems remain until March 2027, and on education accounts until June 2027. The Gem deployment described in v1.4 no longer applies to personal accounts; this version uses a skill instead. The skill converted automatically from our former Gem is not offered as a demo for this project; please create your own by following this guide.
 >
-> **Knowledge base version**: the reference files in this bundle were generated for v1.3 from the knowledge base as of 2026-05-20 and were not regenerated in v1.4, so they lack the v1.4 addition to the PP examples. They also do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, see `knowledge_base/` in this project's GitHub repository.
+> **Knowledge base version**: reference files `01`–`03` in this bundle were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include every knowledge base revision since v1.4 (through `kb-2026.11.28`, 194 files). The business scenario file `04_business_scenarios_and_cross_domain.md` is hand-written and carried over from v1.5.
 
 ## Before You Start
 
 | Item | Details |
 | --- | --- |
 | Account | A personal Google account signed in to the Gemini web app (gemini.google.com), aged 18 or over. The official help pages do not distinguish free and paid plans. For Workspace work and school accounts, skills are described as coming soon. |
-| Material | The `sdtm-pedia/` folder in this bundle: `SKILL.md` (name, description and instructions) and 4 Markdown reference files, about 2.2 MB in total. |
+| Material | The `sdtm-pedia/` folder in this bundle: `SKILL.md` (name, description and instructions) and 4 Markdown reference files, about 2.4 MB in total. |
 | Data compliance | Confirm that your organization permits this material to be used in Gemini and that data-security requirements are met. |
 
 ## Platform Limits and This Bundle
 
 | Platform limit (checked 2026-12-10) | This bundle |
 | --- | --- |
-| All files in a skill up to 100 MB in total | About 2.2 MB |
+| All files in a skill up to 100 MB in total | About 2.4 MB |
 | Up to 100 files; `SKILL.md` up to 10 MB | 5 files; `SKILL.md` about 20 KB |
 | `SKILL.md` must be in the root folder; the name uses lowercase letters, numbers and hyphens, up to 64 characters; the description is up to 1,024 characters | Name `sdtm-pedia`, matching the folder name; description about 340 characters |
 | `.md` is supported | All files are `.md` |

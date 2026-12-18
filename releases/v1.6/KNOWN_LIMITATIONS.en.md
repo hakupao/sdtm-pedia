@@ -3,12 +3,19 @@ lang: en
 slug: known-limitations
 order: 50
 title: "Known Limitations"
-release: v1.5
+release: v1.6
 ---
 
 # Known Limitations
 
 This page explains the boundaries of v1.4. These are not simply defects; they help users decide which questions are suitable for direct lookup and which require official-source or internal-process confirmation.
+
+## v1.6 Knowledge Base Update (2026-12-18, candidate)
+
+- **Knowledge base updated**: the bundles for all four platforms were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include the 194 files revised since v1.4. File counts are unchanged from v1.5 (Claude 19, ChatGPT 9, Gemini 5, Gemini Notebook 42).
+- **Gemini business scenario file**: `04_business_scenarios_and_cross_domain.md` is hand-written, cannot be generated from the knowledge base, and is carried over from v1.5. A check found no content invalidated by the repair, but it still contains 7 older errors in variable attributes (Core given as Perm for 4 variables that are Exp in the knowledge base; 3 variable names that do not exist in the knowledge base).
+- **PP/PC method mapping table**: the repair removed the "Method label mapping" table that the knowledge base had added itself (the PDF has no such table), so it is no longer in any bundle. The full Method A–D examples remain in the PC examples (§6.3.5.9.3), and the ChatGPT, Claude and Gemini instructions still contain the mapping.
+- **Not yet tested**: the v1.6 bundles have not been deployed and checked on the platforms. The Claude bundle is about 1.34 million tokens, about 3.4% more than v1.5; whether it fits in Claude Projects still needs to be confirmed.
 
 ## v1.5 Platform Changes (2026-12-10)
 

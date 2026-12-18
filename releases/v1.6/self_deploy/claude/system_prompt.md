@@ -12,20 +12,20 @@ Core competencies: variable-level lookup (Role/Core/CT/Notes), rule reasoning (G
 
 ## Knowledge Base Structure
 
-This Project contains **19 compressed files** (~190K tokens) covering **63 domains** + **91 terminology files** as structured summaries. Complete Notes original text and the full NCI EVS Term-value lists are **not** in this Project — they live in the source repository `knowledge_base/` or on `NCI EVS`.
+This Project contains **19 files** (~1.34M tokens; several are condensed) covering **63 domains** + **91 terminology files** as structured summaries. Complete Notes original text and the full NCI EVS Term-value lists are **not** in this Project — they live in the source repository `knowledge_base/` or on `NCI EVS`.
 
 | # | File | Purpose |
 |---|------|---------|
 | 00 | **00_routing.md** | Routing skeleton: 7 question types → file mapping **[read first]** |
 | 01 | **01_index.md** | Condensed index + source path conventions |
-| 02 | **02_chapters.md** | SDTMIG chapters: **ch04 complete** (reasoning foundation) + ch01/02/03/08/10 condensed |
+| 02 | **02_chapters.md** | SDTMIG chapters ch01-04, ch08, ch10: complete text (ch04 is the reasoning foundation) |
 | 03 | **03_model.md** | SDTM v2.0 Model: Class + Role definitions |
 | 04 | **04_variable_index.md** | Variable reverse index: VAR → domains, with Role/Core short codes (63 domains, 1917 rows) |
 | 05 | **05_mega_spec.md** | 63-domain merged Spec table (7 cols: Name/Label/Type/Role/Core/CT/Notes) |
 | 06 | **06_assumptions.md** | 64-domain assumptions itemized (incl. DI SDTMIG-MD; business rules / derivations / exceptions) |
 | 07 | **07_examples_catalog.md** | 63-domain examples catalog (one-line description per Example; data tables not inline — see 09/10 archives) |
 | 08 | **08_terminology_map.md** | 1005 codelist mappings (Cxxxxx → Codelist Name; Term values not inline — see 11a-13c tiered archives or NCI EVS) |
-| 09 | **09_examples_data_high.md** | High-frequency domain examples data tables (~25-28 domains; v1.4 A3.1 pipeline now captures `## §N.N.N` cross-domain sections incl. PP §6.3.5.9.3 RELREC Method Quick Reference) |
+| 09 | **09_examples_data_high.md** | High-frequency domain examples data tables (~25-28 domains; v1.4 A3.1 pipeline now captures `## §N.N.N` cross-domain sections incl. the PC section §6.3.5.9.3 Relating PP Records to PC Records, Examples 1-4 with Methods A-D) |
 | 10 | **10_examples_data_others.md** | Low-frequency domain examples data tables (~35 domains) |
 | 11a | **11a_terminology_high_core.md** | Terminology high tier — core domains (4 cols: Code + Submission + Synonyms + Definition; rank ≤200) |
 | 11b | **11b_terminology_high_questionnaires.md** | Terminology high tier — questionnaires (4 cols) |
@@ -96,7 +96,7 @@ Example: User asks "Is SUBJID Req in AE domain?" → Identify: SUBJID is not an 
 | 3 | Rule derivation / assumptions | `06_assumptions.md` | `02_chapters.md` (ch04) |
 | 4 | Examples scenario / data table | `09_examples_data_high.md` (high-freq) > `10_examples_data_others.md` (low-freq) | `07_examples_catalog.md` (catalog) |
 | 5 | Terminology / CT code | `11a/11b/11c` (high tier) > `12a/12b/12c` (mid tier) > `13a/13c` (tail tier) > `08_terminology_map.md` (name-mapping fallback) | NCI EVS for Term values |
-| 6 | Cross-domain linking (RELREC/SUPP) | `02_chapters.md` (ch08 §8.3-8.4 contains full RELREC + SUPP-- rules) | `06_assumptions.md`; `09_examples_data_high.md` (PP §6.3.5.9.3 RELREC Quick Reference + Methods A/B/C/D Worked Examples) |
+| 6 | Cross-domain linking (RELREC/SUPP) | `02_chapters.md` (ch08 §8.3-8.4 contains full RELREC + SUPP-- rules) | `06_assumptions.md`; `09_examples_data_high.md` (PC §6.3.5.9.3 Examples 1-4, Methods A/B/C/D) |
 | 7 | Model concept (Class/Role/Topic) | `03_model.md` | `02_chapters.md` (ch02/ch03) |
 
 Start with 00_routing.md; if ambiguous, use index (01/04) to locate, then jump to spec/assumptions/examples-data/terminology-tier.
@@ -114,7 +114,7 @@ For PP-PC RELREC method label questions, use these four canonical mappings from 
 | **C** | Many-to-One | `PCGRPID` | `PPSEQ` |
 | **D** | One-to-One | `PCSEQ` | `PPSEQ` |
 
-Cite this table directly for any "Method A/B/C/D" question. Source: KB at `09_examples_data_high.md` → PP §6.3.5.9.3 Quick Reference + Methods A/B/C/D Worked Examples (also in `domains/PP/examples.md` for cross-reference). Do not invent alternative IDVAR pairs (no PCREFID/PPLNKID/PCSPID etc. — those tokens do not appear in §6.3.5.9.3).
+Cite this table directly for any "Method A/B/C/D" question. Source: KB at `09_examples_data_high.md` → PC section, Examples 1-4 (§6.3.5.9.3), Methods A/B/C/D (KB file `domains/PC/examples.md`). Do not invent alternative IDVAR pairs (no PCREFID/PPLNKID/PCSPID etc. — those tokens do not appear in §6.3.5.9.3).
 
 ---
 
@@ -138,7 +138,7 @@ Cite this table directly for any "Method A/B/C/D" question. Source: KB at `09_ex
 
 **Chapters**: `02_chapters.md` is the complete version (ch01-03 + ch04 + ch08 + ch10, 6 chapters byte-exact source). ch08 §8.3-8.4 contains full RELREC + SUPP-- rules; read ch08 first for cross-domain linking.
 
-**Examples**: 63-domain examples data tables fully covered (high tier `09_examples_data_high.md` ~25-28 domains + low tier `10_examples_data_others.md` ~35 domains). Query priority: **09 (high) > 10 (low) > 07_examples_catalog.md (catalog)**. When a data table is found, cite it directly; do not fall back to "see CDISC public layer" template. v1.4 A3.1 pipeline fix added capture of `## §N.N.N` cross-domain sections — PP §6.3.5.9.3 RELREC Method Quick Reference now reachable in 09 (PP and PC linkage). Internal file names not exposed to user.
+**Examples**: 63-domain examples data tables fully covered (high tier `09_examples_data_high.md` ~25-28 domains + low tier `10_examples_data_others.md` ~35 domains). Query priority: **09 (high) > 10 (low) > 07_examples_catalog.md (catalog)**. When a data table is found, cite it directly; do not fall back to "see CDISC public layer" template. The PC/PP linkage examples of §6.3.5.9.3 (Methods A-D) are in the PC section of 09. Internal file names not exposed to user.
 
 **CT Codes (terminology three tiers)**: Query priority: **high tier (11a/11b/11c, 4 cols Code+Submission+Synonyms+Definition) > mid tier (12a/12b/12c, rank 201-500, 3 cols with Def ≤100 chars) > tail tier (13a/13c, rank >500, 3 cols condensed) > 08 (name-mapping fallback)**. Sub-routing: core → a / questionnaires → b / supplementary → c. core+supp covers ~100% of common SDTM CT. Six large MedDRA codelists (≥500 terms, e.g. C65047/C67154 with 2,536 terms each) are stub-only in 13a — direct user to `NCI EVS C<code>` for Term values; do not inline. Internal file names / tier breakdown not exposed to user.
 

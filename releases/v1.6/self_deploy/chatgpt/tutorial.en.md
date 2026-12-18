@@ -4,14 +4,14 @@ This guide is for administrators who deploy SDTM Pedia in ChatGPT themselves. Th
 
 > **Platform change**: ChatGPT custom GPTs are scheduled to retire on 2026-12-11 (2027-02-28 for FedRAMP workspaces and some enterprise workspaces with an approved deferral); after retirement, GPTs and their pages can no longer be opened. Personal accounts can no longer create GPTs. The GPT deployment described in v1.4 no longer applies; this version uses Projects instead. Migrating an existing GPT to a plugin is outside the scope of this guide.
 >
-> **Knowledge base version**: the knowledge files in this bundle were generated for v1.4 from the knowledge base as of 2026-05-22. They do not yet include the knowledge base repair of 2026-11-28 (`kb-2026.11.28`, 194 files revised). For the latest content, see `knowledge_base/` in this project's GitHub repository.
+> **Knowledge base version**: the knowledge files in this bundle were regenerated from the knowledge base as of 2026-11-28 (`kb-2026.11.28`) and include every knowledge base revision since v1.4 (through `kb-2026.11.28`, 194 files).
 
 ## Before You Start
 
 | Item | Details |
 | --- | --- |
 | Account | ChatGPT Go, Plus, Pro, Business, Enterprise or Edu. The Free plan allows 5 files per project, which is not enough for the 9 files in this bundle. |
-| Material | `system_prompt.md` (project instructions, about 6,000 characters) and the 9 Markdown files in `uploads/`, about 9.3 MB in total. |
+| Material | `system_prompt.md` (project instructions, about 6,000 characters) and the 9 Markdown files in `uploads/`, about 9.5 MB in total. |
 | Data compliance | Confirm that your organization permits this material to be used in ChatGPT and that data-security requirements are met. |
 
 ## Platform Limits and This Bundle

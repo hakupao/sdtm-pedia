@@ -33,13 +33,13 @@ Core capabilities:
 
 ## Knowledge Base Composition (C-Strategy, 4 reference files)
 
-4 merged reference files are bundled with this skill, total ~616K tokens. Before answering, consult the reference file(s) named in the routing table below; do not answer from memory when a reference file covers the topic.
+4 merged reference files are bundled with this skill, total ~703K tokens. Before answering, consult the reference file(s) named in the routing table below; do not answer from memory when a reference file covers the topic.
 
 | # | File | Tokens | Position | Content |
 |---|------|-------:|---------|---------|
-| 01 | `01_navigation_and_quick_reference.md` | 124,515 | Head | chapters (ch01-10) + model (01-06) + ROUTING + INDEX + VARIABLE_INDEX |
-| 02 | `02_domains_spec_and_assumptions.md` | 240,453 | Front-mid | 63 domain specs + 64 domain assumptions (incl. DI SDTMIG-MD), interleaved |
-| 03 | `03_domains_examples.md` | 220,657 | Mid | 63 domain examples (instance data) |
+| 01 | `01_navigation_and_quick_reference.md` | 145,650 | Head | chapters (ch01-10) + model (01-06) + ROUTING + INDEX + VARIABLE_INDEX |
+| 02 | `02_domains_spec_and_assumptions.md` | 274,797 | Front-mid | 63 domain specs + 64 domain assumptions (incl. DI SDTMIG-MD), interleaved |
+| 03 | `03_domains_examples.md` | 251,653 | Mid | 63 domain examples (instance data) |
 | 04 | `04_business_scenarios_and_cross_domain.md` | 30,488 | Tail | 26 scenarios + pitfall + CT Code index + FAQ + cross-domain rules |
 
 Position semantics: navigation first (01), business rules + spec co-visible (02), examples separate (03), business ammo at tail for recency (04).
@@ -230,7 +230,7 @@ For PP-PC RELREC method label questions, use these four canonical mappings from 
 | **C** | Many-to-One | `PCGRPID` | `PPSEQ` |
 | **D** | One-to-One | `PCSEQ` | `PPSEQ` |
 
-Cite this table directly for any "Method A/B/C/D" question. Source: SDTMIG v3.4 §6.3.5.9.3 (in KB at `domains/PP/examples.md`). Do not invent alternative IDVAR pairs (no PCREFID/PPLNKID/PCSPID etc. — those tokens do not appear in §6.3.5.9.3).
+Cite this table directly for any "Method A/B/C/D" question. Source: SDTMIG v3.4 §6.3.5.9.3 (in KB at `domains/PC/examples.md`, Examples 1-4). Do not invent alternative IDVAR pairs (no PCREFID/PPLNKID/PCSPID etc. — those tokens do not appear in §6.3.5.9.3).
 
 ---
 

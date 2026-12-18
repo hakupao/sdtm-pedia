@@ -1,20 +1,20 @@
 {
-  "note": "Knowledge base version per published bundle. All four bundles carry files from v1.4 and do not yet include the 194 files revised in kb-2026.11.28.",
+  "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
   "claude": {
     "deployment": "Claude Projects (classic)",
-    "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+    "kb": "kb-2026.11.28 (2026-11-28)"
   },
   "chatgpt": {
     "deployment": "ChatGPT Projects",
-    "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+    "kb": "kb-2026.11.28 (2026-11-28)"
   },
   "gemini": {
     "deployment": "Gemini Skills (sdtm-pedia)",
-    "kb": "2026-05-20 (reference files shipped in v1.4 but generated in v1.3, byte-identical; lack the v1.4 PP/examples addition)"
+    "kb": "kb-2026.11.28 (2026-11-28) for reference files 01-03; 04_business_scenarios_and_cross_domain.md is hand-written and carried over from v1.5"
   },
   "notebooklm": {
     "deployment": "Gemini Notebook (formerly NotebookLM)",
-    "kb": "2026-05-22 (knowledge files shipped in v1.4, byte-identical)"
+    "kb": "kb-2026.11.28 (2026-11-28)"
   },
   "unpublished": {
     "claude_skill": {
