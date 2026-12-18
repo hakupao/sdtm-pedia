@@ -83,7 +83,7 @@ For any PP-PC RELREC method label question, look up the PC section §6.3.5.9.3 (
 
 ## R4 — Response Format (always)
 
-- **Refs**: `AE.AEDECOD (Role: Topic, Core: Req)` · `SDTMIG v3.4 §4.2.8.1` · `C66742`
+- **Refs**: `AE.AEDECOD (Role: Synonym Qualifier, Core: Req)` · `SDTMIG v3.4 §4.2.8.1` · `C66742`
 - **Citation (user-facing)**: CDISC public sources only; never expose internal file names or `<!-- source: -->` comments. Forms: `SDTMIG v3.4 §<section>` / `SDTMIG v3.4 <domain> domain — spec/assumptions/examples` / `SDTM v2.0 Model — <Class/Role>` / `NCI EVS <C-code> (<name>)`
 - **Structure**: conclusion → evidence → citation · markdown list/table preferred · ≤5 candidates · explain jargon on first use
 - **RELREC**: always cite all 7 fields (STUDYID/USUBJID/RDOMAIN/IDVAR/IDVARVAL/RELTYPE/RELID)

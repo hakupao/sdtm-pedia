@@ -31,8 +31,9 @@
 ## 2026-12-18 — 第二轮: 协调方 5 条裁定 (bot 受托代裁)
 
 - 来源: 派单 task_d8bc415761d9。仍只做本地提交。裁定写进 PLAN §6、REPORT §6。
-- Gemini 04 全文修订: 6 轮共 206 处替换, 另把 §8 按 KB 重新生成。独立复核第 1-4 轮 FAIL (按规则 B 归档), 第 5 轮 PASS,
-  第 6 轮收尾 5 处全部 CORRECT。见 `evidence/step_10_summary.md`。
+- Gemini 04 全文修订: 7 轮共 216 处替换, 另把 §8 按 KB 重新生成。独立复核第 1-4 轮 FAIL (按规则 B 归档), 第 5 轮 PASS,
+  第 6 轮 5 处、第 7 轮 10 处全部 CORRECT。见 `evidence/step_10_summary.md`。
+- 四份指令对 KB 全文复核, 改 19 处 (`evidence/step_10_instructions_edits.md`); 复核 r7 FAIL (归档 attempt_7), r8 / r9 PASS。
 - ChatGPT validator V5: 超出 2026-04 估算记 WARN, 超过平台上限 (单文件 2M tokens) 才 FAIL; 包内容不变。
 - 三份指令的 Method A–D 对照改为复述 PC §6.3.5.9.3 示例标题, 不再引用已删的表。
 - Playwright chromium 1217 + headless shell + ffmpeg 1011 装入共享缓存 (官方安装器解压卡死, 改用 ditto 手动解压), 标准配置 e2e 通过。

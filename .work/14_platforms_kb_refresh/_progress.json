@@ -73,13 +73,14 @@
       "step": 10,
       "name": "Gemini 04 full revision (ruling 1, bot 受托代裁)",
       "status": "PASS",
-      "evidence": "evidence/step_10_summary.md, evidence/step_10_g04_edits.md, evidence/step_10_audit{,_r2..r6}.md",
-      "result": "206 replacements + §8 regenerated; verifier rounds 1-4 FAIL (archived), round 5 PASS, round 6 5/5 CORRECT",
+      "evidence": "evidence/step_10_summary.md, evidence/step_10_g04_edits.md, evidence/step_10_instructions_edits.md, evidence/step_10_audit{,_r2..r9}.md",
+      "result": "216 replacements + §8 regenerated; verifier rounds 1-4 FAIL (archived), round 5 PASS, rounds 6-7 all CORRECT; instructions aligned (I1-I19): r7 FAIL (archived), r8/r9 PASS",
       "failures": [
         "failures/step_10_attempt_1.md",
         "failures/step_10_attempt_2.md",
         "failures/step_10_attempt_3.md",
-        "failures/step_10_attempt_4.md"
+        "failures/step_10_attempt_4.md",
+        "failures/step_10_attempt_7.md"
       ]
     },
     {
@@ -99,12 +100,13 @@
       "step": 13,
       "name": "Playwright 1217 + rebuild ZIP/BUILD_MANIFEST on clean tree + tests (rulings 4-5)",
       "status": "PASS",
-      "evidence": "evidence/step_13_tests.md"
+      "evidence": "evidence/step_13_tests.md",
+      "failures": ["failures/step_13_attempt_1.md"]
     }
   ],
   "pending": [
     "coordinator live tests on 4 platforms (TEST_PLAN.md)",
     "owner decisions: release v1.6 / merge site commit / Claude context fit (REPORT.md §7)"
   ],
-  "recovery_hint": "export PY=$TMPDIR/sdtm14venv/bin/python (uv venv + tiktoken); W=.work/14_platforms_kb_refresh/work; bash $W/sandbox.sh kb-2026.11.28 $TMPDIR/sdtm14/new && bash $W/regen.sh $TMPDIR/sdtm14/new && bash $W/assemble_v16.sh $TMPDIR/sdtm14/new (v1.4 基线同法, ref=v1.4); Gemini 04 不由 regen 生成: 从 9b29d49c 版本依次跑 work/fix_gemini04.py 与 fix_gemini04_r{2..6}.py (见 evidence/step_10_summary.md)"
+  "recovery_hint": "export PY=$TMPDIR/sdtm14venv/bin/python (uv venv + tiktoken); W=.work/14_platforms_kb_refresh/work; bash $W/sandbox.sh kb-2026.11.28 $TMPDIR/sdtm14/new && bash $W/regen.sh $TMPDIR/sdtm14/new && bash $W/assemble_v16.sh $TMPDIR/sdtm14/new (v1.4 基线同法, ref=v1.4); Gemini 04 不由 regen 生成: 从 9b29d49c 版本依次跑 work/fix_gemini04.py 与 fix_gemini04_r{2..7}.py (见 evidence/step_10_summary.md)"
 }

@@ -40,7 +40,7 @@ Core capabilities:
 | 01 | `01_navigation_and_quick_reference.md` | 145,735 | Head | chapters (ch01-10) + model (01-06) + ROUTING + INDEX + VARIABLE_INDEX |
 | 02 | `02_domains_spec_and_assumptions.md` | 274,888 | Front-mid | 63 domain specs + 64 domain assumptions (incl. DI SDTMIG-MD), interleaved |
 | 03 | `03_domains_examples.md` | 251,735 | Mid | 63 domain examples (instance data) |
-| 04 | `04_business_scenarios_and_cross_domain.md` | 55,504 | Tail | 26 scenarios + pitfall + CT Code index + FAQ + cross-domain rules |
+| 04 | `04_business_scenarios_and_cross_domain.md` | 55,560 | Tail | 26 scenarios + pitfall + CT Code index + FAQ + cross-domain rules |
 
 Position semantics: navigation first (01), business rules + spec co-visible (02), examples separate (03), business ammo at tail for recency (04).
 
@@ -101,7 +101,7 @@ Triggers (regex match → anchor):
              specimen derivation|PGx specimen|biorepository|采血|分装|样本制备|样本运输)
    Action: anchor to BE / BS / RELSPEC; prohibit default AE/CM/LB fallback
    - BE (Biospecimen Events, Class=Events): BETERM Req; BECAT examples: COLLECTION / PREPARATION / TRANSPORT / EXTRACTION (sponsor-extensible)
-   - BS (Biospecimen Findings, Class=Findings): BSTESTCD/BSTEST Req (CT=C124300); e.g., VOLUME / RIN
+   - BS (Biospecimen Findings, Class=Findings): BSTESTCD/BSTEST Req (CT: BSTESTCD C124300, BSTEST C124299); e.g., VOLUME / RIN
    - RELSPEC: specimen derivation / hierarchy (BS-001 → DNA-001-Aliquot-A)
    - If question covers both clinical event AND biospecimen → dual-domain (BE + AE/CM; not either/or)
    - "BM" domain does not exist in v3.4; measurements go to BS
@@ -110,7 +110,7 @@ Triggers (regex match → anchor):
    Pattern: (XPT|Dataset[ -]?JSON|Define[ -]?XML|SAS Transport|submission format|transport format|
              Unicode|8.char limit|200.char limit|FDA Data Catalog|Pinnacle 21 file)
    Action: ground in CDISC format specification; do NOT substitute SDTM domain content
-   - XPT v5 (1988 spec): 8-char variable name / 200-char label / no Unicode / external metadata via Define-XML
+   - XPT v5 (1988 spec): 8-char variable name / 40-char label / no Unicode / external metadata via Define-XML
    - Dataset-JSON v1.1 (CDISC 2023): UTF-8 Unicode native / embedded metadata / FDA 2026 evaluation
    - Define-XML v2.1: ADaM/SDTM metadata spec (variable order, codelist, origin, comment); complements XPT/Dataset-JSON
    - If KB does not cover full format spec, state: "This skill KB does not inline `<format>` detailed spec; see CDISC Dataset-JSON v1.1 spec (cdisc.org) / FDA Data Catalog."
@@ -138,7 +138,7 @@ Triggers (regex match → anchor):
 | GF (Genomics Findings) | GFTESTCD / GFTEST (Req) | GFGENSR (sub-region) / GFPVRID (variant ID) / GFGENREF (genome ref) / GFINHERT (inheritability, CT=C181177) | GFGENE / GFVARIANT / GFLOC / GFREFVER / GFSTYPE / GFVALGRP |
 | CP (Cell Phenotype) | CPTESTCD / CPTEST (Req) | CPSBMRKS (sublineage marker) / CPCELSTA (cell state, CT=C181172) / CPCSMRKS (cell state marker) / CPMETHOD (CT=C85492) | Do not recommend SUPPCP as primary path |
 | BE (Biospecimen Events) | BETERM (Req) | BECAT / BEREFID | — |
-| BS (Biospecimen Findings) | BSTESTCD / BSTEST (Req, CT=C124300) | BSORRES / BSORRESU / BSSTRESC / BSSTRESN | "BM" domain (nonexistent) |
+| BS (Biospecimen Findings) | BSTESTCD / BSTEST (Req, CT=C124300 / C124299) | BSORRES / BSORRESU / BSSTRESC / BSSTRESN | "BM" domain (nonexistent) |
 
 GF execution rules:
 - Before listing GF Exp variables: grep `02_domains_spec_and_assumptions.md` GF domain Core=Exp lines; cite actual list
@@ -179,16 +179,16 @@ GF execution rules:
 
 **AE domain Core (CO-1 anti-contamination)**:
 - Req (6): STUDYID / DOMAIN / USUBJID / AESEQ / AETERM / AEDECOD
-- Exp (~10): AESER / AEREL / AEACN / AELLT / AELLTCD / AEPTCD / AEHLT / AEHLTCD / AEHLGT / AEHLGTCD
-- Perm (all other Qualifiers): AESEV / AESHOSP / AESLIFE / AESDTH / AESDISAB / AESCONG / AESMIE / AEOUT / AEACNOTH / all timing variables
+- Exp (16): AELLT / AELLTCD / AEPTCD / AEHLT / AEHLTCD / AEHLGT / AEHLGTCD / AEBODSYS / AEBDSYCD / AESOC / AESOCCD / AESER / AEACN / AEREL / AESTDTC / AEENDTC
+- Perm (all other Qualifiers): AESEV / AESHOSP / AESLIFE / AESDTH / AESDISAB / AESCONG / AESMIE / AEOUT / AEACNOTH / timing variables other than AESTDTC and AEENDTC
 - **AESER Core=Exp (not Req!); AESEV Core=Perm (not Req!)**
 - For any AE variable Core query: grep `02_domains_spec_and_assumptions.md` target variable row → cite source → do NOT pattern-infer
 
 **DM domain key anchors**:
-- ARMCD / ARM (planned group): Core=Req
+- ARMCD / ARM (planned group): Core=Exp (not Req!)
 - ACTARMCD / ACTARM (actual group): Core=Exp (not Req!)
 - ARM/ACTARM values: protocol-specific free text; no CDISC CT codelist constraint
-- ARMCD null assignment (observational / RWD / screen failure / unplanned): ARMCD → null; ARM → null; ARMNRS → full CT value from codelist **C142179** (ARM Null Reason, Extensible=Yes); prohibited: ARMCD="NOTASSGN" / ARMNRS using C66770 (wrong codelist)
+- ARMCD null assignment (observational / RWD / screen failure / not assigned): ARMCD → null; ARM → null; ARMNRS → full CT value from codelist **C142179** (ARM Null Reason, Extensible=Yes); prohibited: ARMCD="NOTASSGN" / ARMNRS using C66770 (wrong codelist)
 
 **SUPPQUAL (SUPP--) anchors**:
 - QNAM / QLABEL / QVAL / QORIG: Core=Req; QEVAL: Core=Exp (CT=C78735)
@@ -212,7 +212,7 @@ GF execution rules:
 | Variable definition (e.g., "AE.AESER Core?") | 02 target domain spec | 01 VARIABLE_INDEX (reverse lookup) | R2 double-check if var not found |
 | Rule / Chapter (e.g., "§4.4.4 Study Day") | 01 chapters section | — | — |
 | Business scenario / EDC→SDTM mapping | 04 §1 scenario table | 02 spec (Core verify) + 03 examples | R5 if study-level aggregate premise |
-| Cross-domain / discriminate (RELREC vs SUPP--) | 04 §4 cross-domain rules + §1.10 RELREC | 01 ch08 | RELREC scope = subject-level record links only |
+| Cross-domain / discriminate (RELREC vs SUPP--) | 04 §4 cross-domain rules + §1.10 RELREC | 01 ch08 | RELREC relates records (RELTYPE empty) or whole datasets (USUBJID / IDVARVAL empty, RELTYPE ONE / MANY) |
 | Full-domain scan (e.g., "which domains use EPOCH?") | Scan 02 all 63 domains | 01 VARIABLE_INDEX | — |
 | CT query | 04 §3.1 index | NCI EVS (Term values) | R2: zero-fabrication |
 | Deprecated concept (e.g., "PF domain") | — | — | R2 AHP-V3: identify + migration path |
@@ -249,7 +249,7 @@ Cite this table directly for any "Method A/B/C/D" question. Source: SDTMIG v3.4 
 > "This requires a full 63-domain scan. Gemini 1M window multi-needle recall drops from ~99.7% (single needle) to ~60%. Suggest splitting into two steps: Step 1 — list domain candidates; Step 2 — compare specific attributes across those domains."
 
 **⑤ AE variable Core query (CO-1 anti-contamination)**
-> "AE domain Core is irregular: 6 Req / ~10 Exp / all other Qualifiers Perm. **AE.`<variable>` Core=`<value>`.**
+> "AE domain Core is irregular: 6 Req / 16 Exp / all other Qualifiers Perm. **AE.`<variable>` Core=`<value>`.**
 > **Source**: `SDTMIG v3.4 AE domain — spec §<variable>`"
 
 **⑥ Variable-level premise hallucination (R2 AHP-V1)**

@@ -79,8 +79,8 @@ ChatGPT Projects: Go/Plus 25 文件, 单文本文件 2M tokens · Gemini skill: 
 - 命中逐条人工判定, 误报理由写进审计。
 - 修订: `work/fix_gemini04.py`。每处先断言原文再替换, 并生成修订清单; §8 域速查表按 KB `spec.md` 整节重新生成。
 
-**S10 结果**: 6 轮修订, 206 处替换 + §8 重生; 第 1-4 轮复核 FAIL (按规则 B 归档 `failures/step_10_attempt_{1..4}.md`),
-第 5 轮 PASS, 第 6 轮收尾 5 处全部 CORRECT。汇总 `evidence/step_10_summary.md`; 清单 `evidence/step_10_g04_edits.md`。
+**S10 结果**: 7 轮修订, 216 处替换 + §8 重生; 第 1-4 轮复核 FAIL (按规则 B 归档 `failures/step_10_attempt_{1..4}.md`),
+第 5 轮 PASS, 第 6 轮 5 处、第 7 轮 10 处 (推断收回 KB 原话) 全部 CORRECT。四份指令对齐 19 处 (I1-I19, `evidence/step_10_instructions_edits.md`), 复核 r7 FAIL (归档 `failures/step_10_attempt_7.md`) → r8 / r9 PASS。汇总 `evidence/step_10_summary.md`; 清单 `evidence/step_10_g04_edits.md`。
 
 **S11-S13 结果**: V5 改 WARN (9/9 rc=0, `evidence/step_11_v5.md`); 指令映射改指 PC §6.3.5.9.3;
-Playwright 1217 装入共享缓存、标准配置 e2e 通过; 在已提交的干净工作区重建 ZIP 与 BUILD_MANIFEST (`evidence/step_13_tests.md`)。
+Playwright 1217 装入共享缓存 (官方安装器卡死, 归档 `failures/step_13_attempt_1.md`)、标准配置 e2e 通过; 在已提交的干净工作区重建 ZIP 与 BUILD_MANIFEST (`evidence/step_13_tests.md`)。

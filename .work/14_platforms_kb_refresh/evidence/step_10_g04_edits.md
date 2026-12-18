@@ -247,3 +247,20 @@
 | 205 | r5-L752 | CT | L752 | 如 C66767 Action Taken with Study Treatment 多数是 extensible. | 如 C71620 Unit、C66726 Pharmaceutical Dosage Form (均为 Extensible: Yes); 注意 C66767 Action Taken with Study Treatment 是 Extensible: No. | terminology/core/general_part5.md:5-7 (C71620 Yes); interventions.md:122-124 (C66726 Yes); ae.md:5-7 (C66767 No) |
 | 206 | r5-L1151 | Core / 用法 | L1151 | - AEDECOD 必须是 MedDRA PT (Preferred Term).<br>- AELLT (Lowest Level Term) 可选, 但记录原始最低层级. | - AEDECOD (Req) 是字典 PT, 字典通常用 MedDRA; 字典名和版本写在 Define-XML.<br>- AELLT (Lowest Level Term) 为 Exp (MedDRA 编码时应提供). | domains/AE/assumptions.md:30 (2.c such as MedDRA); AE/spec.md §AELLT Core=Exp |
 | 207 | r5-L2343 | Core / 用法 | L2343 | - DS.DSDECOD="DEATH" → DM.DTHDTC 必填 + DM.DTHFL="Y" | - DS.DSDECOD="DEATH" → DM.DTHFL="Y" (死亡日期未知也要填); 已知日期时填 DM.DTHDTC | domains/DM/spec.md §DTHFL (Should be populated even when the death date is unknown) |
+
+## 第七轮 (S10 收尾 2): 推断措辞改回 KB 口径
+
+行号为第六轮修订后 的行号. `复核#` 对应 `evidence/step_10_audit{,_r2,_r3,_r5}.md`.
+
+| # | 复核# | 类别 | 行 | 原文 | 新文 | KB 出处 |
+|---|---|---|---|---|---|---|
+| 208 | 推断#61 | 说过头 | L996 | - ❌ 在同一 RELID 下用 PCSEQ 和 PCGRPID 重复引用同一批 PC 记录 (注意: PCSEQ 是 Req, 必须有值; KB 也允许 GRPID 与 SEQ 混用的 hybrid 做法, 只是不要重复引用) | - 注意: 不必在 GRPID 和 SEQ 之间择一, KB 允许二者混用的 hybrid 做法; PCSEQ 是 Req, 每条 PC 记录都有值 | domains/PC/assumptions.md:109 (hybrid); PC/spec.md §PCSEQ Core=Req |
+| 209 | 推断#102 | 说过头 | L1394 | - RELREC 中只有拆分 FA 的数据集级关系才可在 RDOMAIN 填 4 字符 dataset name (如 "FACM"); 其他情况填 domain code | - RELREC 中, 拆分 FA 的数据集级关系可在 RDOMAIN 填 4 字符 dataset name (如 "FACM", ch04 §4.1.7 第 8 条); SUPP-- 中 RDOMAIN 仍填 2 字符 domain code (第 7 条) | chapters/ch04:79-80 (§4.1.7 第 7、8 条) |
+| 210 | 推断#145 | 说过头 | L2410 | - 研究层级的信息不放 SUPP--, 放 TS 等试验设计域 | - SUPP-- 的 USUBJID 为 Req, 所以没有不对应受试者的 "数据集级" SUPP-- 记录 | domains/SUPPQUAL/spec.md:31 USUBJID Core=Req |
+| 211 | 推断#172 | 说过头 | L454 | - 常用父域前缀 (如 "AESOSP"、"AETRTEM"), 但不能与该域的标准变量重名 | - 常用父域前缀 (如 "AESOSP"、"AETRTEM") | chapters/ch08 §8.4.3 示例 |
+| 212 | 推断#177 | 补出处 | L881 | - DV 发生在某次访视 → 在 DV 中填 VISITNUM / VISIT 等 timing 变量, 不用 RELREC (见 §4.1 避免 RELREC 的情况). | - DV 发生在某次访视 → 在 DV 中加 VISITNUM / VISIT 等 timing 变量 (DV assumptions 第 3 条: timing 变量可加入 DV), 不用 RELREC (见 §4.1 避免 RELREC 的情况). | domains/DV/assumptions.md:17 (#3) |
+| 213 | 推断#179 | 说过头 | L2585 | - **PD (药效学) biomarker**: 按检测性质放到相应 Findings 域 (如 LB); FA (Findings About Events or Interventions) 只用于关于某个事件或干预的发现 | - **FA (Findings About Events or Interventions)**: 只用于关于某个事件或干预、且无法放进该事件或干预记录的发现 (FA §6.4.1), 不是 PD 结果的通用容器 | domains/FA/assumptions.md:7-9 §6.4.1 |
+| 214 | r5判断项 | 说过头 | L278 | (受试者实际经过的 arm, 换组/脱落后与 ARM 不一致) | (受试者实际接受治疗对应的 arm; 换组时与 ARM 不一致, 分配后未治疗时为空) | domains/DM/assumptions.md:22-23 (4.a.ii-iii) |
+| 215 | r5判断项 | 说过头 | L292 | - (4) 忘记 SE 域专门记录实际经过 Element — SE 是换组/脱落等实际情况的权威源. | - (4) 忘记 SE 域 — SE 按受试者实际经过的 Element 逐条记录 (One record per actual Element per subject). | domains/SE/spec.md:3 |
+| 216 | r5判断项 | 说过头 | L1082 | - ACTARM/ACTARMCD = **actual**. 中途换组/脱落反映在这里. | - ACTARM/ACTARMCD = **actual**. 换组、分配后未治疗等实际情况反映在这里. | domains/DM/assumptions.md:22-23 |
+| 217 | r5推断 | 说过头 | L2177 | - (3) AGDOSU 空着: PET tracer 必填 mCi 或 MBq (不是 mg). | - (3) AGDOSU 空着: AGDOSU 为 Perm, KB 不强制; 业务上有剂量就应给单位 (PET tracer 常用 mCi / MBq, 不是 mg). | domains/AG/spec.md §AGDOSU Core=Perm |

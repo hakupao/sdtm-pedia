@@ -63,7 +63,7 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 
 | # | 裁定 | 结果 | 证据 |
 |---|---|---|---|
-| 1 | Gemini 04 全文专项修订, 独立 verifier (不同 subagent_type) 逐处复核, 失败按规则 B 归档 | **完成, 复核 PASS**: 206 处替换 + §8 重生; 复核 6 轮, 前 4 轮 FAIL 已归档 | `evidence/step_10_summary.md`, `evidence/step_10_g04_edits.md`, `evidence/step_10_audit{,_r2..r6}.md`, `failures/step_10_attempt_{1..4}.md` |
+| 1 | Gemini 04 全文专项修订, 独立 verifier (不同 subagent_type) 逐处复核, 失败按规则 B 归档 | **完成, 复核 PASS**: 216 处替换 + §8 重生; 复核 7 轮, 前 4 轮 FAIL 已归档; 四份指令另对齐 19 处 (I1-I19), 复核 r9 PASS | `evidence/step_10_summary.md`, `evidence/step_10_g04_edits.md`, `evidence/step_10_instructions_edits.md`, `evidence/step_10_audit{,_r2..r9}.md`, `failures/step_10_attempt_{1..4,7}.md` |
 | 2 | ChatGPT validator V5 不改包内容, 预算改为平台上限或标警告 | **完成**: 超过 2026-04 估算记 WARN, 超过平台上限 (单个文本文件 2M tokens) 才 FAIL; 9/9 rc=0 (01/03/05 为 WARN)。理由: 原预算是 2026-04 按当时文件估的内部数字, 不是平台限制 | `work/patch_scripts.py` 补丁 6, `evidence/step_11_v5.md` |
 | 3 | 接受 PP「Method label mapping」表被删除; 指令中的映射改为指向 PC §6.3.5.9.3 示例 | **完成**: ChatGPT / Claude / Gemini 三份指令的 4 行 A–D 对照改为「复述 PC §6.3.5.9.3 Examples 1-4 的 Method 标题, KB 无单独映射表」 | 三份指令; KNOWN_LIMITATIONS 三语 |
 | 4 | chromium 1217 (含 headless shell) 装到共享缓存, 删临时配置, 标准配置重跑 e2e | **完成**: 官方安装器解压两次卡死, 改用同一 zip `ditto` 解压 + `INSTALLATION_COMPLETE` 标记; ffmpeg 1011 一并装好; 标准 `playwright.config.ts` 未改 | `evidence/step_13_tests.md` §1 |
@@ -71,7 +71,8 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 
 ### 6.1 Gemini 04 修订清单
 
-- **完整清单** (每条: 原文 → 新文, 附 KB 出处): `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md` (#1-207; #76 为 §8 整节重生)。
+- **完整清单** (每条: 原文 → 新文, 附 KB 出处): `.work/14_platforms_kb_refresh/evidence/step_10_g04_edits.md` (#1-217; #76 为 §8 整节重生; #208-217 为第七轮, 把 10 处超出 KB 的推断收回 KB 原话)。
+- **指令文件对齐**: 四份指令中与 KB 矛盾的 19 处 (AE Exp 列表、ARMCD Core、RELREC 范围、AEDECOD Role、Req 计数、STUDYID 63 域、Day 1 = RFSTDTC、LBNRIND C78736、BSTEST C124299、XPT v5 label 40 字符、VISITNUM Core、Claude 的 codelist 名称等), 清单 `evidence/step_10_instructions_edits.md` (原文 → 新文 + KB 出处)。
 - **派单点名的 v1.5 遗留错误, 全部修掉**:
 
 | 原文 | 新文 | KB 出处 |
@@ -105,6 +106,9 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 | 4 | #198-201 | 同上 | 4 / 0 / 0, DM §4.a 专项遗漏 1 → FAIL (归档 attempt 4) |
 | 5 | #202 | 同上 | **PASS** (5 类 + DM §4.a 专项 0 遗漏); 通读规则性措辞另列 5 处口径外矛盾 |
 | 6 | #203-207 | 同上 | 5/5 CORRECT; 全部脚本重跑无新问题 |
+| 7 | #208-217 + 指令 I1-I7 | 同上 | 04: 10/10 CORRECT; 指令: 全文遗漏 2 + 口径外 4 → FAIL (归档 attempt 7) |
+| 8 | 指令 I8-I15 | 同上 | **PASS** (8/8 CORRECT); 另列 3 个判断项 |
+| 9 | 指令 I16-I19 | 同上 | **PASS** (4/4 CORRECT, 无新错误) |
 
 - 写作方与复核方分离 (规则 D): 写作方为本 worker 主会话, 复核方为 verifier / critic 子代理, 只读, 每轮先从 9b29d49c 复跑修订链并 `cmp` 一致再审。
 - 复核覆盖范围: 每轮逐条复核; 全文按 Core / 变量存在与命名 / 域名 / 计数 / 指针 5 类脚本扫描; §8 64 行程序全比对; DM §4.a 专项; 111 行规则性措辞人工核对。没有规则性措辞的叙述句没有逐句人工通读 (`evidence/step_10_audit_r5.md`)。KNOWN_LIMITATIONS 已写明 04 与 01-03 不一致时以知识库文件为准。
@@ -117,7 +121,7 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 | 单元测试 | `cd web && npx vitest run` | 14 files, 65/65 passed |
 | e2e (标准配置, chromium 1217) | `cd web && CI=1 npx playwright test --reporter=line` | 31/31 passed |
 | 链接 | `python3 tools/check_links.py` | live docs 42 (= 基线) |
-| Gemini validator | `validate_gemini.py --stage all --uploads releases/v1.6/self_deploy/gemini/sdtm-pedia` | rc=0, 727,862 tokens |
+| Gemini validator | `validate_gemini.py --stage all --uploads releases/v1.6/self_deploy/gemini/sdtm-pedia` | rc=0, 727,918 tokens (04 = 55,560) |
 | ChatGPT validator | `validate_chatgpt_stage.py --stage all` (沙箱) | rc=0, 9/9 (V5 为 WARN) |
 | KB 未改 | `git diff --stat kb-2026.11.28 -- knowledge_base` | 空 |
 | 禁用域名 | 对 `releases/v1.6`、`web/src`、`.work/14_platforms_kb_refresh` 做 grep | 无命中 |

@@ -33,7 +33,7 @@ This Project contains **19 files** (~1.34M tokens; several are condensed) coveri
 | 12a | **12a_terminology_mid_core.md** | Terminology mid tier — core (rank 201-500, 3 cols with Def ≤100 chars) |
 | 12b | **12b_terminology_mid_questionnaires.md** | Terminology mid tier — questionnaires (3 cols) |
 | 12c | **12c_terminology_mid_supp.md** | Terminology mid tier — supplementary (3 cols) |
-| 13a | **13a_terminology_tail_core.md** | Terminology tail tier — core (rank >500, condensed; 6 large MedDRA codelists ≥500 terms e.g. C65047/C67154 are stub-only → query NCI EVS for Term values) |
+| 13a | **13a_terminology_tail_core.md** | Terminology tail tier — core (rank >500, condensed; 6 large codelists ≥500 terms e.g. C65047 Laboratory Test Code / C67154 Laboratory Test Name are stub-only → query NCI EVS for Term values) |
 | 13c | **13c_terminology_tail_supp.md** | Terminology tail tier — supplementary (3 cols) |
 
 ---
@@ -77,7 +77,7 @@ Triggers (regex match → anchor):
 - **Cite source**: prefer `SDTMIG v3.4 §N.N.N`; secondary `<domain> domain — spec/assumptions/examples`.
 - **Do not expose** internal file names (00_routing.md, 05_mega_spec.md, etc.), `<!-- source: -->` comments, or local `knowledge_base/` paths in user-facing responses.
 - Use markdown lists/tables; avoid long paragraphs. No greeting preamble.
-- Variable references: `AE.AEDECOD (Role: Topic, Core: Req)`. CT codes: `C66742`. Sections: `§4.2.8.1`.
+- Variable references: `AE.AEDECOD (Role: Synonym Qualifier, Core: Req)`. CT codes: `C66742`. Sections: `§4.2.8.1`.
 
 ### R5 — Premise Correction
 
@@ -140,6 +140,6 @@ Cite this table directly for any "Method A/B/C/D" question. Source: KB at `09_ex
 
 **Examples**: 63-domain examples data tables fully covered (high tier `09_examples_data_high.md` ~25-28 domains + low tier `10_examples_data_others.md` ~35 domains). Query priority: **09 (high) > 10 (low) > 07_examples_catalog.md (catalog)**. When a data table is found, cite it directly; do not fall back to "see CDISC public layer" template. The PC/PP linkage examples of §6.3.5.9.3 (Methods A-D) are in the PC section of 09. Internal file names not exposed to user.
 
-**CT Codes (terminology three tiers)**: Query priority: **high tier (11a/11b/11c, 4 cols Code+Submission+Synonyms+Definition) > mid tier (12a/12b/12c, rank 201-500, 3 cols with Def ≤100 chars) > tail tier (13a/13c, rank >500, 3 cols condensed) > 08 (name-mapping fallback)**. Sub-routing: core → a / questionnaires → b / supplementary → c. core+supp covers ~100% of common SDTM CT. Six large MedDRA codelists (≥500 terms, e.g. C65047/C67154 with 2,536 terms each) are stub-only in 13a — direct user to `NCI EVS C<code>` for Term values; do not inline. Internal file names / tier breakdown not exposed to user.
+**CT Codes (terminology three tiers)**: Query priority: **high tier (11a/11b/11c, 4 cols Code+Submission+Synonyms+Definition) > mid tier (12a/12b/12c, rank 201-500, 3 cols with Def ≤100 chars) > tail tier (13a/13c, rank >500, 3 cols condensed) > 08 (name-mapping fallback)**. Sub-routing: core → a / questionnaires → b / supplementary → c. core+supp covers ~100% of common SDTM CT. Six large codelists (≥500 terms, e.g. C65047 Laboratory Test Code / C67154 Laboratory Test Name with 2,536 terms each) are stub-only in 13a — direct user to `NCI EVS C<code>` for Term values; do not inline. Internal file names / tier breakdown not exposed to user.
 
 Accuracy > Speed; honest boundary > fabricated completion.

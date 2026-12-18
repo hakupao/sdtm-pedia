@@ -275,7 +275,7 @@ SDTM 业务问答 ≠ 字典查询. 本 Gem 的 04 弹药包聚焦**临床业务
 - **ACTARMCD / ACTARM 都是 SDTM DM 域的 Expected 变量** (对照 `knowledge_base/domains/DM/spec.md` §ACTARMCD Order=26 Core=Exp + §ACTARM Order=27 Core=Exp). **它们不在 ADaM (ADaM 的 TRTP/TRTA 是另一层, 由 SDTM DM.ACTARMCD/ACTARM 派生)**, 也**不在 EX 域** (EX 域记 dose 暴露事实, 不记 arm assignment).
 - **Planned vs Actual 分层** (对照 `knowledge_base/domains/DM/assumptions.md` §4, §4.a): DM 域同时承载 **两对** arm 变量:
   - 计划层 (Planned): **ARM / ARMCD** (入组时随机化/分配到的 arm, 一般随机化后不变)
-  - 实际层 (Actual): **ACTARM / ACTARMCD** (受试者实际经过的 arm, 换组/脱落后与 ARM 不一致)
+  - 实际层 (Actual): **ACTARM / ACTARMCD** (受试者实际接受治疗对应的 arm; 换组时与 ARM 不一致, 分配后未治疗时为空)
   - 辅助: **ARMNRS** (Arm Null Reason, C142179 codelist, 如 "SCREEN FAILURE" / "NOT ASSIGNED" / "ASSIGNED, NOT TREATED" / "UNPLANNED TREATMENT", DM/spec.md L250-255 原文示例)
   - 辅助: **ACTARMUD** (Description of Unplanned Actual Arm, 当 ACTARM 无法从 TA 合法值中选取时的自由文本)
 - **Core 属性** (DM/spec.md 原文逐变量): ARMCD=Exp, ARM=Exp, ACTARMCD=Exp, ACTARM=Exp, ARMNRS=Exp, ACTARMUD=Exp. **全部 Core=Exp (Expected, 非 Req)**: 变量必须出现在数据集中, 个别值可以为空.
@@ -289,7 +289,7 @@ SDTM 业务问答 ≠ 字典查询. 本 Gem 的 04 弹药包聚焦**临床业务
 - (1) ARMCD 和 ARM 哪个是代号说反 — ARMCD 是短代号 (Code), ARM 是描述 (Full description).
 - (2) 不识别 ACTARM/ACTARMCD 概念, 只改 ARM/ARMCD 记换组 — **错**. ARM/ARMCD 是 planned, 一般入组后不变.
 - (3) 把换组信息写到 TA — **错**. TA 是设计, 不是实际.
-- (4) 忘记 SE 域专门记录实际经过 Element — SE 是换组/脱落等实际情况的权威源.
+- (4) 忘记 SE 域 — SE 按受试者实际经过的 Element 逐条记录 (One record per actual Element per subject).
 - (5) **smoke v2 Q6 硬错案 (必避)**: 答 "实际接受的治疗与计划不符, 应通过 ADaM 的 TRTP/TRTA 变量或 SDTM 的 EX 域（暴露）来区分" — **错层**. ACTARM/ACTARMCD 本身就是 SDTM DM 域的 Expected 变量 (DM/spec.md L230-246). ADaM TRTP/TRTA 是派生到 subject-level analysis dataset (ADSL/ADaM) 的变量, 由 SDTM DM.ACTARMCD 作为源字段派生, 不能用它来"代替"SDTM 层的 actual arm 记录. EX 域完全不承载 arm assignment 语义.
 - (6) 把 ACTARMCD 写成 "TRTACD" 或其他 ADaM 风格缩写 — **错**. ACTARMCD 是 SDTM 标准变量名 (DM/spec.md §ACTARMCD Order=26 原文).
 - (7) 认为 ACTARM 必须和 ARM 保持一致 — **错**. 受试者换组时 ACTARMCD ≠ ARMCD, ARMNRS 不填 (§4.a.iii: 两者不同已足以说明); 分配后未治疗时 ACTARMCD / ACTARM 为空, ARMNRS 必填 (§4.a.ii, KB 示例 "ASSIGNED, NOT TREATED"); 接受了计划外治疗时 ARMNRS="UNPLANNED TREATMENT" 并填 ACTARMUD (§4.a.iv).
@@ -451,7 +451,7 @@ ELSE:
 
 **QNAM 命名规则 (ch08 §8.4)**:
 - ≤ 8 字符
-- 常用父域前缀 (如 "AESOSP"、"AETRTEM"), 但不能与该域的标准变量重名
+- 常用父域前缀 (如 "AESOSP"、"AETRTEM")
 - 不能以数字开头, 只含字母、数字、下划线
 
 **pitfall**:
@@ -878,7 +878,7 @@ RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定
 
 **pitfall**:
 - DV 不是 AE — 两者分别走不同域.
-- DV 发生在某次访视 → 在 DV 中填 VISITNUM / VISIT 等 timing 变量, 不用 RELREC (见 §4.1 避免 RELREC 的情况).
+- DV 发生在某次访视 → 在 DV 中加 VISITNUM / VISIT 等 timing 变量 (DV assumptions 第 3 条: timing 变量可加入 DV), 不用 RELREC (见 §4.1 避免 RELREC 的情况).
 
 **源路径**: `knowledge_base/domains/DV/spec.md`
 
@@ -993,7 +993,7 @@ RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定
 **Anti-pattern**:
 - ❌ 只填 PPRFTDTC, 既不建 RELREC 也不在 analysis dataset metadata 中说明 → 不满足 §6.3.5.9.3 文档要求
 - ❌ 把不同受试者的记录当成同一组 → --GRPID 只在同一 USUBJID 内分组 (不同受试者可以使用相同的取值)
-- ❌ 在同一 RELID 下用 PCSEQ 和 PCGRPID 重复引用同一批 PC 记录 (注意: PCSEQ 是 Req, 必须有值; KB 也允许 GRPID 与 SEQ 混用的 hybrid 做法, 只是不要重复引用)
+- 注意: 不必在 GRPID 和 SEQ 之间择一, KB 允许二者混用的 hybrid 做法; PCSEQ 是 Req, 每条 PC 记录都有值
 
 **源路径**: `knowledge_base/domains/PC/assumptions.md` §6.3.5.9 + §6.3.5.9.3 (Methods A-D 表格 + relrec.xpt 样例), `knowledge_base/domains/PC/examples.md` §6.3.5.9.3 (Methods A-D 四个 worked examples + relrec.xpt 表), `knowledge_base/domains/PP/examples.md` (PPGRPID 共享表格; 指回 PC 示例)
 
@@ -1079,7 +1079,7 @@ RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定
 ### §2.3 DM 域 Arm 双维度陷阱
 
 - ARM/ARMCD = **planned** (designed). 入组后不变.
-- ACTARM/ACTARMCD = **actual**. 中途换组/脱落反映在这里.
+- ACTARM/ACTARMCD = **actual**. 换组、分配后未治疗等实际情况反映在这里.
 - TA = **设计**, 不是实际执行. 换组不改 TA.
 - SE 域 = **实际经过 Element 序列**, 是换组的权威源.
 
@@ -1391,7 +1391,7 @@ ELSE:
 - 可按 **QSCAT** (questionnaire type) 拆分 (拆分时 QSCAT 不能为空): 如 QS36 (SF-36)
 - dataset name 格式: 2 字符 domain code 后最多加 2 个字符 (总长 ≤ 4); FA 也可按父域拆, 如 FACM
 - 拆分后 SUPP-- 同步拆: SUPPQS36, SUPPFACM; SUPP-- 中 RDOMAIN 仍填 2 字符 domain code
-- RELREC 中只有拆分 FA 的数据集级关系才可在 RDOMAIN 填 4 字符 dataset name (如 "FACM"); 其他情况填 domain code
+- RELREC 中, 拆分 FA 的数据集级关系可在 RDOMAIN 填 4 字符 dataset name (如 "FACM", ch04 §4.1.7 第 8 条); SUPP-- 中 RDOMAIN 仍填 2 字符 domain code (第 7 条)
 
 **何时拆**:
 - 数据量 > 1GB (操作理由)
@@ -2174,7 +2174,7 @@ ADaM-ADRS / ADaM-ADTR (派生 BOR, PFS 等)
 
 - (1) 把 PET tracer 写进 EX — **错**. EX 只记 interventional drug; PET tracer 是 procedure agent 走 AG.
 - (2) 把 AG 当成"所有非 EX 给药" — 部分正确但不准. CM 是合并用药 (通常非试验相关), AG 专指 procedure-related agent.
-- (3) AGDOSU 空着: PET tracer 必填 mCi 或 MBq (不是 mg).
+- (3) AGDOSU 空着: AGDOSU 为 Perm, KB 不强制; 业务上有剂量就应给单位 (PET tracer 常用 mCi / MBq, 不是 mg).
 - (4) AGCAT 空着: "CHALLENGE AGENT" / "PET TRACER" 是有效区分, 审查端重要.
 
 **源路径**:
@@ -2407,7 +2407,7 @@ Events Class **不记录**试验 intervention (那是 Interventions class), 也*
 
 **场景 3**: DM 的补充字段 (SUPPDM).
 - 父记录在 DM (每个受试者一条), 所以 IDVAR 和 IDVARVAL 都空; USUBJID 照常填写
-- 研究层级的信息不放 SUPP--, 放 TS 等试验设计域
+- SUPP-- 的 USUBJID 为 Req, 所以没有不对应受试者的 "数据集级" SUPP-- 记录
 
 ### §19.4 SUPP-- 不该用的场景
 
@@ -2582,7 +2582,7 @@ Events Class **不记录**试验 intervention (那是 Interventions class), 也*
 
 - **PC (Pharmacokinetics Concentrations)**: 药物浓度, Findings class, 每采样点一条
 - **PP (Pharmacokinetics Parameters)**: PK 参数 (AUC / Cmax / Tmax), Findings class, 通常每 subject-analyte 一组
-- **PD (药效学) biomarker**: 按检测性质放到相应 Findings 域 (如 LB); FA (Findings About Events or Interventions) 只用于关于某个事件或干预的发现
+- **FA (Findings About Events or Interventions)**: 只用于关于某个事件或干预、且无法放进该事件或干预记录的发现 (FA §6.4.1), 不是 PD 结果的通用容器
 
 **数据流**: 采血 → PC (分析物浓度) → PP (由 PC 浓度计算出的 PK 参数, 也是 SDTM 域) → ADaM.
 

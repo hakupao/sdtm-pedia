@@ -31,3 +31,5 @@
 
 > 补记 (S6 后): Gemini 04 三处修正 (L954 / L989 / L997, 见 `failures/step_06_attempt_{1,2}.md`)。
 > 04 从 53,187 增至 53,247 tokens (+60), Gemini 合计约 731,441 tokens, 仍远低于上限。复跑: `$TMPDIR/sdtm14venv/bin/python -c "import tiktoken;…"` (cl100k_base 计数 04 文件)。
+
+> 补记 (第二轮 S10 后): Gemini 04 全文修订 (含第七轮) 后为 55,560 tokens (cl100k), Gemini 合计约 72.8 万 tokens (`validate_gemini.py` rc=0), 仍远低于上限。实数见 `evidence/step_13_tests.md` §2。
