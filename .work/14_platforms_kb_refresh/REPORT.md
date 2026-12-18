@@ -57,6 +57,7 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 
 1. v1.6 是否发布, 何时打 tag 和建 Release。网站提交 `77e4db99` 应与 v1.6 发布同时合入, 并在那时把下载链接切到 v1.6。ZIP 与 BUILD_MANIFEST 已在干净提交上重建 (§2), 发布时如无新改动可直接用。
 2. Claude Context 实测是否超限; 超限时是否删 13a/13c。
+3. (遗留, 可选) NotebookLM 上传文件 42 (`42_req_variable_coverage_audit.md`, 2026-04 审计) 仍写「176 个 Req 变量 / ∅ gap」; KB 共 186 个 Req 变量名, 另 10 个只在 TA/TE/TV/SV/SM/OI/RELREC 中为 Req。指令已写明这一点并以 spec 为准, 上传文件本身未改。是否在 KNOWN_LIMITATIONS 三语补一句, 由主人决定 (改了要重建 ZIP)。
 
 (第一轮的另外 4 项已由协调方裁定, 见 §6。)
 
@@ -125,7 +126,8 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 | e2e (标准配置, chromium 1217) | `cd web && CI=1 npx playwright test --reporter=line` | 31/31 passed |
 | 链接 | `python3 tools/check_links.py` | live docs 42 (= 基线) |
 | Gemini validator | `validate_gemini.py --stage all --uploads releases/v1.6/self_deploy/gemini/sdtm-pedia` | rc=0, 727,918 tokens (04 = 55,560) |
-| ChatGPT validator | `validate_chatgpt_stage.py --stage all` (沙箱) | rc=0, 9/9 (V5 为 WARN) |
+| ChatGPT validator | `validate_chatgpt_stage.py --stage all` (沙箱) | rc=0, 9/9 (V5 为 WARN); `21192d16` 之后上传文件未变, 只改了指令与 04, 收尾时重跑仍 rc=0 |
+| 指令文件大小 | `python3 -c "print(len(open(f).read()))"` | ChatGPT 6,254 字符、NotebookLM 8,355 字符、Claude 10,305 字符、Gemini SKILL.md 299 行 / 5,965 tokens; 第七轮前后各增 12 / 257 / 86 / 191 字符。常见上限 (ChatGPT 8,000 字符、NotebookLM 10,000 字符、SKILL.md 建议 < 500 行) 未在本仓核实, 以实测为准 |
 | KB 未改 | `git diff --stat kb-2026.11.28 -- knowledge_base` | 空 |
 | 禁用域名 | 对 `releases/v1.6`、`web/src`、`.work/14_platforms_kb_refresh` 做 grep | 无命中 |
 
