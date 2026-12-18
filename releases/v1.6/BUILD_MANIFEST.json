@@ -1,10 +1,10 @@
 {
   "version": "v1.6",
-  "built_at": "2026-12-18T03:28:01Z",
-  "git_commit": "a7b7ddebf1bfd946f6887c748c33ccc5a23c2e50",
+  "built_at": "2026-12-18T03:53:21Z",
+  "git_commit": "65bd3113a0dbceab830c4d20cca96d4f7298a888",
   "source_md_count": 417,
   "kb_versions": {
-  "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
+  "note": "Knowledge base version per bundle (v1.6). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
   "claude": {
     "deployment": "Claude Projects (classic)",
     "kb": "kb-2026.11.28 (2026-11-28)"
@@ -25,13 +25,13 @@
     "claude_skill": {
       "deployment": "Claude Skills (sdtm-pedia)",
       "kb": "kb-2026.11.28 (2026-11-28, knowledge_base/ unchanged, 296 files)",
-      "reason": "Not a release asset (v1.5, v1.6 candidate): claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
+      "reason": "Not a release asset (v1.5, v1.6): claude.ai rejected the 297-file skill ZIP on 2026-12-10 (\"Zip contains too many files (maximum 200)\"). Kept in the repo; publish after merging the knowledge base into 200 files or fewer."
     }
   }
 },
   "artifacts": [
-    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590926, "sha256": "fcf7322132e3d18f49434fca9ad666c4d7d97898d8c082fe79be7b06748ccf3f"},
-    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 831024, "sha256": "1c8b267f7125007d65005023a5bbae72aba73141018f85770aa17d3ff6039e89"},
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590941, "sha256": "f65386146d64075de006369cc13189dffeda994d7382d7d3669bee5d44ff84a9"},
+    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 831046, "sha256": "9e479d4f617578ec872afa53a6d1eaa33c35b988c441a8bded3eeaf88bac2b2e"},
     {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 578724, "sha256": "cb05f9d4f6b38ef84f1262af90c77b202443a6e0b1251baecf0df1a6e5789c11"},
     {"path": "web/dist-bundles/notebooklm_bundle_v1.6.zip", "size": 1679869, "sha256": "aacbf2a3a82e17ff9734f24c03eb92e7609ddb7473f79a9f2952c092d6e2546c"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
