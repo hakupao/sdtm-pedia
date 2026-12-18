@@ -1,11 +1,11 @@
 {
-  "tag": "v1.5",
+  "tag": "v1.6",
   "published": true,
-  "previousTag": "v1.4",
+  "previousTag": "v1.5",
   "bundles": [
-    { "platform": "claude",       "filename": "claude_bundle_v1.5.zip",       "files": 23,  "sizeMB": 0.8 },
-    { "platform": "chatgpt",      "filename": "chatgpt_bundle_v1.5.zip",      "files": 13,  "sizeMB": 1.5 },
-    { "platform": "gemini",       "filename": "gemini_bundle_v1.5.zip",       "files": 8,   "sizeMB": 0.5 },
-    { "platform": "notebooklm",   "filename": "notebooklm_bundle_v1.5.zip",   "files": 47,  "sizeMB": 1.6 }
+    { "platform": "claude",       "filename": "claude_bundle_v1.6.zip",       "files": 23,  "sizeMB": 0.8 },
+    { "platform": "chatgpt",      "filename": "chatgpt_bundle_v1.6.zip",      "files": 13,  "sizeMB": 1.5 },
+    { "platform": "gemini",       "filename": "gemini_bundle_v1.6.zip",       "files": 8,   "sizeMB": 0.6 },
+    { "platform": "notebooklm",   "filename": "notebooklm_bundle_v1.6.zip",   "files": 47,  "sizeMB": 1.6 }
   ]
 }

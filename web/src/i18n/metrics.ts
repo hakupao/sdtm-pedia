@@ -58,7 +58,7 @@ export const METRICS: Record<Lang, MetricsCopy> = {
       'Claude、ChatGPT、NotebookLM 为首轮成绩（2026-04-22）。Gemini 首轮得分为 12/17，其中 3 道错误前提题全部答错；修订后的指令针对这 3 道题加入了专门规则，2026-04-23 复测得分为 16/17。因此 Gemini 的复测结果并非独立测试；错误前提识别一行四个平台得分相同，均不标示最高。',
       '测试时 Claude、ChatGPT、Gemini 可使用联网检索和模型自身知识；NotebookLM 仅依据已上传资料作答，对资料范围以外的问题会说明无法回答，因此在 1 道核心问题和 2 道扩展主题上失分。',
       'v1.4（2026-05）重写了各平台指令，此后未重新进行 17 题全量测试，仅于 2026-05-20 做 4 题针对性复查；复查后资料包又重新生成过一次，未再复查。Gemini 复查得分为 3/4，其后指令再次调整，未再复测。',
-      '部署资料取自 v1.6 候选包（按 2026-11-28 版知识库重新生成），体积为四舍五入后的约数；上述测试均在 v1.4 资料上进行。维度表中的套餐、共享和上限已按 2026-12-10 查阅的官方说明更新，此后可能变化。',
+      '部署资料取自 v1.6 包（按 2026-11-28 版知识库重新生成），体积为四舍五入后的约数；上述测试均在 v1.4 资料上进行。维度表中的套餐、共享和上限已按 2026-12-10 查阅的官方说明更新，此后可能变化。',
     ],
   },
   en: {
@@ -96,7 +96,7 @@ export const METRICS: Record<Lang, MetricsCopy> = {
       'Claude, ChatGPT and NotebookLM scores are from the first round (2026-04-22). Gemini scored 12/17 in the first round, answering all three false-premise questions incorrectly; its revised instructions added rules aimed at those three questions, and it scored 16/17 when re-tested on 2026-04-23. Gemini’s re-test is therefore not an independent result. All four platforms score the same on false-premise detection, so no top score is marked in that row.',
       'During testing, Claude, ChatGPT and Gemini could use web search and the model’s own knowledge. NotebookLM answers only from the uploaded material and states when a question falls outside it, which cost it points on one core question and two extended topics.',
       'Release v1.4 (2026-05) rewrote the instructions for every platform. The full 17-question test was not repeated; a 4-question follow-up check was run on 2026-05-20, and the bundles were regenerated once more afterwards without a further check. Gemini scored 3/4 in that check; its instructions were then changed again and it was not re-tested.',
-      'Deployed material is taken from the v1.6 candidate bundles (regenerated from the knowledge base as of 2026-11-28); sizes are rounded approximations. The tests above were run on the v1.4 material. Plans, sharing and limits in the dimension table follow the official documentation as checked on 2026-12-10 and may change afterwards.',
+      'Deployed material is taken from the v1.6 bundles (regenerated from the knowledge base as of 2026-11-28); sizes are rounded approximations. The tests above were run on the v1.4 material. Plans, sharing and limits in the dimension table follow the official documentation as checked on 2026-12-10 and may change afterwards.',
     ],
   },
   ja: {
@@ -134,7 +134,7 @@ export const METRICS: Record<Lang, MetricsCopy> = {
       'Claude、ChatGPT、NotebookLM は初回の得点です（2026-04-22）。Gemini は初回 12/17 で、誤った前提を含む 3 問はすべて誤答でした。改訂した指示文にはこの 3 問を対象とする規則を加えており、2026-04-23 の再テストで 16/17 となりました。したがって Gemini の再テスト結果は独立したテスト結果ではありません。誤った前提の検出は 4 プラットフォームとも同点のため、最高点の表示はしていません。',
       'テスト時、Claude、ChatGPT、Gemini は Web 検索とモデル自身の知識を利用できました。NotebookLM はアップロード済みの資料のみに基づいて回答し、資料の範囲外の質問には回答できない旨を示すため、基本問題 1 問と発展テーマ 2 問で失点しています。',
       'v1.4（2026-05）で各プラットフォームの指示文を書き直しました。その後 17 問の全数テストは実施しておらず、2026-05-20 に 4 問の重点確認のみを行いました。確認後に資料パッケージを再生成しましたが、再確認は行っていません。Gemini はこの確認で 3/4 となり、その後指示文を再度変更したため、再テストは行っていません。',
-      'デプロイ資料は v1.6 候補版パッケージ（2026-11-28 時点のナレッジベースから再生成）に基づき、サイズは四捨五入した概数です。上記のテストはいずれも v1.4 の資料で実施しました。観点の表のプラン、共有、上限は 2026-12-10 時点の公式ドキュメントに基づいて更新しており、その後変更される可能性があります。',
+      'デプロイ資料は v1.6 パッケージ（2026-11-28 時点のナレッジベースから再生成）に基づき、サイズは四捨五入した概数です。上記のテストはいずれも v1.4 の資料で実施しました。観点の表のプラン、共有、上限は 2026-12-10 時点の公式ドキュメントに基づいて更新しており、その後変更される可能性があります。',
     ],
   },
 };

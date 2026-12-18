@@ -1,6 +1,6 @@
 {
   "nav.guide": "部署包文档",
-  "docs.archive.note": "本页为多平台部署包 v1.6 候选版的随包文档（2026-12-18 更新），说明各平台部署包的使用方法。知识库现状与核验方法请见 GitHub 上的 README 与 METHODOLOGY。",
+  "docs.archive.note": "本页为多平台部署包 v1.6 的随包文档（2026-12-18 更新），说明各平台部署包的使用方法。知识库现状与核验方法请见 GitHub 上的 README 与 METHODOLOGY。",
   "nav.platforms": "多平台部署",
   "nav.demo": "演示",
   "nav.deploy": "部署",
@@ -52,7 +52,7 @@
   "nav.author": "作者",
   "nav.ask": "问答站",
   "platforms.title": "多平台部署",
-  "platforms.notice": "2026-12-10 起更新多平台部署方式（v1.5）：ChatGPT 自定义 GPT 定于 2026-12-11 退役，改为 ChatGPT Projects；Gemini Gems 在个人账号上由 skills 取代（2026-12-17 移除），改为 Gemini Skills；NotebookLM 已更名为 Gemini Notebook。平台条件按 2026-12-10 查阅的官方说明更新。v1.6 候选版的部署资料已按 2026-11-28 版知识库（kb-2026.11.28）重新生成；下方下载链接目前仍为 v1.5 发布包（2026-05 版知识库），v1.6 发布后更新。测试得分为 2026-04 至 2026-05 在旧部署方式上的历史记录。",
+  "platforms.notice": "2026-12-10 起更新多平台部署方式（v1.5）：ChatGPT 自定义 GPT 定于 2026-12-11 退役，改为 ChatGPT Projects；Gemini Gems 在个人账号上由 skills 取代（2026-12-17 移除），改为 Gemini Skills；NotebookLM 已更名为 Gemini Notebook。平台条件按 2026-12-10 查阅的官方说明更新。v1.6（2026-12-18 发布）已按 2026-11-28 版知识库（kb-2026.11.28）重新生成四个部署包；下方下载链接指向 v1.6 发布包。测试得分为 2026-04 至 2026-05 在旧部署方式上的历史记录。",
   "platforms.back": "返回首页",
   "footer.disclaimer": "内容依据 CDISC 公开发布的标准整理；本站与 CDISC 无隶属、赞助或背书关系，正式依据请以 CDISC 原文为准。",
   "footer.license": "知识库（整理部分）CC BY 4.0 · 问答服务代码 MIT",

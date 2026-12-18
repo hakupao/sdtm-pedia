@@ -31,7 +31,7 @@ test.describe('landing', () => {
       await expect(page.locator('footer a[href="https://sdtm.bojiang.org"]').first()).toBeVisible();
     });
 
-    test(`/${lang}/platforms/ shows the four deployment options (v1.6 candidate, v1.5 downloads)`, async ({ page }) => {
+    test(`/${lang}/platforms/ shows the four deployment options (v1.6 bundles and downloads)`, async ({ page }) => {
       await page.goto(`/${lang}/platforms/`);
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('#platforms')).toHaveCount(1);
@@ -39,19 +39,18 @@ test.describe('landing', () => {
       for (const key of ['claude', 'chatgpt', 'gemini', 'notebooklm']) {
         await expect(page.locator(`#platforms .plat a[href="/${lang}/deploy/${key}/"]`)).toHaveCount(1);
       }
-      // Claude Skills is not offered in v1.5 (claude.ai caps a skill ZIP at 200 files): no card, no link.
+      // Claude Skills is not offered in v1.5 or v1.6 (claude.ai caps a skill ZIP at 200 files): no card, no link.
       await expect(page.locator('a[href*="claude-skill"], a[href*="sdtm-pedia-skill"]')).toHaveCount(0);
       await expect(page.locator('main')).not.toContainText('Claude Skills');
-      // Each card states its knowledge-base version: the v1.6 candidate is built from kb-2026.11.28
-      // (downloads below stay on v1.5 until v1.6 is published).
+      // Each card states its knowledge-base version: v1.6 is built from kb-2026.11.28.
       await expect(page.locator('#platforms .kbv')).toHaveCount(4);
       await expect(page.locator('#platforms .kbv', { hasText: '2026-11-28' })).toHaveCount(4);
       // Retired GPT / Gem demo links are gone.
       await expect(page.locator('a[href*="chatgpt.com/g/"], a[href*="gemini.google.com/gem/"]')).toHaveCount(0);
-      // v1.5 release published: one download link per bundle, pointing at the v1.5 assets; no pending notice.
-      await expect(page.locator('#downloads a[href*="/releases/download/v1.5/"]')).toHaveCount(4);
+      // v1.6 release published: one download link per bundle, pointing at the v1.6 assets; no pending notice.
+      await expect(page.locator('#downloads a[href*="/releases/download/v1.6/"]')).toHaveCount(4);
       for (const key of ['claude', 'chatgpt', 'gemini', 'notebooklm']) {
-        await expect(page.locator(`#downloads a[href$="/releases/download/v1.5/${key}_bundle_v1.5.zip"]`)).toHaveCount(1);
+        await expect(page.locator(`#downloads a[href$="/releases/download/v1.6/${key}_bundle_v1.6.zip"]`)).toHaveCount(1);
       }
       await expect(page.locator('#downloads .notice')).toHaveCount(0);
       await expect(page.locator('#compare tbody tr')).toHaveCount(4);

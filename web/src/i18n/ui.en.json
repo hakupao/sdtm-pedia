@@ -1,6 +1,6 @@
 {
   "nav.guide": "Bundle docs",
-  "docs.archive.note": "This page is part of the documentation shipped with the v1.6 candidate platform deployment bundles (updated 2026-12-18) and explains how to use them. For the current state of the knowledge base and its verification, see the README and METHODOLOGY on GitHub.",
+  "docs.archive.note": "This page is part of the documentation shipped with the v1.6 platform deployment bundles (updated 2026-12-18) and explains how to use them. For the current state of the knowledge base and its verification, see the README and METHODOLOGY on GitHub.",
   "nav.platforms": "Platform deployments",
   "nav.demo": "Demo",
   "nav.deploy": "Deploy",
@@ -52,7 +52,7 @@
   "nav.author": "Author",
   "nav.ask": "Q&A site",
   "platforms.title": "Platform deployments",
-  "platforms.notice": "Platform deployments updated on 2026-12-10 (v1.5): ChatGPT custom GPTs are scheduled to retire on 2026-12-11, so ChatGPT Projects is used instead; Gemini Gems are replaced by skills on personal accounts (removed 2026-12-17), so Gemini Skills is used instead; and NotebookLM is now Gemini Notebook. Platform conditions follow the official documentation as checked on 2026-12-10. The v1.6 candidate material was regenerated from the knowledge base as of 2026-11-28 (kb-2026.11.28); the download links below still point to the v1.5 release (knowledge base of May 2026) and will be updated when v1.6 is released. Test scores are historical records from April–May 2026 on the former deployment methods.",
+  "platforms.notice": "Platform deployments updated on 2026-12-10 (v1.5): ChatGPT custom GPTs are scheduled to retire on 2026-12-11, so ChatGPT Projects is used instead; Gemini Gems are replaced by skills on personal accounts (removed 2026-12-17), so Gemini Skills is used instead; and NotebookLM is now Gemini Notebook. Platform conditions follow the official documentation as checked on 2026-12-10. Release v1.6 (2026-12-18) regenerated the four bundles from the knowledge base as of 2026-11-28 (kb-2026.11.28); the download links below point to the v1.6 release. Test scores are historical records from April–May 2026 on the former deployment methods.",
   "platforms.back": "Back to home",
   "footer.disclaimer": "Content is derived from standards published by CDISC. This site is not affiliated with, sponsored by or endorsed by CDISC. For authoritative use, consult the documents CDISC publishes.",
   "footer.license": "Knowledge base (curation) CC BY 4.0 · Q&A service code MIT",
