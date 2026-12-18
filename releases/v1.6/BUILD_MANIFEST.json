@@ -1,7 +1,7 @@
 {
   "version": "v1.6",
-  "built_at": "2026-12-18T02:44:33Z",
-  "git_commit": "41ef829f44b6d0ab1348d4c9cbc42f6e14937ee0",
+  "built_at": "2026-12-18T03:28:01Z",
+  "git_commit": "a7b7ddebf1bfd946f6887c748c33ccc5a23c2e50",
   "source_md_count": 417,
   "kb_versions": {
   "note": "Knowledge base version per bundle (v1.6 candidate). All four bundles were regenerated from kb-2026.11.28 and include the 194 files revised since v1.4.",
@@ -30,10 +30,10 @@
   }
 },
   "artifacts": [
-    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590926, "sha256": "08ee155099f96a5256ed35ab56363d1d434f810a0f89d7b4eb6cac1c665421ac"},
-    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 830948, "sha256": "806c3f6d6ab4ca8ae63a52bb6d7ebd7c46ff17344f518ac1f5dc67d0bc789037"},
-    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 578724, "sha256": "2ec6b6e33ad7f1a36abb1540f0d24915682ce37854a24e9c6b9ab32e85e6bca7"},
-    {"path": "web/dist-bundles/notebooklm_bundle_v1.6.zip", "size": 1679869, "sha256": "52510e8c7dd53169184140138da92b6c9750c35b4fd67ba68b7e694d3478b985"},
+    {"path": "web/dist-bundles/chatgpt_bundle_v1.6.zip", "size": 1590926, "sha256": "fcf7322132e3d18f49434fca9ad666c4d7d97898d8c082fe79be7b06748ccf3f"},
+    {"path": "web/dist-bundles/claude_bundle_v1.6.zip", "size": 831024, "sha256": "1c8b267f7125007d65005023a5bbae72aba73141018f85770aa17d3ff6039e89"},
+    {"path": "web/dist-bundles/gemini_bundle_v1.6.zip", "size": 578724, "sha256": "cb05f9d4f6b38ef84f1262af90c77b202443a6e0b1251baecf0df1a6e5789c11"},
+    {"path": "web/dist-bundles/notebooklm_bundle_v1.6.zip", "size": 1679869, "sha256": "aacbf2a3a82e17ff9734f24c03eb92e7609ddb7473f79a9f2952c092d6e2546c"},
     {"path": "archive/jp_delivery/deliverable/20260430_iTMS_SDTM_進捗版_v0.5.zip", "size": 4680626, "sha256": "087106953c202d5983f5b99c63c3cab95ce3730707a3c9a3d557eb124eed881e"},
     {"path": "archive/jp_delivery/deliverable/20260511_iTMS_SDTM_進捗版_v1.0.zip", "size": 4711042, "sha256": "318fb4e47762cf0865c400e29f2ff12cfe6b2a7337b15428ce3f720ddc6e1ebc"}
   ]
