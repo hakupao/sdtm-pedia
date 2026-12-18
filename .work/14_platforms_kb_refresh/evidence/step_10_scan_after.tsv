@@ -1,0 +1,89 @@
+COUNT	L27	review	|	2. **NCI Code 零臆造** (CO-2): 本 Gem 不 inline codelist Term 具体值 (e.g., C66742 codelist 的 "Y/N" 以外的 Synonym). 只保留 CT Code 到 codelist 英文名的映射 (§3), 所有 Term 
+COUNT	L50	review	|	| 变量 | Label | Role | Core | 本场景取值 (第 1 条) | 第 2 条 |
+VAR_NOT_IN_KB	L57	BESYLATE	|	| CMDECOD | Standardized Medication Name | Synonym Qualifier | Perm | "LOSARTAN POTASSIUM" | "AMLODIPINE BESYLATE" |
+COUNT	L133	review	|	| LBTESTCD | Lab Test or Examination Short Name | **Req** | "HBA1C" | ≤8 字符, 查 C65047 codelist |
+COUNT	L134	review	|	| LBTEST | Lab Test or Examination Name | **Req** | "Hemoglobin A1C" | 查 C67154 codelist |
+COUNT	L137	review	|	| LBORRESU | Original Units | Exp | "%" | 查 C71620 codelist |
+COUNT	L192	review	|	- AESER = 是否 Serious (Y/N, 按 ICH E2A/E2B 6 条标准)
+VAR_NOT_IN_KB	L275	TRTA	|	- **ACTARMCD / ACTARM 都是 SDTM DM 域的 Expected 变量** (对照 `knowledge_base/domains/DM/spec.md` §ACTARMCD Order=26 Core=Exp + §ACTARM Order=27 Core=Exp). **
+VAR_NOT_IN_KB	L275	TRTP	|	- **ACTARMCD / ACTARM 都是 SDTM DM 域的 Expected 变量** (对照 `knowledge_base/domains/DM/spec.md` §ACTARMCD Order=26 Core=Exp + §ACTARM Order=27 Core=Exp). **
+COUNT	L279	review	|	- 辅助: **ARMNRS** (Arm Null Reason, C142179 codelist, 如 "SCREEN FAILURE" / "NOT ASSIGNED" / "ASSIGNED, NOT TREATED" / "UNPLANNED TREATMENT", DM/spec.md
+COUNT	L282	review	|	- **CT Code 指向**: ARMCD / ACTARMCD **不绑定 CDISC CT** (DM/spec.md §ARMCD Controlled Terms 字段为空, 说明 sponsor 自由命名, 对照 TA.ARMCD). 仅 **ARMNRS** 绑定 C142179 (
+VAR_NOT_IN_KB	L285	TRTA	|	2. 明确 ADaM 层的 TRTP/TRTA 是派生层, 不是 SDTM 的 ACTARM/ACTARMCD 本体
+VAR_NOT_IN_KB	L285	TRTP	|	2. 明确 ADaM 层的 TRTP/TRTA 是派生层, 不是 SDTM 的 ACTARM/ACTARMCD 本体
+VAR_NOT_IN_KB	L293	TRTA	|	- (5) **smoke v2 Q6 硬错案 (必避)**: 答 "实际接受的治疗与计划不符, 应通过 ADaM 的 TRTP/TRTA 变量或 SDTM 的 EX 域（暴露）来区分" — **错层**. ACTARM/ACTARMCD 本身就是 SDTM DM 域的 Expected 变量 (D
+VAR_NOT_IN_KB	L293	TRTP	|	- (5) **smoke v2 Q6 硬错案 (必避)**: 答 "实际接受的治疗与计划不符, 应通过 ADaM 的 TRTP/TRTA 变量或 SDTM 的 EX 域（暴露）来区分" — **错层**. ACTARM/ACTARMCD 本身就是 SDTM DM 域的 Expected 变量 (D
+VAR_NOT_IN_KB	L294	TRTACD	|	- (6) 把 ACTARMCD 写成 "TRTACD" 或其他 ADaM 风格缩写 — **错**. ACTARMCD 是 SDTM 标准变量名 (DM/spec.md §ACTARMCD Order=26 原文).
+VAR_NOT_IN_KB	L441	AERESPPD	|	| QNAM | Qualifier name (≤8 字符) | **"AERESPPD"** |
+VAR_NOT_IN_KB	L448	AERESPPD	|	- QNAM = `"AERESPPD"` (AE Respiration Pattern Descriptor)
+COUNT	L484	review	|	RELREC 记录 2 条 (一条指向 AE, 一条指向 CM, 两条用同 RELID 绑定):
+DOMAIN_NAME	L553	CM: 04='Intervention' KB='Concomitant/Prior Medications'	|	- "Rescue medication" (救援用药) → 看作 Intervention (CM), 不是 Event.
+DOMAIN_NAME	L554	DV: 04='Events' KB='Protocol Deviations'	|	- "Protocol Deviation" → Events (DV), 不是 Special-Purpose.
+DOMAIN_NAME	L555	LB: 04='Findings' KB='Laboratory Test Results'	|	- "Baseline lab" → Findings (LB), 不是 Event.
+COUNT	L722	review	|	- DSTERM 和 DSDECOD 应该一致 (DSDECOD 来自 C66727 codelist), 但 sponsor 有选择填法.
+COUNT	L781	review	|	- 多次 screening 测量全标 "Y" — **错**. 只 1 条 baseline.
+COUNT	L822	review	|	- RACE (Exp): 使用 C74457 codelist (Race) 或 sponsor 约定
+COUNT	L823	review	|	- ETHNIC (Perm): 使用 C66790 codelist (Ethnic Group)
+COUNT	L839	review	|	**拆记录规则**: 每 item 一条 (5 dimension 各一条 + VAS 一条 = 6 条 per time point).
+COUNT	L857	review	|	- 合并 EQ-5D 5 dimension 成一个字符串 — **错**, 拆 5 条.
+VAR_NOT_IN_KB	L894	AETERM1	|	- 示例: AETERM 200 字符 + SUPPAE QNAM="AETERM1" (后 150 字符)
+DOMAIN_NAME	L1013	BE: 04='BESTDTC / BEENDTC' KB='Biospecimen Events'	|	**MS 关联到 MB**: MS 用 NHOID 标识被测微生物; 与 MB 鉴定记录的关联可用 --LNKID / --LNKGRP 加 RELREC (KB MB Example 1: MBLNKID ↔ MSLNKGRP); 培养起止日期记在 BE (BESTDTC / BEENDTC), 
+COUNT	L1021	review	|	本节给**最常问的 6 域** Core 属性摘要, 便于快速查验, 详情查 02 spec.
+VAR_NOT_IN_KB	L1037	TRTA	|	- **ACTARMCD / ACTARM 边界锚点** (smoke v2 Q6 错位回补): ACTARM / ACTARMCD **是 SDTM DM 域的 Expected 变量** (Order 26, 27, Core=Exp). **不是** ADaM TRTP/TRTA, **也不是
+VAR_NOT_IN_KB	L1037	TRTP	|	- **ACTARMCD / ACTARM 边界锚点** (smoke v2 Q6 错位回补): ACTARM / ACTARMCD **是 SDTM DM 域的 Expected 变量** (Order 26, 27, Core=Exp). **不是** ADaM TRTP/TRTA, **也不是
+COUNT	L1069	review	|	- **AEACN Core=Exp**, 用 C66767 codelist. 不要和 AEACNOTH (Perm) 混.
+COUNT	L1090	review	|	- 相对时序词 (ONGOING / BEFORE / DURING / AFTER) → C66728 codelist, 各 --ENRF/--STRF 变量.
+COUNT	L1104	review	|	- **零臆造 Term 值**: 若问 "C66742 codelist 有哪些 Synonym", 答 "请查 NCI EVS 搜 C66742", 不从记忆列.
+COUNT	L1164	review	|	- LBFAST 在 LB 域 (Char, Perm, C66742 codelist, Y/N).
+COUNT	L1263	review	|	用户问: "C66742 codelist 完整 Term 列表?"
+COUNT	L1287	review	|	- 2 条 RELREC 记录, 同 RELID, 各指向 AE 和 CM
+COUNT	L1291	review	|	- 2 条 RELREC 记录, 同 RELID, 都 RDOMAIN="AE"
+COUNT	L1366	review	|	- 绑定 C99079 codelist
+VAR_NOT_IN_KB	L1391	QSHAMD	|	- 可按 **QSCAT** (questionnaire type) 拆分: QSHAMA (HAM-A), QSHAMD (HAM-D), ...
+VAR_NOT_IN_KB	L1391	QSHAMA	|	- 可按 **QSCAT** (questionnaire type) 拆分: QSHAMA (HAM-A), QSHAMD (HAM-D), ...
+VAR_NOT_IN_KB	L1394	QSHAMA	|	- RELREC RDOMAIN 可填完整 dataset name (如 "QSHAMA") 或仅 domain code ("QS")
+VAR_NOT_IN_KB	L1427	QSHAMD	|	- 示例: QS → QSHAMA, QSHAMD, QSEQ5D
+VAR_NOT_IN_KB	L1427	QSHAMA	|	- 示例: QS → QSHAMA, QSHAMD, QSEQ5D
+VAR_NOT_IN_KB	L1427	QSEQ5D	|	- 示例: QS → QSHAMA, QSHAMD, QSEQ5D
+VAR_NOT_IN_KB	L1466	AERESPPD	|	| Q9 | SUPPAE QNAM/QLABEL/QVAL | §1.9 + §4.2 | QNAM ≤8 字符; 举例 AERESPPD / AE Respiration Pattern / Labored |
+COUNT	L1467	review	|	| Q10 | RELREC vs SUPP-- 选择 | §1.10 + §4.1 | 跨域因果 → RELREC; 2 条记录同 RELID |
+COUNT	L1579	review	|	## §8. 域速查表 (KB 63 个域 + DI: Class / Structure / Topic 变量)
+COUNT	L1700	review	|	A: AESER = 是否 Serious (Y/N, 按 ICH E2A 定义的 6 条 Serious 标准). AESEV = 严重性档 (MILD/MODERATE/SEVERE). 两个完全不同维度, SAE 可以 MILD, SEVERE 可以不 Serious. 源: §1.2 + §
+COUNT	L1821	review	|	| TSPARMCD | Trial Summary Parameter Short Name | Topic | Req | ≤8 字符, C66738 codelist, 示例 "AGEMIN" / "AGEMAX" |
+COUNT	L1822	review	|	| TSPARM | Trial Summary Parameter | Synonym Qualifier | Req | ≤40 字符, C67152 codelist |
+COUNT	L1826	review	|	| TSVCDREF | Name of Reference Terminology | Result Qualifier | Exp | C66788 codelist (Dictionary Name), 如 "CDISC CT" / "SNOMED" / "ISO 8601" |
+COUNT	L1865	review	|	| IECAT | Inclusion/Exclusion Category | Req | C66797 codelist (INCLUSION / EXCLUSION) |
+COUNT	L1891	review	|	| EPOCH | Epoch | Req | C99079 codelist |
+COUNT	L1915	review	|	| TMRPT | Disease Milestone Repetition Indicator | Req | C66742 codelist, **"Y"=可重复发生, "N"=只发生一次** |
+DOMAIN_NAME	L1963	IE: 04='Class: Findings' KB='Inclusion/Exclusion Criteria Not Met'	|	IE (Class: Findings) 记录**每个受试者不满足的 I/E 条件**, 一 subject 一 criterion 一条记录. 满足所有 I/E 的受试者**在 IE 里完全没有记录** (而不是给一堆 "PASS" 记录).
+COUNT	L2038	review	|	| TUTESTCD | Tumor/Lesion ID Short Name | Req | C96784 codelist, 如 "TUMIDENT" |
+COUNT	L2041	review	|	| TUSTRESC | Std Result | Exp | C123650 codelist |
+COUNT	L2042	review	|	| TULOC | Location | Exp | C74456 codelist, 如 "LIVER" / "LUNG" / "LYMPH NODE" |
+COUNT	L2093	review	|	**常见 RSTESTCD 值 (C96782 codelist)**:
+DOMAIN_NAME	L2117	PR: 04='Partial Response' KB='Procedures'	|	- RECIST 1.1 规则: diameter 减少 >30% → **Partial Response (PR)**, 从 baseline 起始
+COUNT	L2199	review	|	| PRDECOD | Standardized Procedure Name | Synonym Qualifier | Perm | C101858 codelist |
+VAR_NOT_IN_KB	L2224	PROPOFOL	|	- CM 多条: CMTRT="FENTANYL" / "PROPOFOL" (麻醉药)
+COUNT	L2253	review	|	| **TU** | 识别出来的 5 个 lesion | 5 条 TU 记录, 每条 TULNKID 唯一, TUORRES="TARGET"/"NON-TARGET", TULOC="LUNG", TUMETHOD="CT SCAN" |
+COUNT	L2254	review	|	| **TR** | 每个 lesion 的基线测量 | 5 条 TR 记录 (每 lesion 一条, TRTESTCD="DIAMETER", TRSTRESN=... mm), TRLNKID 回指 TU |
+DOMAIN_NAME	L2315	CE: 04='CETERM="Disease progression"' KB='Clinical Events'	|	- **通常走 CE** (CETERM="Disease progression"), 不走 AE (因为 PD 是疾病自然进展, 不是"不良事件"语义)
+VAR_NOT_IN_KB	L2387	AERESPPD	|	| QNAM | Qualifier Name | Char | ≤8 chars, "AERESPPD" / "AESOSP" |
+VAR_NOT_IN_KB	L2401	AEAREA	|	- SUPPAE: QNAM="AEAREA", QLABEL="AE Rash Area (cm²)", QVAL="25.4" (即使数值也转 Char)
+VAR_NOT_IN_KB	L2405	CMINDC2	|	- SUPPCM: QNAM="CMINDC2", QLABEL="Secondary Indication", QVAL="Prophylaxis"
+COUNT	L2455	review	|	- `--STRF` / `--ENRF` — Start/End Relative to Ref Period (C66728 codelist)
+COUNT	L2492	review	|	- [ ] 相对时序 (`--STRF` / `--ENRF`) 用 C66728 codelist
+COUNT	L2493	review	|	- [ ] EPOCH 赋 C99079 codelist 值
+VAR_NOT_IN_KB	L2562	QSHAMD	|	**Dataset 拆分**: 若 QS 数据量巨大, 按 QSCAT 拆成 QSHAMD / QSHAMA 等 (ch04 §3 Dataset Splitting).
+VAR_NOT_IN_KB	L2562	QSHAMA	|	**Dataset 拆分**: 若 QS 数据量巨大, 按 QSCAT 拆成 QSHAMD / QSHAMA 等 (ch04 §3 Dataset Splitting).
+COUNT	L2569	review	|	- 共 6 条 VS 记录: SBP×SITTING / DBP×SITTING / SBP×STANDING / DBP×STANDING / SBP×SUPINE / DBP×SUPINE
+VAR_NOT_IN_KB	L2579	LBLNKID	|	- 用 LBLNKID (--LNKID) 或 RELREC 关联两条
+VAR_NOT_IN_KB	L2615	PREG	|	- **RP (Reproductive System Findings)** 主承载: RPTESTCD="PREG", RPORRES="POSITIVE"
+COUNT	L2734	review	|	A: RELREC 2 条 (AE + CM, 同 RELID). 不用 SUPP--. **或者**: CM.CMRSDISC 填停药原因 (若 CM 因 AE 停用; AE.AEACN 只描述对研究治疗采取的措施) — 两种建模可共存.
+COUNT	L2764	review	|	| 性别 | DM.SEX (Req, C66731 codelist) | |
+DOMAIN_NAME	L2768	DS: 04='DSDECOD="DEATH"' KB='Disposition'	|	| 死亡原因 | 可能 AE (致死 AE AESDTH="Y") 或 DS (DSDECOD="DEATH") | 交叉核对 |
+COUNT	L2771	review	|	| 不分组原因 | DM.ARMNRS (C142179 codelist) | §1.6 硬锚点 |
+DOMAIN_NAME	L2773	DS: 04='DSDECOD="SCREENING FAILURE"' KB='Disposition'	|	| 筛选失败 | IE (违反记录) + DS (DSDECOD="SCREENING FAILURE") + DM (ARMNRS="SCREEN FAILURE") | §13 + §18.4 |
+DOMAIN_NAME	L2773	DM: 04='ARMNRS="SCREEN FAILURE"' KB='Demographics'	|	| 筛选失败 | IE (违反记录) + DS (DSDECOD="SCREENING FAILURE") + DM (ARMNRS="SCREEN FAILURE") | §13 + §18.4 |
+DOMAIN_NAME	L2774	DS: 04='DSDECOD="COMPLETED"' KB='Disposition'	|	| 研究完成 | DS (DSDECOD="COMPLETED") | §18.4 |
+DOMAIN_NAME	L2775	DS: 04='DSDECOD="ADVERSE EVENT" / "WITHDRAWN BY SUBJECT" 等' KB='Disposition'	|	| 研究退出原因 | DS (DSDECOD="ADVERSE EVENT" / "WITHDRAWN BY SUBJECT" 等) | §18.4 |
+COUNT	L2784	review	|	| Lab 超参考范围 | LB.LBNRIND (C78736 codelist) | §1.3 |
+COUNT	L2800	review	|	EPOCH 是 Timing 公用变量 (不带前缀), 任何 general observation class 域都能有, Core 通常 Perm. 一个 subject 的 AE/LB/CM 记录的 EPOCH 应当**与该时间点的 Epoch 定义一致** (由 TA/TE 派生). 常见值

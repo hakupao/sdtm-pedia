@@ -27,3 +27,13 @@
   - `3d4d949d` 抽检、实测清单、RETRO、索引
   - 随后一次小提交: 修正 TEST_PLAN Q4、体积单位、Rule B 追记, 并新增 REPORT.md
 - 需主人决定: 见 `RETROSPECTIVE.md` §4。
+
+## 2026-12-18 — 第二轮: 协调方 5 条裁定 (bot 受托代裁)
+
+- 来源: 派单 task_d8bc415761d9。仍只做本地提交。裁定写进 PLAN §6、REPORT §6。
+- Gemini 04 全文修订: 6 轮共 206 处替换, 另把 §8 按 KB 重新生成。独立复核第 1-4 轮 FAIL (按规则 B 归档), 第 5 轮 PASS,
+  第 6 轮收尾 5 处全部 CORRECT。见 `evidence/step_10_summary.md`。
+- ChatGPT validator V5: 超出 2026-04 估算记 WARN, 超过平台上限 (单文件 2M tokens) 才 FAIL; 包内容不变。
+- 三份指令的 Method A–D 对照改为复述 PC §6.3.5.9.3 示例标题, 不再引用已删的表。
+- Playwright chromium 1217 + headless shell + ffmpeg 1011 装入共享缓存 (官方安装器解压卡死, 改用 ditto 手动解压), 标准配置 e2e 通过。
+- 在已提交的干净工作区重建四个 ZIP 和 BUILD_MANIFEST; build / vitest / e2e 重跑, 结果见 `evidence/step_13_tests.md`。

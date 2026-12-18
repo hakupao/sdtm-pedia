@@ -8,6 +8,8 @@
 3. Claude merge_specs: Notes 精简阈值 66,000 → 70,000 tokens (见下方注释).
 4. Claude catalog_examples / extract_examples_data: 无 "## Example" 时认 "###/#### Example" (见下方注释).
 5. Claude compress_var_index: CT 小节标题条数改为按实际行数 (原写死 135).
+6. ChatGPT validate_chatgpt_stage V5: FAIL 线改为平台实际上限 (单文件 2M tokens); 超 2026-04 内部估算只记 WARN, 不影响 rc
+   (2026-12-18 bot 受托代裁, 见 PLAN §6).
 用法: python3 patch_scripts.py <sandbox-dir>
 """
 import sys
@@ -81,6 +83,22 @@ PATCHES = {
         ('if raw == "所有域":', 'if raw in ("所有域", "All domains"):'),
         ('excl = re.match(r"除\\s*(.+?)\\s*外所有域", raw)',
          'excl = re.match(r"除\\s*(.+?)\\s*外所有域", raw) or re.match(r"All domains except\\s+(.+)$", raw)'),
+    ],
+    # 6. V5 的 token_cap 是 2026-04 按旧 KB 估算的每文件预算 (+15% buffer), 不是平台限制. 新 KB 合法变长后
+    #    01/03/05 超出估算. 改为: 超 ChatGPT Projects 单文件上限 2,000,000 tokens 才 FAIL; 只超估算记 WARN (rc 不变).
+    "chatgpt_gpt/dev/scripts/validate_chatgpt_stage.py": [
+        ('''    n = len(encoder.encode(text))
+    if n > cap:
+        return "FAIL", f"{n:,} > cap {cap:,}"
+    return "PASS", f"{n:,} ≤ {cap:,}"''',
+         '''    n = len(encoder.encode(text))
+    platform_cap = 2_000_000  # ChatGPT Projects: 单个文本文件 2M tokens
+    if n > platform_cap:
+        return "FAIL", f"{n:,} > platform cap {platform_cap:,}"
+    if n > cap:
+        return "WARN", f"{n:,} > 2026-04 estimate {cap:,} (≤ platform cap {platform_cap:,})"
+    return "PASS", f"{n:,} ≤ {cap:,}"'''),
+        ('            v[0] in ("PASS", "N/A")\n', '            v[0] in ("PASS", "N/A", "WARN")\n'),
     ],
     "notebooklm/dev/scripts/merge_sources.py": [
         ('extract_section(text, r"^## 一、通用变量")',

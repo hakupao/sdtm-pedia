@@ -1,6 +1,6 @@
 # 14 四平台包按当前 KB 重生 (v1.6 候选) — PLAN
 
-> 状态: **已完成 (待协调方实测)** (2026-12-18)
+> 状态: **第二轮已完成** (2026-12-18): 协调方 5 条裁定全部执行 (见 §6); 待协调方平台实测与主人发布决定
 > Tier: 2 (约 9 step, 1 天内)
 > 分支: `hakupao/regen-platform-bundles-kb` (只本地提交; 不 push / 不打 tag / 不建 Release / 不部署; 不改 `knowledge_base/` 与 kb-* 标签)
 > 依据: 协调方派单 2026-12-18; 13 阶段后续项「按当前 KB 重生四平台包」(`.work/13_platforms_refresh/RETROSPECTIVE.md`)
@@ -57,3 +57,30 @@ ChatGPT Projects: Go/Plus 25 文件, 单文本文件 2M tokens · Gemini skill: 
 ## 5. 需主人决定
 
 见 `RETROSPECTIVE.md` 末节与最终报告 (站点切 v1.6 的合入时机、v1.6 是否发布等)。
+
+## 6. 第二轮: 协调方裁定 (bot 受托代裁, 2026-12-18)
+
+> 下列裁定由协调方依主人授权作出, 记为「bot 受托代裁」, 不是主人逐条裁定。来源: 派单 task_d8bc415761d9。
+> 边界不变: 只做本地提交; 不 push / 不打 tag / 不建 Release / 不部署。
+
+| # | 裁定 | 执行 | 证据 |
+|---|---|---|---|
+| 1 | Gemini 04 做全文专项修订: 修掉 REPORT §5 第 2 条列出的全部 v1.5 遗留错误, 并把全文对 KB 再过一遍, 找同类错误 (Core、变量是否存在、域名全称、计数)。修完由独立 verifier (不同 subagent_type) 逐处复核, 失败按规则 B 归档 | S10 | `evidence/step_10_*` |
+| 2 | ChatGPT validator V5 不改包内容; FAIL 线改为平台上限 (单文件 2M tokens), 超出 2026-04 估算只记 WARN | S11 | `work/patch_scripts.py` 补丁 6, `evidence/step_11_v5.md` |
+| 3 | 接受 KB 删除 PP「Method label mapping」表; 指令中的映射改为指向 PC §6.3.5.9.3 示例的说法, 不再引用已删的表 | S12 | 三份指令 + 已知局限三语 |
+| 4 | 安装 chromium 1217 (含 headless shell) 到共享缓存 `/Volumes/DevSSD/caches/ms-playwright`, 删除借用系统 Chrome 的临时配置, 用标准配置重跑 e2e | S13 | `evidence/step_13_tests.md` |
+| 5 | 修完后在已提交的干净工作区上重建 v1.6 四个 ZIP 与 BUILD_MANIFEST; 重跑 build / vitest / e2e; 同步 CHANGELOG 三语与 TEST_PLAN | S13 | 同上 |
+
+**S10 方法 (Gemini 04)**:
+- 机械扫描:
+  - `work/scan_gemini04.py`: 变量存在、域名全称、Class、Core (表格按表推断所属域)、计数行。
+  - `work/check_g04_pointers.py`: 来源指针 (文件、小节、chNN 与 §N 对应)。
+  - `work/check_gemini04.py`: §1.26 Core 表。
+- 命中逐条人工判定, 误报理由写进审计。
+- 修订: `work/fix_gemini04.py`。每处先断言原文再替换, 并生成修订清单; §8 域速查表按 KB `spec.md` 整节重新生成。
+
+**S10 结果**: 6 轮修订, 206 处替换 + §8 重生; 第 1-4 轮复核 FAIL (按规则 B 归档 `failures/step_10_attempt_{1..4}.md`),
+第 5 轮 PASS, 第 6 轮收尾 5 处全部 CORRECT。汇总 `evidence/step_10_summary.md`; 清单 `evidence/step_10_g04_edits.md`。
+
+**S11-S13 结果**: V5 改 WARN (9/9 rc=0, `evidence/step_11_v5.md`); 指令映射改指 PC §6.3.5.9.3;
+Playwright 1217 装入共享缓存、标准配置 e2e 通过; 在已提交的干净工作区重建 ZIP 与 BUILD_MANIFEST (`evidence/step_13_tests.md`)。
