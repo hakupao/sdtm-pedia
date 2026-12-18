@@ -33,6 +33,7 @@ python3 $W/scan_claude_headings.py releases/v1.6/self_deploy/claude/uploads
 - 四平台全部 74 个产物与 `releases/v1.6` 逐文件比对 (忽略生成时间行): 只有 Claude 09 不同。
   02_chapters 与 Gemini 01-03 只有生成时间行不同, 已恢复原件。
 - 09 diff: 只有新增行 (14 个 `##### Method …` + 14 个空行), 无删除、无改动。10 号文件不变 (去首行后相同)。
+- 注意: 带补丁 7 后, 用 v1.4 KB 重跑的 Claude 09 不再「只有首行不同」(PLAN §1 / `step_00_baseline.md` 的基线说法), 还会多出这 14 个小标题。基线复现结论只对补丁 7 之前的脚本成立。
 - `grep -c 'Method [ABCD]' 09` = 14 = KB 中 `#### Method` 小标题数 (Example 1-3 各 A–D, Example 4 只有 A、D)。
   KB 的 `grep -c` 是 15, 多出的一行是 L434 正文「Method D uses only PCSEQ and PPSEQ values.」, 属按设计丢弃的叙述。
   ChatGPT 06、Gemini 03 是原样合并, 所以也是 15。
@@ -61,7 +62,8 @@ h4 只有 PC 这 14 个, 已全部修好。分组标题与 TE 两处属于同一
 | Claude 19 个上传文件 | 4,954,334 B / 1,339,610 tokens | 4,955,104 B / 1,339,834 tokens | 同上 |
 | 加 `system_prompt.md` | 4,964,777 B / 1,342,674 tokens | 4,965,547 B (4.74 MiB) / 1,342,898 tokens | 同上 |
 
-文档里的约数 (4.72 MiB 指 19 个上传文件、约 134 万 tokens、1.34M、站点 4.7) 都不变。
+19 个上传文件由 4.72 MiB (4.95 MB) 变为 4.73 MiB (4.96 MB)。`grep -rnE '4\.72|4\.95' releases/v1.6 web/src` 无命中, 发布文档和站点只写约 134 万 tokens、1.34M、4.7, 都不变;
+.work 中的 REPORT / TEST_PLAN / RETROSPECTIVE 已改为 4.73 MiB。`grep -rn '09_examples' releases/v1.6 | grep -E '13[89]'` 无命中 (没有按文件写的 138K 一类数字)。
 
 ## 6. ZIP 与 BUILD_MANIFEST (干净提交 `a7b7ddeb` 上)
 

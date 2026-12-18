@@ -8,7 +8,7 @@
 | 平台 | 指令 (粘贴) | 上传文件 | 数量 / 大小 |
 |---|---|---|---|
 | ChatGPT Projects | `$R/chatgpt/system_prompt.md` → Project instructions | `$R/chatgpt/uploads/01…09_*.md` | 9 个 / 9.51 MiB |
-| Claude Projects | `$R/claude/system_prompt.md` → Project instructions | `$R/claude/uploads/00…13c_*.md` | 19 个 / 4.72 MiB (约 134 万 tokens) |
+| Claude Projects | `$R/claude/system_prompt.md` → Project instructions | `$R/claude/uploads/00…13c_*.md` | 19 个 / 4.73 MiB (约 134 万 tokens; 第三轮前 4.72 MiB) |
 | Gemini Skills | 无单独指令 (SKILL.md 即入口) | 把 `$R/gemini/sdtm-pedia/` 整个目录打成 zip 上传 (SKILL.md + 01–04) | 5 个 / 2.44 MiB |
 | NotebookLM | `$R/notebooklm/instructions.md` → 笔记本自定义指令 | `$R/notebooklm/uploads/01…42_*.md` (不传 `MANIFEST.md`) | 42 个来源 / 9.56 MiB (含 MANIFEST) |
 

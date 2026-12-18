@@ -33,7 +33,7 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 
 | 平台 | 上传目录 | 文件数 | 大小 | ZIP | ZIP 字节 | ZIP sha256 |
 |---|---|---|---|---|---|---|
-| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.72 MiB (4,955,104 B), 1,339,834 tokens; 加指令 1,342,898 | `claude_bundle_v1.6.zip` | 831,024 | `1c8b267f7125007d65005023a5bbae72aba73141018f85770aa17d3ff6039e89` |
+| Claude Projects | `claude/uploads/` + `claude/system_prompt.md` | 19 | 4.73 MiB (4,955,104 B; 修复前 4.72 MiB), 1,339,834 tokens; 加指令 1,342,898 | `claude_bundle_v1.6.zip` | 831,024 | `1c8b267f7125007d65005023a5bbae72aba73141018f85770aa17d3ff6039e89` |
 | ChatGPT Projects | `chatgpt/uploads/` + `chatgpt/system_prompt.md` | 9 | 9.51 MiB; 单文件最大约 105 万 tokens | `chatgpt_bundle_v1.6.zip` | 1,590,926 | `fcf7322132e3d18f49434fca9ad666c4d7d97898d8c082fe79be7b06748ccf3f` |
 | Gemini Skills | `gemini/sdtm-pedia/` (SKILL.md + 01–04) | 5 | 2,563,167 B (2.44 MiB), 约 72.8 万 tokens | `gemini_bundle_v1.6.zip` | 578,724 | `cb05f9d4f6b38ef84f1262af90c77b202443a6e0b1251baecf0df1a6e5789c11` |
 | Gemini Notebook | `notebooklm/uploads/` (01–42, 加 MANIFEST.md) + `notebooklm/instructions.md` | 42 来源 | 9.56 MiB; 单来源最大 30.2 万词 | `notebooklm_bundle_v1.6.zip` | 1,679,869 | `aacbf2a3a82e17ff9734f24c03eb92e7609ddb7473f79a9f2952c092d6e2546c` |
@@ -61,8 +61,8 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 
 1. v1.6 是否发布, 何时打 tag 和建 Release。网站提交 `77e4db99` 应与 v1.6 发布同时合入, 并在那时把下载链接切到 v1.6。ZIP 与 BUILD_MANIFEST 已在干净提交上重建 (§2), 发布时如无新改动可直接用。
 2. ~~Claude Context 实测是否超限~~ 已实测: 占用 80%, 装得下 (§8)。
-4. (第三轮新增, 可选) Claude 09/10 还有 h2/h3 级非示例标题被丢: RS、RELREC 的分组标题 (包内出现两组同号的 Example 1)、TE 两个带表的 Issues 小标题。不在本次派单范围, 没有改; 要修需再加补丁、重建 Claude 包并重新抽检 (`evidence/step_14_claude09.md` §4)。另: Claude 指令 L28 写「Examples 1-4 with Methods A-D」, 而 Example 4 只有 A、D (既有笼统写法, 复核方指出)。
 3. (遗留, 可选) NotebookLM 上传文件 42 (`42_req_variable_coverage_audit.md`, 2026-04 审计) 仍写「176 个 Req 变量 / ∅ gap」; KB 共 186 个 Req 变量名, 另 10 个只在 TA/TE/TV/SV/SM/OI/RELREC 中为 Req。指令已写明这一点并以 spec 为准, 上传文件本身未改。是否在 KNOWN_LIMITATIONS 三语补一句, 由主人决定 (改了要重建 ZIP)。
+4. (第三轮新增, 可选) Claude 09/10 还有 h2/h3 级非示例标题被丢: RS、RELREC 的分组标题 (包内出现两组同号的 Example 1)、TE 两个带表的 Issues 小标题。不在本次派单范围, 没有改; 要修需再加补丁、重建 Claude 包并重新抽检 (`evidence/step_14_claude09.md` §4)。另: Claude 指令 L28 写「Examples 1-4 with Methods A-D」, 而 Example 4 只有 A、D (既有笼统写法, 复核方指出)。
 
 (第一轮的另外 4 项已由协调方裁定, 见 §6。)
 
@@ -158,7 +158,7 @@ ZIP 在 `/Users/bojiangzhang/orca/workspaces/sdtm-pedia/pilchard/web/dist-bundle
 - **原因**: 抽取脚本 `extract_examples_data.py` 只认 `###` 小标题; `#### Method …` 落入「其余丢弃」分支。即使放宽正则也不够: 小标题和 relrec 表之间隔着 `- Rows …` 列表, 原槽位遇到正文就清空。v1.4、v1.5 同样没有这些小标题。
 - **修法**: `work/patch_scripts.py` 补丁 7 (只改沙箱副本): 非 Example 的 h4 单独存槽位, 正文不清空, 在下一个文件名或表格前输出为 `#####`。
 - **结果**: 09 只增加 14 个小标题 (Example 1-3 各 A–D, Example 4 为 A、D) 和空行, 无删除; 其他 73 个产物与已提交文件一致 (生成时间行除外); 全量核对 (`integrity.py`) 与修复前完全相同。KB 的 `grep -c` 是 15, 多出的一行是正文「Method D uses only PCSEQ and PPSEQ values.」, 按设计丢弃。
-- **体积**: 09 为 358,103 B / 138,514 tokens (+770 B / +224 tokens); Claude 19 个上传文件 4,955,104 B (4.72 MiB) / 1,339,834 tokens, 加指令 1,342,898 tokens。文档中的约数都不变。
+- **体积**: 09 为 358,103 B / 138,514 tokens (+770 B / +224 tokens); Claude 19 个上传文件 4,955,104 B (4.73 MiB, 修复前 4.72 MiB) / 1,339,834 tokens, 加指令 1,342,898 tokens。`releases/v1.6` 与 `web/src` 中没有写到 4.72 MiB / 4.95 MB 这一精度 (只有约 134 万 tokens、1.34M、站点 4.7), 所以发布文档不用改; 只改了 `.work` 中的数字。
 - **09/10 其他丢失的小标题**: 再没有 h4 丢失。h2/h3 中有分组标题 (PC、RS、RELREC) 和 TE 两个带表的小标题被丢, 列为 §5 第 4 条; 其余是纯叙述节, 按设计丢弃。明细见 `evidence/step_14_claude09.md` §4 和 `evidence/step_14_headings_{before,after}.tsv`。
 - **规则 A 抽检**: 见 §8.3。
 

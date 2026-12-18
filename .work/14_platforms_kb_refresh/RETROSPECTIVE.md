@@ -9,7 +9,7 @@
 
 | 平台 | 上传文件 | 大小 | 与 v1.5 相比改动 | 上限 |
 |---|---|---|---|---|
-| Claude Projects | 19 | 4.95 MB (4.72 MiB), 约 134 万 tokens (+3.4%) | 8/19 | Context 能否装下需网页实测; 备选方案: 删 13a/13c |
+| Claude Projects | 19 | 4.95 MB (4.72 MiB), 约 134 万 tokens (+3.4%); 第三轮后 4.96 MB (4.73 MiB) | 8/19 | Context 能否装下需网页实测; 备选方案: 删 13a/13c |
 | ChatGPT Projects | 9 | 9.97 MB (9.51 MiB), 单文件最大约 105 万 tokens | 6/9 | ≤25 文件, 单文件 ≤2M tokens: 通过 |
 | Gemini Skills | 5 (SKILL.md + 01–04) | 2.55 MB (2.44 MiB), 约 73 万 tokens | 5/5 (SKILL.md 加 01–04) | ≤100 文件: 通过 |
 | Gemini Notebook | 42 + MANIFEST | 10.03 MB (9.56 MiB), 单来源最大 30.2 万词 | 33/42 | ≤50 来源, ≤50 万词/来源: 通过 |
