@@ -5,7 +5,7 @@
  "plan_version": "v1.4.4",
  "status": "完成 (2026-11-28 本地): T4.1 总闸 PASS (attempt 3 + 两次 delta); T4.2 已按主人口径关闭; T4.3 收尾 + 标签 kb-2026.11.28; KB 树 63f85777…",
  "current_step": "完成",
- "next_step": "无 (项目关闭). 下游 sdtm-rag 的 \"KB 更新\" 由协调方另派; 待主人 (不挡): M-11 追认, D1 的折行边界; 后续项见 RETROSPECTIVE.md 文末",
+ "next_step": "无 (项目关闭). 下游 sdtm-rag 已钉 kb-2026.11.28 (2026-12-22 核对); M-11 主人已追认 (2026-12-22, 经协调方待办项转达); 待主人 (不挡): D1 的折行边界; 后续项见 RETROSPECTIVE.md 文末",
  "baseline": {
   "tier_b_p4b_orig": {
    "SIBLING_DROPPED": 56,
@@ -243,7 +243,7 @@
   "G-TB5": "MET (attempt 2); audit_matrix 已补 T3 / T4 行",
   "G-TB6": "未溯源 0, NOTE_EXEMPT 5 (M-6); C 层抽样 (U-4)",
   "G-TB7": "live docs 42 (2026-11-27 接手主控收尾复跑: python3 tools/check_links.py 2>&1 | grep \"live docs\")",
-  "G-TB8": "每批三个不同 subagent_type: T2 / T2S 各批字面满足; R2L 三类角色 (executor / code-reviewer / verifier); R3L 与 R4L 两批只有执行者 + 结构审查者, 语义由前序独立审查者与总闸 delta 审查者核验 (R3L = M-10, 主人已追认; R4L = M-11, 待主人追认, 总闸 delta 审查者判不挡闸); 本会话 trace 行用真实时间",
+  "G-TB8": "每批三个不同 subagent_type: T2 / T2S 各批字面满足; R2L 三类角色 (executor / code-reviewer / verifier); R3L 与 R4L 两批只有执行者 + 结构审查者, 语义由前序独立审查者与总闸 delta 审查者核验 (R3L = M-10, 主人已追认; R4L = M-11, 主人 2026-12-22 已追认 (经协调方待办项转达), 总闸 delta 审查者判不挡闸); 本会话 trace 行用真实时间",
   "G-TB9": "R4L 后基线第三次重建, 现 KB + 现台账重证 ALL MATCH (t4_t0_refresh.md §8; M-8 已追认); t3_mutation M0/2/7 绿 M1/3-6 红 (work/t4/t4_mutation_r4l.log)"
  },
  "open_decisions": [

@@ -59,3 +59,10 @@
 - 终值: KB 相对 `kb-2026.11.25` 改 193 文件; U-1 B 9860/9933 = 99.2651%; strict 9494/9933 = 95.5804%; mapped 9494/9556 = 99.3512%; 内容 8660/9556 = 90.6237%; 范围内 174 节残留 0; live docs 42。
 - 推送前检查 (`scripts/t4/t4_prepush_check.sh`; 口径与输出 `evidence/checkpoints/t4_prepush_check.md`) → `git push origin main` → 标签 `kb-2026.11.28`。推送结果与网站核对记在 `evidence/checkpoints/t4_release.md`。
 - 下游: sdtm-rag 的 "KB 更新" 由协调方另派, 变更要点 `evidence/checkpoints/t4_downstream_notes.md`。
+
+## 2026-12-22 M-11 主人已追认 (项目关闭后的补记)
+- 主人 2026-12-22 在协调方的待办项上对「Tier B 的 M-11（一条原子改回「逐字有」时的几项落地做法）追认吗？」答「追认」(经协调方任务消息转达, 不是在主控聊天里直接发的)。
+- 登记: `evidence/checkpoints/t4_owner_confirmation.md` 文末 "第四个会话" 一节 (问题、回答、给主人看的说明三样逐字, 附范围与局限); `t4_user_decisions.md` §000b 表头句与 M-11 行;
+  `RETROSPECTIVE.md` 三处、`HANDOFF.md` 终态一节、`_progress.json` 的 `next_step` 与 `G-TB8`、`trace.jsonl` 加一行。
+- 没动: 台账、KB、当时属实的留档 (`t4_release.md`、`t4_gate_review.md`、`evidence/t4_gate_raw/attempt3_delta2_report.md`、trace 旧行、本文件旧条目里的「M-11 待追认」)。
+- 仍待主人 (不挡): D1 的折行边界。

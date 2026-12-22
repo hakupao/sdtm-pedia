@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-22 (看板对账: 12 对外内容审查已合入 main 并上线; 07 / 10 / 11 / 13 行里已做完的待办改准)
+> 最后更新: 2026-12-22 (看板对账: 12 对外内容审查已合入 main 并上线; 07 / 10 / 11 / 13 行里已做完的待办改准; 主人 2026-12-22 答复落实: M-11 已追认, Claude Skills 压缩与 GPT→plugin 搁置; Phase 6.5 行改为已完成)
 
 ---
 
@@ -15,14 +15,14 @@
 | **Phase 3-4** PDF 提取 | ✅ 完成 | 293 md / 63 域 | — |
 | **Phase 5** 全量验证 | ✅ 完成 | Step 0-4 全过 | — |
 | **Phase 6** 检索优化 | ✅ 完成 (P0-P2) | — | P3 → 已合并到 Phase 7 |
-| **Phase 6.5** AI 平台部署 | ⏸→🟢 2026-12-10 解冻 | 2026-06-15 冻结 (终态 v1.4); 2026-12-10 主人决定解冻: ChatGPT GPT 退役 / Gemini Gems 由 skills 取代 / NotebookLM 更名, 原教程失效 → 见 13 旁枝 | 历史只读 `archive/ai_platforms/` + `releases/v1.{0-4}/` |
+| **Phase 6.5** AI 平台部署 | ✅ 完成 (解冻后 v1.5 / v1.6 均已上线) | 2026-06-15 冻结 (终态 v1.4); 2026-12-10 主人决定解冻: ChatGPT GPT 退役 / Gemini Gems 由 skills 取代 / NotebookLM 更名, 原教程失效 → 见 13 旁枝 (v1.5, 2026-12-10 上线) 与 14 旁枝 (v1.6, 2026-12-18 上线) | 历史只读 `archive/ai_platforms/` + `releases/v1.{0-4}/` |
 | **Phase 7** RAG + KG | ↗ 已拆仓 | 独立公开仓 `hakupao/sdtm-rag` | — |
 | **06 旁枝** Deep Verification | ✅ 完成 | P1-P7 全 PASS ★★ (coverage 99.02%, Issues 5-16 repaired, P7 content error 3.3%, RETROSPECTIVE.md 归档) | `archive/deep_verification/RETROSPECTIVE.md` |
 | **07 旁枝** Website | ✅ 已上线 (2026-12-10) | Phase 6-11 closed; 2026-12-10 落地页按方案 A 改版两轮 (作品展示 + 63 域 + 评测 + 作者; 四平台降为 `/platforms/`), 已合入 main, Cloudflare Pages 上线, 主域 sdtm.bojiangz.com | 12 对外内容审查的修改已合入 main 并上线 (2026-12-22 核对); 记录 `.work/meta/worklog/phase07_website.md` |
-| **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 已钉 `kb-2026.11.28` (2026-12-22 核对: 其 `vendor/sdtm-pedia` 指向 `b2bd8376` = 该 tag); 待主人 (不挡): M-11 追认; 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
+| **10 旁枝** Tier B 内容补修 | ✅ 完成 (2026-11-28, 标签 `kb-2026.11.28`) | T0-T4 全过: 范围内 174 节残留 0; 过闸口径 99.27% (strict 95.58%, 内容指标 90.62%); KB 改 193 文件; 改台账三批 83 条; 总闸 PASS (attempt 3 + 两次 delta) | 下游 sdtm-rag 已钉 `kb-2026.11.28` (2026-12-22 核对: 其 `vendor/sdtm-pedia` 指向 `b2bd8376` = 该 tag); M-11 主人已追认 (2026-12-22, 经协调方待办项转达); 已知局限与后续项见 `.work/10_tier_b_repair/RETROSPECTIVE.md` |
 | **11 旁枝** README 作品展示改版 | ✅ 已上线 (2026-12-10) | README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 已合入 main | GitHub 设置 (topics / 社交预览) 已设 (2026-12-22 核对: 15 个 topics 与建议清单一致, 已用自定义社交预览图); 记录 `.work/11_readme_redesign/README.md` |
 | **12 旁枝** 对外内容审查 | ✅ 已合入并上线 (2026-12-22 核对) | 2026-12-10 审查清单中属于本仓的条目已改; 提交 `038d3519` `a986b443` `e4f84337` `d309d1a4` 均在 main 历史中并已推送; 线上 sdtm.bojiangz.com 已带上这些改动 (guide 页存档横幅的文案其后被 13 / 14 改写) | 清单「需要主人决定」的 6 条均已于 2026-12-10 处理, 记录在协调方的待办项; 清单不入库, 存于协调方的待办项附件; 记录 `.work/meta/worklog/phase07_website.md` |
-| **13 旁枝** 多平台部署刷新 (v1.5) | ✅ 已上线 (2026-12-10) | 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 已合入 main; GitHub Release v1.5 (标签指 `7a148406`, 4 个 ZIP); 站点平台页 4 个下载链接已上线; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布 | 主人可选: OWNER_CHECKLIST C5 / D5 / E2-E4、F3 是否另打 tag; 后续: 按当前 KB 重生四平台包已由 14 旁枝完成 (v1.6, 2026-12-18); Claude Skills 待 KB 合并到 ≤200 文件; GPT→plugin 另开任务; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` |
+| **13 旁枝** 多平台部署刷新 (v1.5) | ✅ 已上线 (2026-12-10) | 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 已合入 main; GitHub Release v1.5 (标签指 `7a148406`, 4 个 ZIP); 站点平台页 4 个下载链接已上线; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布 | 主人可选: OWNER_CHECKLIST C5 / D5 (需第二个账号); E2-E4 的操作路径已由 14 的 v1.6 实测走通 (免费档条件未测); F3: tag `v1.5` 已有, 未另打 `v1.5-company-release`; 后续: 按当前 KB 重生四平台包已由 14 旁枝完成 (v1.6, 2026-12-18); 搁置 (主人 2026-12-22 决定先不做): Claude Skills 压到 ≤200 文件、GPT→plugin 迁移; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` |
 | **14 旁枝** 四平台包按当前 KB 重生 (v1.6) | ✅ 已上线 (2026-12-18) | `releases/v1.6/` 由 kb-2026.11.28 重生; Gemini 04 全文修订 + 指令对齐; 四平台实测 16/16; 已合入 main; GitHub Release v1.6 (标签指 `cd48c78e`, 4 个 ZIP, 未设 Latest); 站点平台页 4 个 v1.6 下载链接已上线, sha256 核对一致 | 可选: Claude 09/10 h2/h3 分组标题; Claude 09 修复上平台复测; 复盘 `.work/14_platforms_kb_refresh/RETROSPECTIVE.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 

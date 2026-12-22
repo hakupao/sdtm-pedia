@@ -121,3 +121,21 @@
   - 13 行: 「后续: 按当前 KB 重生四平台包」→ 已由 14 旁枝完成 (v1.6, 2026-12-18)
 - 未改 (未核实或仍属待办): 10 行 M-11 追认; 13 行 OWNER_CHECKLIST C5 / D5 / E2-E4 / F3、Claude Skills ≤200 文件、GPT→plugin; 14 行两条可选项.
 - `python3 tools/check_links.py 2>&1 | grep 'live docs'` → live docs 42 (= 基线).
+
+## 2026-12-22 — 看板对账续: 主人答复落实, 索引类文件改准
+
+- 主人 2026-12-22 在协调方待办项上的答复 (经协调方任务消息转达) 分别记在: M-11 追认 → `phase10_tier_b_repair.md`; 两项后续搁置 → `phase13_platforms_refresh.md`;
+  `CLAUDE.md`「Auto Mode 上下文」一节 (问题 → 回答, 逐字:「知识库仓库 CLAUDE.md 里那 7 行未提交的改动怎么处理？」→「是我写的，把过时的几行改准后提交」) → 提交 `c3c25055`。
+- `CLAUDE.md` 那一节改了三条, 第一条 (公开仓、收尾时 push main) 未动: 第二条只留 `web/` 为仓内子目录并注明 RAG 问答服务在独立仓; 第三条去掉两个 `sdtm-rag/…` 路径, 留「各 `.env*`」;
+  第四条改为「生产接入上下文在 sdtm-rag 仓, 本仓不含」并保留「相关操作需谨慎」(没有删: 这是给权限判定器的提醒, 删掉等于少一条约束)。
+  依据: `ls -d sdtm-rag` → 不存在; `git ls-files | grep -i prod_wirein` → 无;
+  `gh api 'repos/hakupao/sdtm-rag/git/trees/HEAD?recursive=1' --jq '[.tree[].path | select(test("prod_wirein"))] | length'` → 61。
+- `docs/PROGRESS.md`: Phase 6.5 行状态改为已完成 (协调方裁定, bot 受托代裁); 10 行 M-11 已追认; 13 行两项后续标搁置, 检查单余项照实写。
+- 索引类文件改准 (协调方裁定, bot 受托代裁; 每处先核实):
+  - `.work/AGENT_GUIDE.md`: 项目一句话与 6.5 行改为 v1.5 / v1.6 均已上线; 站点行改为 prod sdtm.bojiangz.com、内容读 `releases/v1.6/` (`grep RELEASE_DIR web/src/content.config.ts` → `../releases/v1.6`); 发布包行改为 v1.0-v1.5 冻结 / v1.6 现行。
+  - `.work/meta/worklog/INDEX.md`: sdtm-rag 由「私有仓」改「公开仓」(`gh repo view hakupao/sdtm-rag --json visibility` → PUBLIC); Phase 7 行「实施待启」改为已拆仓; phase13 写入策略、三个文件的最新日期与行数。
+  - `.work/11_readme_redesign/README.md` 状态行与 `_progress.json`: GitHub 设置已设 (核对命令见上一条)。
+  - `.work/13_platforms_refresh/OWNER_CHECKLIST.md`: 见 `phase13_platforms_refresh.md` 同日条目。
+- 看到但没改: `.work/AGENT_GUIDE.md`「不要做的」里的 `releases/v1.{0-4}/` (v1.5 是否也算只读, 未定); `CLAUDE.md`「冻结线」一节的「新增 Claude Skills」;
+  `web/.env.example` 已入库, 与「各 `.env*` 不得提交」字面不合 (原有, 是示例文件)。
+- `python3 tools/check_links.py 2>&1 | grep 'live docs'` → live docs 42 (= 基线)。

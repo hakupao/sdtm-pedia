@@ -50,3 +50,20 @@
   `curl -sIL -o /dev/null -w '%{http_code}' https://github.com/hakupao/sdtm-pedia/releases/download/v1.5/gemini_bundle_v1.5.zip` → 200。
 - F3 (是否另打 `v1.5-company-release`) 未执行, 保留给主人; 主人账号内的测试残留 (ChatGPT / Claude 项目、Gemini 技能) 待主人按需删除。
 - 阶段收口: `_progress.json` status=done; PROGRESS 13 行改为已上线; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` 改为终版。
+
+## 2026-12-22 收口后的补记: 两项后续搁置; 检查单改准; 旧链备份改为本机存档引用
+
+- 主人决定 (2026-12-22, 协调方待办项「收尾清理里留给你定的四件小事」上的选项回复, 经协调方任务消息转达; 问题 → 回答, 逐字):
+  「「GPT 迁移为 plugin」和「Claude Skills 压到 200 个文件」是先不做吗？」→「先不做，看板里标成搁置」
+- 落实: `docs/PROGRESS.md` 13 行、`.work/13_platforms_refresh/_progress.json` 的 `pending`、`OWNER_CHECKLIST.md` A 节「后续方向」都标为搁置。
+  当时写成「另开任务 / 另做」的留档不改 (`REPORT.md`「后续」、`PLAN.md` 范围句、`RETROSPECTIVE.md` 决策表、14 的 `PLAN.md`「不做」、本文件旧条目)。
+- `OWNER_CHECKLIST.md` 改准 (协调方裁定, bot 受托代裁):
+  - C5 / D5 仍待主人 (需第二个账号), 没动。
+  - E2-E4: 操作路径已由 2026-12-18 的 v1.6 实测走通 (`.work/14_platforms_kb_refresh/evidence/step_09_live.md`); 那次用的是 v1.6 文件与 4 道题, 记录没写账号档位, 免费档条件未测。各行原文不改, 加补记。
+  - F1 / F2 / F4 已于 2026-12-10 完成 (见上一条)。F3: `git tag -l 'v1.5*'` → 只有 `v1.5` (`git rev-parse 'v1.5^{commit}'` → `7a148406…`), `v1.5-company-release` 没有打。
+- 看板 Phase 6.5 行状态改为已完成 (协调方裁定, bot 受托代裁): 13 (v1.5) 与 14 (v1.6) 都已上线。`.work/AGENT_GUIDE.md` 同口径。
+- **旧链备份改为本机存档引用** (协调方裁定, bot 受托代裁, 主人可推翻): 上面 2026-12-10 条目里的备份分支 `backup/pre-rebase-13-1946` 已于 2026-12-22 改成
+  `refs/archive/backup/pre-rebase-13-1946` → `8aafef7c`, 分支本身已删。
+  - 它只存在于做这次清理的那台机器的那个克隆里, 不推送到任何远端; 新克隆里没有它, 旧提交号 (`110c66cb` `16a057a8` `2690c34b` `81b1124d` `8aafef7c`) 在别处也就取不到。
+  - 按分支名写的旧命令, 在名字前加 `archive/` 即可, 例如 `git log main..archive/backup/pre-rebase-13-1946` (`git rev-parse archive/backup/pre-rebase-13-1946` → `8aafef7c…`)。
+  - 比对结论 (2026-12-22): 这 5 个提交的改动都已在 main 上 (对应 `b9208c92` `4ae7c08b` `058c7eec` `f4f1bb41` `aac3cf03`); 存档只为让按旧提交号写的核对命令还能复跑。

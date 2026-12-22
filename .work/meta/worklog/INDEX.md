@@ -13,11 +13,11 @@
 | `_meta.md` | 恢复指引 + 项目参数 + 执行阶段总览 | 206 | (元数据) | 仅在阶段总览变化时改 |
 | `historical_2026_04.md` | Phase 0-4 + Phase 5 + Phase 6.5 + Phase 7 design (frozen) | 1738 | 2026-04-28 | **不要 append**, frozen 历史 |
 | `phase06_deep_verification.md` | 06 字面级 PDF→KB 深审 (P1 close + P2 进行中) | 448 | 2026-05-05 | 06 round/batch close 时 append |
-| `phase07_website.md` | 07 公开发布版站点 (sdtm.bojiangz.com / sdtm-pedia.pages.dev) | 101 | 2026-12-22 | 07 phase close 时 append (Phase 6-11 closed; 2026-12-10 改版已上线; 12 对外内容审查本仓条目, 已合入并上线) |
+| `phase07_website.md` | 07 公开发布版站点 (sdtm.bojiangz.com / sdtm-pedia.pages.dev) | 141 | 2026-12-22 | 07 phase close 时 append (Phase 6-11 closed; 2026-12-10 改版已上线; 12 对外内容审查本仓条目, 已合入并上线; 2026-12-22 看板对账) |
 | `phase_07_release.md` | 07 Release v1.0 + v1.1 (公司发布版 release/) | (new) | 2026-05-15 | release cut 时 append |
 | `phase_jp_delivery.md` | docs/jp/ iTMS 様 納品 (Chain J) | 98 | 2026-06-15 | **FROZEN** — 线 CLOSED 冻结, 不再 append |
-| `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | (new) | 2026-11-26 | T 阶段 close 时 append |
-| `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | (new) | 2026-12-10 | 后续工作 (重生四包 / Claude Skills) 时 append |
+| `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | 68 | 2026-12-22 | T 阶段 close 时 append (已完成 2026-11-28; 2026-12-22 补记 M-11 追认) |
+| `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | 69 | 2026-12-22 | 已收口; 重生四包已由 14 完成, Claude Skills 压缩与 GPT→plugin 搁置 (主人 2026-12-22), 重启时 append |
 | `phase14_platforms_kb_refresh.md` | 14 四平台包按 kb-2026.11.28 重生 (v1.6, 2026-12-18 发布) | (new) | 2026-12-18 | 实测 / 发布时 append |
 | `phase_meta_refactor.md` | refactor v1 段 1/2/3 (Chain REFACTOR-v1) | (生成) | 2026-05-06 | 段 close 时 append, 段 3 close 后可归档 |
 
@@ -32,9 +32,9 @@
 | Phase 5 (verification) | `historical_2026_04.md` | Step 0-4 + Issue 2/3/4 修复, frozen |
 | Phase 6 (optimization) | `historical_2026_04.md` | P0-P2 完成, frozen; P3 → Phase 7 |
 | Phase 6.5 (AI 平台部署) | `historical_2026_04.md` + `phase_07_release.md` | **线 CLOSED 冻结** 2026-06-15 (4 平台 signed-off + Release v1.4) |
-| Phase 7 (RAG + KG) | `historical_2026_04.md` | 设计完成, 实施待启 |
+| Phase 7 (RAG + KG) | `historical_2026_04.md` | 设计记录 (frozen); 实现已拆到独立公开仓 `hakupao/sdtm-rag` |
 | 06 旁枝 (Deep Verification) | `phase06_deep_verification.md` | P7 COMPLETE 2026-05-12 |
-| 07 旁枝 (RAG+KG) | (已迁出) | RAG 问答服务已拆到独立的私有仓 `sdtm-rag`; worklog 在该仓 `docs/worklog/phase_07_rag_kg.md` |
+| 07 旁枝 (RAG+KG) | (已迁出) | RAG 问答服务已拆到独立的公开仓 `hakupao/sdtm-rag`; worklog 在该仓 `docs/worklog/phase_07_rag_kg.md` |
 | 07 旁枝 (Website) | `phase07_website.md` | Phase 6/7/8/9/10/11 closed |
 | 07 Release (公司发布) | `phase_07_release.md` | **CLOSED 冻结** — v1.0-v1.4 全 closed (tag v1.4-company-release) |
 | docs/jp 旁枝 | `phase_jp_delivery.md` | **CLOSED 冻结** 2026-06-15 — 停于 P0 2/4 + 01 v1.1-draft |

@@ -119,9 +119,10 @@
     }
   ],
   "pending": [
-    "owner (optional): C5 / D5 / E2-E4 (no second account / system file picker)",
-    "owner decision: F3 extra tag v1.5-company-release",
-    "later: regenerate four bundles from current KB (kb-2026.11.28); Claude Skills after KB fits <=200 files; GPT -> ChatGPT plugin as separate task"
+    "owner (optional): C5 / D5 (no second account); E2-E4 steps exercised by the v1.6 live test on 2026-12-18 (14 step_09), free-tier condition not tested",
+    "F3: tag v1.5 exists (7a148406); extra tag v1.5-company-release not created",
+    "done by 14 (v1.6, 2026-12-18): regenerate four bundles from current KB (kb-2026.11.28)",
+    "shelved (owner decision 2026-12-22, not doing for now): Claude Skills after KB fits <=200 files; GPT -> ChatGPT plugin"
   ],
   "recovery_hint": "新 session 恢复: 1) 读本文件 current_step / pending; 2) 读 PLAN.md §3 对应步骤与 OWNER_CHECKLIST.md; 3) 发布包用 `bash tools/build_release.sh v1.5 --skip-jp` 重建 (勿 cd 进 releases/, OMC 钩子会在 cwd 建 .omc); 4) e2e 用 `cd web && CI=1 npx playwright test` (需 chromium-headless-shell 1217); 5) 审阅结论写 evidence/review_r{1,2}.md。",
   "owner_actions": ".work/13_platforms_refresh/OWNER_CHECKLIST.md",

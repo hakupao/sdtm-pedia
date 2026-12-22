@@ -1,6 +1,6 @@
 # 需主人实测 / 操作清单 (v1.5 多平台部署刷新)
 
-> 状态: 部分已实测 (2026-12-10 协调方用 Chrome 在主人账号代测, 结果见 `TEST_RESULTS_2026-12-10.md`; 教程已按结果回改); A 已失败并撤出 v1.5; C5 / D5 / E2-E4 / F 仍待主人
+> 状态: 部分已实测 (2026-12-10 协调方用 Chrome 在主人账号代测, 结果见 `TEST_RESULTS_2026-12-10.md`; 教程已按结果回改); A 已失败并撤出 v1.5, 重做搁置 (主人 2026-12-22 决定先不做); C5 / D5 仍待主人 (需第二个账号); E2-E4 的操作路径已由 2026-12-18 的 v1.6 实测走通, 免费档条件未测 (见 E 节补记); F1 / F2 / F4 已于 2026-12-10 完成, F3 见 F 节补记
 > 原因: 以下步骤需要登录主人的平台账号或 GitHub, 代理无法实测。教程按 2026-12-10 官方说明编写, 实际界面以账号所见为准;
 > 发现不一致时记在本文件对应条目下, 再回改 `releases/v1.5/self_deploy/<平台>/tutorial.*.md`。
 > 文件位置: 部署资料在 `releases/v1.5/self_deploy/`, 打好的 ZIP 用 `bash tools/build_release.sh v1.5 --skip-jp` 生成到 `web/dist-bundles/`。
@@ -10,7 +10,7 @@
 > **已实测 2026-12-10 (主人本人)**: claude.ai 上传 `sdtm-pedia-skill_v1.5.zip` 报错「Zip contains too many files (maximum 200)」(本包 297 个文件)。主人决定「这个先不做了」:
 > 站点 / 对比页 / 下载区 / 发布文档撤下 Claude Skills; `releases/v1.5/self_deploy/claude_skill/`、`tools/build_claude_skill.py` 保留在仓库但不进发布资产
 > (`web/scripts/build-bundles.sh` 默认不打包, `INCLUDE_CLAUDE_SKILL=1` 才打); 原因写入 CHANGELOG 三语。
-> **后续方向**: 把知识库合并到 200 个文件以内 (含 SKILL.md) 后重做 A1-A7。以下 A1-A7 保留为下次的检查项; 浏览器自动化无法操作 claude.ai 设置 / 插件页, 需主人本人做。
+> **后续方向 (搁置)**: 把知识库合并到 200 个文件以内 (含 SKILL.md) 后重做 A1-A7。**2026-12-22 主人决定先不做** (协调方待办项上的选项回复, 原话记在 `.work/meta/worklog/phase13_platforms_refresh.md`)。以下 A1-A7 保留为重启时的检查项; 浏览器自动化无法操作 claude.ai 设置 / 插件页, 需主人本人做。
 
 > 重做时用 `INCLUDE_CLAUDE_SKILL=1 bash web/scripts/build-bundles.sh v1.5` 在本地 `web/dist-bundles/` 生成 ZIP。
 
@@ -62,6 +62,9 @@
 | E3 | 同上 | Chat > Configure Chat > Custom, 粘贴 `instructions.md` (8,098 字符) | 能完整保存 |
 | E4 | 同上 | 「基础验证」三题 | 回答带来源引用 |
 
+> **2026-12-22 补记**: E2-E4 的操作路径已由 2026-12-18 的 v1.6 实测走通 (`.work/14_platforms_kb_refresh/evidence/step_09_live.md` "Gemini Notebook" 一节): 新建笔记本, 上传 42 个来源 (拦截原生文件选择框后分两批, 页面显示 42 个来源), 对话设为自定义并填入 v1.6 的 `instructions.md`, 4 题全对且写出来源文件。
+> 与本表的差别: 用的是 v1.6 的文件与指令 (8,355 字符; v1.5 为 8,098) 和 v1.6 的 4 道题, 不是「基础验证」三题; 实测记录没有写账号档位, 「免费档 50 上限」这一条件未测。E2-E4 各行原文不改。
+
 ## F. 发布与站点 (合入 main 之后)
 
 | # | 账号 | 操作 | 预期 |
@@ -70,6 +73,9 @@
 | F2 | 本仓 | 把 `web/src/data/downloads.json` 的 `"published": false` 改为 `true`, 提交并「网站更新」 | 平台页下载区出现 4 个下载链接, 均可下载 |
 | F3 | 本仓 | 是否打 tag (例如 `v1.5-company-release`) | 主人决定 |
 | F4 | 浏览器 | https://sdtm.bojiangz.com/zh/platforms/ 及 en / ja | 四张卡片 (无 Claude Skills)、横幅、对比表正常 |
+
+> **2026-12-22 补记**: F1 / F2 / F4 已于 2026-12-10 完成 (Release v1.5 有 4 个资产; `436ba509` 下载链接上线; 线上核对记在 `.work/meta/worklog/phase13_platforms_refresh.md`)。
+> F3: tag `v1.5` 已存在 (指 `7a148406`); `v1.5-company-release` 没有打。平台页现在显示的是 v1.6 的下载链接 (14 旁枝)。
 
 ## 2026-12-10 实测留在主人账号里的测试项 (可按需删除)
 
