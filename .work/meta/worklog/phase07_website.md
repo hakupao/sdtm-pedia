@@ -99,3 +99,25 @@
   - 主仓 `.venv/bin/python -m pytest -m "not slow" -q -o addopts="" -rs -p no:cacheprovider` → 3783 passed, 3 skipped (Playwright), 3 deselected
   - 新克隆 (无 data/study, 浅子模块) 同命令 → **3723 passed, 63 skipped** = 本机研究数据 54 + 无索引 5 + 无 kb tag 1 + 无 Playwright 3
   - 差异原因: 3 个 Playwright 闸是模块级 skip, 不计入 `--collect-only` 的 3783/3786; 3723 + 60 = 3783. README 数字成立, 但「缺本地数据或 KB tag」漏了索引与 Playwright, 本站措辞已补全.
+
+## 2026-12-22 — 12 对外内容审查已合入 main 并上线 (补记), PROGRESS 看板对账
+
+- 补记原因: 上两条 (2026-12-10) 写「本地分支未推送」, 实际四个提交随后都进了 `origin/main` 并已部署; 本条补齐, 上两条原样保留.
+- 核对 (可复跑):
+  - `for c in 038d3519 a986b443 e4f84337 d309d1a4; do git merge-base --is-ancestor $c origin/main && echo $c; done` → 四个都输出 (同样都是 `436ba509` 的祖先, 即早于 13 的 v1.5 上线提交)
+  - `curl -sL https://sdtm.bojiangz.com/ | grep -c 'each linked to the corresponding file'` → 1 (X-1 / P-9 meta 口径)
+  - `curl -sL https://sdtm.bojiangz.com/en/ | grep -c 'Each answer lists the knowledge-base sources it retrieved'` → 1 (回答来源口径)
+  - `curl -sL https://sdtm.bojiangz.com/en/ | grep -c '63 skipped without local data, index, KB tags or Playwright'` → 1 (P-2 跳过原因)
+  - `curl -sL https://sdtm.bojiangz.com/en/ | grep -c 'sponsored by or endorsed by CDISC'` → 1 (P-10 页脚免责句)
+  - P-3 的 guide 页存档横幅与导航名「部署包文档（存档）」已被后续提交取代 (`83e4d221`, 14 的 v1.6 文案), 线上为现行文案:
+    `curl -sL https://sdtm.bojiangz.com/en/guide/user-guide/ | grep -c 'shipped with the v1.6 platform deployment bundles'` → 1
+- 审查清单「需要主人决定」的 6 条均已于 2026-12-10 处理, 记录在协调方的待办项. 清单不入库 (本仓公开), 存于协调方的待办项附件. 12 没有 `_progress.json`, 不新建.
+- `docs/PROGRESS.md` 同时改准的其他几格 (只改已做完的待办, 其余不动):
+  - 07 行: 「12 的修改待合入后走『网站更新』」→ 已合入并上线
+  - 10 行: 「下游 sdtm-rag 说 KB 更新」→ 已钉; 核对 `gh api repos/hakupao/sdtm-rag/contents/vendor/sdtm-pedia --jq .sha` → `b2bd8376…` = `git rev-parse 'kb-2026.11.28^{commit}'`
+  - 11 行: 「GitHub 设置主人手动」→ 已设; 核对
+    `gh api graphql -f query='{repository(owner:"hakupao",name:"sdtm-pedia"){usesCustomOpenGraphImage repositoryTopics(first:20){nodes{topic{name}}}}}'`
+    → `usesCustomOpenGraphImage: true`, 15 个 topics 与 `.work/11_readme_redesign/README.md` 的建议清单一致
+  - 13 行: 「后续: 按当前 KB 重生四平台包」→ 已由 14 旁枝完成 (v1.6, 2026-12-18)
+- 未改 (未核实或仍属待办): 10 行 M-11 追认; 13 行 OWNER_CHECKLIST C5 / D5 / E2-E4 / F3、Claude Skills ≤200 文件、GPT→plugin; 14 行两条可选项.
+- `python3 tools/check_links.py 2>&1 | grep 'live docs'` → live docs 42 (= 基线).
