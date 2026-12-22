@@ -145,6 +145,9 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
      PLAN.md / _progress.json / evidence/ / failures/ / work/ (sandbox.sh + regen.sh + patch_scripts.py 等) / TEST_PLAN.md / RETROSPECTIVE.md.
      产物: ../releases/v1.6/.
 
+15_kb_spot_check/ ── 知识库三处疑点核对 K-1 / K-2 / K-3 (2026-12-22; Tier 1, 只读核对)
+     CHECK_RECORD.md / evidence/review_verifier.md. 知识库正文未改; 观察项 O72 记在 10_tier_b_repair/work/out_of_scope_findings.md.
+
 ../archive/jp_delivery/ ── iTMS 納品旁枝 (Chain J) — ⏸ CLOSED 冻结 2026-06-15
      线收口不再更新; 停于 P0 2/4 + 01 v1.1-draft. 历史只读 PLAN.md + EXECUTION_PLAN.md.
 ```
@@ -188,6 +191,7 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 | *(`../archive/ai_platforms/`)* | Phase 6.5 | AI 平台部署 (2026-06-15 冻结; 历史只读) |
 | `13_platforms_refresh/` | 13 | 多平台部署 v1.5 刷新 (2026-12-10 解冻) |
 | `14_platforms_kb_refresh/` | 14 | 四平台包按当前 KB 重生 (v1.6 候选) |
+| `15_kb_spot_check/` | 15 | 知识库三处疑点核对 (只读核对, 知识库正文未改) |
 | `05_rag_kg/` | Phase 7 | RAG + KG → 已拆到 sdtm-rag 仓 (2026-11) |
 | `(→ ../archive/deep_verification/)` | 06 (旁枝) | 字面级 PDF→KB 深审 (COMPLETE) |
 | `07_website/` | 07 Website | sdtm-pedia 公司发布版静态网站 (closed) |

@@ -16,9 +16,10 @@
 | `phase07_website.md` | 07 公开发布版站点 (sdtm.bojiangz.com / sdtm-pedia.pages.dev) | 141 | 2026-12-22 | 07 phase close 时 append (Phase 6-11 closed; 2026-12-10 改版已上线; 12 对外内容审查本仓条目, 已合入并上线; 2026-12-22 看板对账) |
 | `phase_07_release.md` | 07 Release v1.0 + v1.1 (公司发布版 release/) | (new) | 2026-05-15 | release cut 时 append |
 | `phase_jp_delivery.md` | docs/jp/ iTMS 様 納品 (Chain J) | 98 | 2026-06-15 | **FROZEN** — 线 CLOSED 冻结, 不再 append |
-| `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | 68 | 2026-12-22 | T 阶段 close 时 append (已完成 2026-11-28; 2026-12-22 补记 M-11 追认) |
-| `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | 69 | 2026-12-22 | 已收口; 重生四包已由 14 完成, Claude Skills 压缩与 GPT→plugin 搁置 (主人 2026-12-22), 重启时 append |
+| `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | 77 | 2026-12-22 | T 阶段 close 时 append (已完成 2026-11-28; 2026-12-22 补记 M-11 追认两条) |
+| `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | 77 | 2026-12-22 | 已收口; 重生四包已由 14 完成, Claude Skills 压缩与 GPT→plugin 搁置 (主人 2026-12-22), 重启时 append |
 | `phase14_platforms_kb_refresh.md` | 14 四平台包按 kb-2026.11.28 重生 (v1.6, 2026-12-18 发布) | (new) | 2026-12-18 | 实测 / 发布时 append |
+| `phase15_kb_spot_check.md` | 15 知识库三处疑点核对 K-1 / K-2 / K-3 (只读核对, 知识库正文未改) | 24 | 2026-12-22 | 裁定落地 (K-3 改法 / 下一版知识库) 时 append |
 | `phase_meta_refactor.md` | refactor v1 段 1/2/3 (Chain REFACTOR-v1) | (生成) | 2026-05-06 | 段 close 时 append, 段 3 close 后可归档 |
 
 ## 按 Phase 反向查找
@@ -31,7 +32,7 @@
 | Phase 3-4 (extraction) | `historical_2026_04.md` | PDF 提取, frozen |
 | Phase 5 (verification) | `historical_2026_04.md` | Step 0-4 + Issue 2/3/4 修复, frozen |
 | Phase 6 (optimization) | `historical_2026_04.md` | P0-P2 完成, frozen; P3 → Phase 7 |
-| Phase 6.5 (AI 平台部署) | `historical_2026_04.md` + `phase_07_release.md` | **线 CLOSED 冻结** 2026-06-15 (4 平台 signed-off + Release v1.4) |
+| Phase 6.5 (AI 平台部署) | `historical_2026_04.md` + `phase_07_release.md` | 2026-06-15 冻结 (4 平台 signed-off + Release v1.4); 2026-12-10 解冻后的记录在 `phase13_platforms_refresh.md` (v1.5) 与 `phase14_platforms_kb_refresh.md` (v1.6), 均已上线 |
 | Phase 7 (RAG + KG) | `historical_2026_04.md` | 设计记录 (frozen); 实现已拆到独立公开仓 `hakupao/sdtm-rag` |
 | 06 旁枝 (Deep Verification) | `phase06_deep_verification.md` | P7 COMPLETE 2026-05-12 |
 | 07 旁枝 (RAG+KG) | (已迁出) | RAG 问答服务已拆到独立的公开仓 `hakupao/sdtm-rag`; worklog 在该仓 `docs/worklog/phase_07_rag_kg.md` |
@@ -40,6 +41,7 @@
 | docs/jp 旁枝 | `phase_jp_delivery.md` | **CLOSED 冻结** 2026-06-15 — 停于 P0 2/4 + 01 v1.1-draft |
 | 10 旁枝 (Tier B 补修) | `phase10_tier_b_repair.md` | 完成 2026-11-28 (标签 `kb-2026.11.28`) |
 | 14 旁枝 (四包按新 KB 重生) | `phase14_platforms_kb_refresh.md` | v1.6 已发布并上线 2026-12-18 |
+| 15 旁枝 (知识库三处疑点核对) | `phase15_kb_spot_check.md` | 核对完成 2026-12-22, 知识库正文未改 |
 | refactor v1 (临时) | `phase_meta_refactor.md` | 段 2 close 2026-05-06 |
 
 ## 写入约定

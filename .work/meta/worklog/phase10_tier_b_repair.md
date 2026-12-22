@@ -66,3 +66,12 @@
   `RETROSPECTIVE.md` 三处、`HANDOFF.md` 终态一节、`_progress.json` 的 `next_step` 与 `G-TB8`、`trace.jsonl` 加一行。
 - 没动: 台账、KB、当时属实的留档 (`t4_release.md`、`t4_gate_review.md`、`evidence/t4_gate_raw/attempt3_delta2_report.md`、trace 旧行、本文件旧条目里的「M-11 待追认」)。
 - 仍待主人 (不挡): D1 的折行边界。
+
+## 2026-12-22 M-11 另外 4 项的补充追认; HANDOFF 终态 ④ 补记 (项目关闭后的补记)
+- 背景: 上一条登记时如实写了局限 — 第一次给主人看的 M-11 说明只列了七项里的三项 (②①⑤)。协调方就另外四项 (③④⑥⑦) 补问, 主人 2026-12-22 答「一并追认」(协调方待办项上的选项回复, 经协调方任务消息转达)。
+- 登记: `evidence/checkpoints/t4_owner_confirmation.md` 文末新增 "主人对 M-11 另外 4 项的补充追认" 一节 (问题、回答、协调方的整段说明逐字, 附范围与局限); 上一节 "范围与局限" 里相应的两条各接了一句指向新节的话;
+  `t4_user_decisions.md` §000b 表头句与 M-11 行; `trace.jsonl` 加一行。`RETROSPECTIVE.md`、`_progress.json` 已写「已追认」, 没再动。
+- `HANDOFF.md` 终态 ④ (下游 sdtm-rag 的 "KB 更新" 由协调方另派): 原句不动, 其后加 2026-12-22 补记 — 下游已钉 `kb-2026.11.28` (协调方裁定, bot 受托代裁)。
+  核对: `gh api repos/hakupao/sdtm-rag/contents/vendor/sdtm-pedia --jq .sha` → `b2bd8376e51e4d9e751fc49834a87a103a722b2e` = `git rev-parse 'kb-2026.11.28^{commit}'`
+- `work/out_of_scope_findings.md` 末尾新增观察项 O72 (SUPPQUAL 示例与规则字面不合; 来自 15 知识库三处疑点核对, 见 `phase15_kb_spot_check.md`); 未进 `t2_pdf_typo_registry.jsonl`, 台账与 KB 未动。
+- 仍待主人 (不挡): D1 的折行边界。

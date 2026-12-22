@@ -67,3 +67,11 @@
   - 它只存在于做这次清理的那台机器的那个克隆里, 不推送到任何远端; 新克隆里没有它, 旧提交号 (`110c66cb` `16a057a8` `2690c34b` `81b1124d` `8aafef7c`) 在别处也就取不到。
   - 按分支名写的旧命令, 在名字前加 `archive/` 即可, 例如 `git log main..archive/backup/pre-rebase-13-1946` (`git rev-parse archive/backup/pre-rebase-13-1946` → `8aafef7c…`)。
   - 比对结论 (2026-12-22): 这 5 个提交的改动都已在 main 上 (对应 `b9208c92` `4ae7c08b` `058c7eec` `f4f1bb41` `aac3cf03`); 存档只为让按旧提交号写的核对命令还能复跑。
+
+## 2026-12-22 补记二: 三处内部文档按裁定改准 (协调方裁定, bot 受托代裁)
+
+- `.work/AGENT_GUIDE.md`「不要做的」: 历史只读的发布包由 `releases/v1.{0-4}/` 改为 `releases/v1.{0-5}/` (现行是 v1.6)。
+  依据: `grep RELEASE_DIR web/src/content.config.ts` → `../releases/v1.6`; 搁置的 Claude Skills 目录在 v1.6 下也有一份 (`ls releases/v1.6/self_deploy/` 含 `claude_skill`), 不需要再动 v1.5。
+- `CLAUDE.md`「冻结线」一节: 解冻原因里的「新增 Claude Skills」去掉, 另起一句写 Claude Skills 已从发布中撤下、2026-12-22 主人决定搁置 (先不做)。「Auto Mode 上下文」一节没有动; 总行数 119。
+- `.work/meta/worklog/INDEX.md` 反查表的 Phase 6.5 行: 补上 2026-12-10 解冻后的记录在本文件 (v1.5) 与 `phase14_platforms_kb_refresh.md` (v1.6), 均已上线。
+- 没改 (照裁定): `releases/v1.6/CHANGELOG.{zh,en,ja}.md` 第 70 行把 Claude Skills 写成后续要做 — 那是发布当时的记录; `web/.env.example` 与「各 `.env*` 不得提交」的字面出入 — 等主人说。
