@@ -1,8 +1,8 @@
-# 三处疑点独立复核报告 (规则 D; 原文照存)
+# 三处疑点独立复核报告 (规则 D; 复核者输出原文)
 
 > 复核者: subagent_type `verifier` (opus), 2026-12-22; 只读, 未改仓库文件。
 > 给它的输入只有位置与问题, 没有结论 (见 `../CHECK_RECORD.md` §7)。
-> 下文为复核者输出原文; `<PDF>` = `source/cdisc/SDTMIG v3.4 (no header footer).pdf`, `<R>` = 复核者自己的临时目录 (会话结束后不保留)。
+> 下文为复核者输出原文, 只做了两处处理: 本机绝对路径换成仓库相对路径或占位符; 删去文末说明临时目录位置的半句。 `<PDF>` = `source/cdisc/SDTMIG v3.4 (no header footer).pdf`, `<R>` = 复核者自己的临时目录 (会话结束后不保留)。
 
 ## Verification Report
 

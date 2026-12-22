@@ -132,14 +132,16 @@ Label / Role / Core 三列 0 差异。也就是说除了 K-3 这 2 格, 索引�
 
 来源: `.work/10_tier_b_repair/RETROSPECTIVE.md` "已知局限 · 记为后续的"、`HANDOFF.md` 最后一节、`work/out_of_scope_findings.md`。位置与现状都按今天的文件重新看过, 不是抄旧记录。
 
+每个标 "改" 的项除了表里写的行数, 都还有一笔固定开销: `HANDOFF.md` 最后一节规定以后改知识库要走正常批流程 (writer → reviewer) 和 Chain D, 之后重建 Tier B 的 T0 变异基线; 发版时再加 KB tag、Release、通知 sdtm-rag。几项攒在一批里做, 这笔开销只付一次。"估计改动" 一栏另外写明了会不会牵动 PDF 笔误登记表 (登记表按 `kb_text_span` 和 `kb_line_now` 定位知识库, 文字或行号变了要同步改登记行)。
+
 | # | 位置 | 现状 | 初步判断 | 估计改动 |
 |---|---|---|---|---|
-| K-3 | `VARIABLE_INDEX.md:430-431` | 见 §4 | 改 (改法待定) | 3 行或 630 行, 1 文件 |
-| K-1 note | `domains/SUPPQUAL/examples.md:16`、`chapters/ch08_relationships.md:239` | 见 §2 选项 B | 看主人选 | 2 文件各加 1 行 |
-| MK en dash | `domains/MK/examples.md:52`、`:57` | 这两格写 `76-95%` (连字符); PDF p293 是 `76–95%` (en dash)。同表 `:51` / `:55` / `:60` 已经是 en dash, 现在是半改状态 (旧记录说 "全表连字符" 已过期) | 改 (按 U1 "排版字符照 PDF"; 代裁 Q3 当时只是 "本次不改, 记后续") | 2 格, 1 文件 |
-| O67 | `model/06_relationship_datasets.md:190` | KB 自写汇总表写 "AP Related Subjects", 同文件 6.6 标题是 "Associated Persons Relationships" | 改 (KB 自写内容, 与自己的标题不一致) | 1 格 |
-| O64 | `domains/CE/examples.md:7`、`:70` | `**CRF: CE Example 1 — Prespecified Clinical Events**`、`**CRF: CE Example 3 — Bone Fracture Assessment**` 是 KB 自拟标签; PDF p151 的标签只有 "CRF", p153 是表单内标题 "Bone Fracture Assessment"; 同型的 `:39` 已改成 `**CRF**` | 改 (与已改的 :39 统一) | 2 行 |
-| O65 | `domains/PP/examples.md:110` 与 `:112` | 两行指向同一处 (PC examples), 内容重叠 | 改 (删 :110 的旧斜体指针) | 删 1 行 |
+| K-3 | `VARIABLE_INDEX.md:430-431` | 见 §4 | 改 (改法待定) | 3 行或 630 行, 1 文件; 登记表里没有这个文件的条目 |
+| K-1 note | `domains/SUPPQUAL/examples.md:16`、`chapters/ch08_relationships.md:239` | 见 §2 选项 B | 看主人选 | 2 文件各加 1 行 (连空行各 2 行); 会让后面的行号下移, 要同步登记表里 `SUPPQUAL/examples.md` 的 2 条 (`B-SUPPQUAL T-1` / `T-2`) 和 `ch08` 第 239 行之后的 6 条 (`B-ch08 T-5` ~ `T-9`、`N-2`) 的 `kb_line_now` |
+| MK en dash | `domains/MK/examples.md:52`、`:57` | 这两格写 `76-95%` (连字符); PDF p293 是 `76–95%` (en dash)。同表 `:51` / `:55` / `:60` 已经是 en dash, 现在是半改状态 (旧记录说 "全表连字符" 已过期) | 改 (按 U1 "排版字符照 PDF"; 代裁 Q3 当时只是 "本次不改, 记后续") | 2 格, 1 文件, **外加登记表 1 行**: `B-MK T-1` 的 `kb_text_span` 是 `MODERATE-SEVERE; 76-95% LOSS OF JOINT SPACE` (含连字符), 改成 en dash 后这个片段在知识库里就找不到了, 登记行要一起改, 并按 HANDOFF 走台账那套流程 |
+| O67 | `model/06_relationship_datasets.md:190` | KB 自写汇总表写 "AP Related Subjects", 同文件 6.6 标题是 "Associated Persons Relationships" | 改 (KB 自写内容, 与自己的标题不一致) | 1 格; 登记表里没有这个文件的条目 |
+| O64 | `domains/CE/examples.md:7`、`:70` | `**CRF: CE Example 1 — Prespecified Clinical Events**`、`**CRF: CE Example 3 — Bone Fracture Assessment**` 是 KB 自拟标签; PDF p151 的标签只有 "CRF", p153 是表单内标题 "Bone Fracture Assessment"; 同型的 `:39` 已改成 `**CRF**` | 改 (与已改的 :39 统一) | 2 行原位改, 行号不动; 同文件的 3 条登记 (`B-CE T-1` / `T-2` / `T-3`) 片段不在这两行上 |
+| O65 | `domains/PP/examples.md:110` 与 `:112` | 两行指向同一处 (PC examples), 内容重叠 | 改 (删 :110 的旧斜体指针) | 删 1 行 (连空行 2 行); 同文件 4 条登记都在第 16-92 行, 在删除点之前, 行号不受影响 |
 | O66 / O71 ③ | `domains/TA/assumptions.md:80` / `:90` / `:94` | `### §7.2.1 Trial Arms (TA) – Description/Overview` / `– Specification` / `– Example 2` 是 KB 自拟或合并两级的标题 | 可改可不改: 改了更贴 PDF, 但标题是检索锚点, 改前要通知 sdtm-rag (上一轮标题变动影响过 8 个文件) | 3 个标题 |
 | O63 | `chapters/ch02_fundamentals.md:133` / `:158` / `:167` / `:178` | 4 个 KB 自拟 `###` 标题 (PDF §2.7 同位置只有正文句) | 不改 (规格 §2.15 认可为导航标题); 可以补一条 KB note 说明是自拟 | 0, 或加 1 行 note |
 | O71 ① | `domains/CP/examples.md:305` | "at runtime to for measuring", PDF p220 原文如此, 疑似多一个词, 没进登记表 | 不改 (照录); 是否补登记与 K-1 同一个问题 (§6 第 3 点) | 0 |
@@ -159,7 +161,7 @@ Label / Role / Core 三列 0 差异。也就是说除了 K-3 这 2 格, 索引�
 1. **K-1 抽检怎么办** (主人): §2.2 的 A / B / C。
 2. **K-3 用哪个改法** (协调方 / 主人): §4.4 的 1 / 2 / 3; 以及索引改了之后 `releases/v1.6` 四包要不要跟着重生。
 3. **K-1 (以及同类的 O71 ①) 要不要进 `t2_pdf_typo_registry.jsonl`** (协调方): 现在只记了观察项 O72; 进登记表要走 Tier B 的 writer → reviewer 并重建 T0 基线。
-4. **§5 候选清单里哪些进下一版** (主人): 标 "改" 的 5 项 (K-3、MK、O67、O64、O65) 合计约 1 个索引文件 + 6 处小改; 标 "可改" 的 2 项 (TA 标题、TT / TP 格) 要先和 sdtm-rag 协调。
+4. **§5 候选清单里哪些进下一版** (主人): 标 "改" 的 5 项 (K-3、MK、O67、O64、O65) 合计约 1 个索引文件 + 6 处小改 + 登记表 1 行, 外加一次批流程 / Chain D / T0 基线重建; 标 "可改" 的 2 项 (TA 标题、TT / TP 格) 要先和 sdtm-rag 协调。
 
 ## 7. 独立复核 (规则 D)
 
@@ -173,7 +175,7 @@ Label / Role / Core 三列 0 差异。也就是说除了 K-3 这 2 格, 索引�
 | K-2 | 原文如此, 不改; 已裁定 | 甲; 已登记并经代裁 "A4 = A" | 一致 |
 | K-3 | 派生文件过期, 先不改 | 丙 (索引过期, 生成器逻辑没错); 630 行差异的分类与 §4.3 逐项相同, 无模式外的行 | 一致 |
 
-- 复核者多查到、已并入正文的 (都由本会话对原文复看过):
+- 复核者多查到、已并入正文的 (下面前三条本会话都对原文复跑过, 命令在 §8 末尾; 第四条是复核者自己的实验, 本会话没有重做):
   - K-1: §4.5.4 (p56) 的 "is not required"; v3.2 规则正文的括注 "(when QORIG="ASSIGNED")" 与 suppdm 的两行 DERIVED / SPONSOR; p57 的 CRF + ADJUDICATION COMMITTEE。→ §2.2
   - K-2: A4-7 / A4-8 的 "用户选" 栏为空, 裁定层级是整组代裁 + 主人整体追认。→ §3
   - K-3: 本机 xlsx 另存过, 不能断言 DateTime 出自 CDISC 原件; `*` 在索引里会有两种含义。→ §4.1 / §4.4
@@ -238,6 +240,20 @@ print([(r[n], r[t]) for r in rows[1:] if len(r) > t and r[t] == 'DateTime'])
 EOF
 ```
 
+复核后并入的几条事实:
+
+```bash
+PDF="source/cdisc/SDTMIG v3.4 (no header footer).pdf"; J="source/cdisc/SDTM_IG_3_2 _JPN_Final.pdf"
+pdftotext -layout -f 56 -l 56 "$PDF" - | grep -n "not required when"          # §4.5.4
+pdftotext -layout -f 57 -l 57 "$PDF" - | grep -n "ADJUDICATION"               # 3 行 QORIG CRF + QEVAL ADJUDICATION COMMITTEE
+pdftotext -layout -f 673 -l 673 "$J" - | grep -n "ASSIGNED"                   # v3.2 规则正文的括注
+pdftotext -layout -f 678 -l 678 "$J" - | grep -n "DERIVED"                    # v3.2 suppdm 两行 DERIVED / SPONSOR
+grep -o '<dcterms:modified[^>]*>[^<]*' "$S/x/docProps/core.xml"               # xlsx 另存时间 2026-04-13 (先跑上面的 unzip)
+grep -n '"B-MK T-1"' .work/10_tier_b_repair/work/t2_pdf_typo_registry.jsonl | cut -c1-260   # kb_text_span 含 76-95%
+```
+
+xlsx Variables 表 D1 表头: 上面那段 python 里加一行 `print(h[:5])`, 第 4 个是 `CM`。
+
 K-1 的 "孤例" 计数 (知识库里同时带 QORIG、QEVAL 两列的示例表):
 
 ```bash
@@ -259,5 +275,6 @@ EOF
 ## 9. 这条分支没有做的
 
 - 没有改 `knowledge_base/`、`releases/`、`web/`。
+- 新目录 `.work/15_kb_spot_check/` 合并进 main 时要按 Chain C 注册 (worklog 新文件 + INDEX、PROGRESS、MANIFEST 目录表)。
 - 没有更新 `docs/PROGRESS.md`、`.work/meta/worklog/`、`.work/MANIFEST.md` (新目录 `15_kb_spot_check/` 尚未注册)、`CLAUDE.md`: 这些文件 main 上当天还在改, 分支合并时再按 Chain B / Chain C 补, 免得冲突。
 - 没有写 `RETROSPECTIVE.md`: 本次是 Tier 1 体量 (只读核对, 不到 5 步), 复盘一段放在汇报里。
