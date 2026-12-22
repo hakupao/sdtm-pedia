@@ -22,3 +22,13 @@
   - `sed -n '430,431p' knowledge_base/VARIABLE_INDEX.md` → 两行 Type 列仍是 `DateTime`
   - `grep -n -A3 '^### RFSTDTC' knowledge_base/domains/DM/spec.md | grep -i type` → `**Type:** Char`
   - `git diff --shortstat kb-2026.11.28 HEAD -- knowledge_base` → 空 (知识库自该 tag 以来没有改动)
+
+## 2026-12-22 — sdtm-rag 的回答与 K-3 改法的裁定 (登记, 未执行)
+
+- 下游 sdtm-rag 的回答 (经协调方消息转达; 依据在 sdtm-rag 一个尚未推送的分支上, 本仓没有看到原报告): 它没有代码解析 `VARIABLE_INDEX.md` 第 2 节的 Type 列或 CT 列, 这两列只作为域表块的正文进入检索;
+  元数据等都来自各域 `spec.md`; 两种改法都不用改它的代码, 但文件一变就要走一遍「KB 更新」; 全量重新生成对检索的影响没有实测。
+- K-3 改法的裁定 (**协调方裁定, bot 受托代裁, 不是主人; 主人可推翻**): 选改法 1 全量重新生成索引; 现在不执行, 随下一版知识库那一批做;
+  下一版发版时若 sdtm-rag 的检索闸因域表块变化而退步, 退回改法 2; 改法 3 不采用; 平台包要不要重生届时由主人定。
+- 只记录、这次不做的建议: 以后凡是改 `spec.md` 的批次, 收尾清单里加一步「重跑索引生成器并比对」。
+- 登记位置: `CHECK_RECORD.md` §6 第 2 条后 (回答四条与裁定各条照协调方消息登记); `docs/PROGRESS.md` 15 行相应改写。
+- 没动: 知识库正文与索引文件。`sed -n '430,431p' knowledge_base/VARIABLE_INDEX.md` → Type 列仍是 `DateTime`; `git status --short knowledge_base` → 空。

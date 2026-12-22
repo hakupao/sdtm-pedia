@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-22 (15 知识库三处疑点核对合入并注册: 知识库正文未改, K-1 主人已定 A; 同日: 12 已合入并上线, M-11 已追认, 两项平台后续搁置, Phase 6.5 行改为已完成)
+> 最后更新: 2026-12-22 (15 知识库三处疑点核对合入并注册: 知识库正文未改, K-1 主人已定 A, K-3 改法已裁定、随下一版执行; 同日: 12 已合入并上线, M-11 已追认, 两项平台后续搁置, Phase 6.5 行改为已完成)
 
 ---
 
@@ -24,7 +24,7 @@
 | **12 旁枝** 对外内容审查 | ✅ 已合入并上线 (2026-12-22 核对) | 2026-12-10 审查清单中属于本仓的条目已改; 提交 `038d3519` `a986b443` `e4f84337` `d309d1a4` 均在 main 历史中并已推送; 线上 sdtm.bojiangz.com 已带上这些改动 (guide 页存档横幅的文案其后被 13 / 14 改写) | 清单「需要主人决定」的 6 条均已于 2026-12-10 处理, 记录在协调方的待办项; 清单不入库, 存于协调方的待办项附件; 记录 `.work/meta/worklog/phase07_website.md` |
 | **13 旁枝** 多平台部署刷新 (v1.5) | ✅ 已上线 (2026-12-10) | 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 已合入 main; GitHub Release v1.5 (标签指 `7a148406`, 4 个 ZIP); 站点平台页 4 个下载链接已上线; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布 | 主人可选: OWNER_CHECKLIST C5 / D5 (需第二个账号); E2-E4 的操作路径已由 14 的 v1.6 实测走通 (免费档条件未测); F3: tag `v1.5` 已有, 未另打 `v1.5-company-release`; 后续: 按当前 KB 重生四平台包已由 14 旁枝完成 (v1.6, 2026-12-18); 搁置 (主人 2026-12-22 决定先不做): Claude Skills 压到 ≤200 文件、GPT→plugin 迁移; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` |
 | **14 旁枝** 四平台包按当前 KB 重生 (v1.6) | ✅ 已上线 (2026-12-18) | `releases/v1.6/` 由 kb-2026.11.28 重生; Gemini 04 全文修订 + 指令对齐; 四平台实测 16/16; 已合入 main; GitHub Release v1.6 (标签指 `cd48c78e`, 4 个 ZIP, 未设 Latest); 站点平台页 4 个 v1.6 下载链接已上线, sha256 核对一致 | 可选: Claude 09/10 h2/h3 分组标题; Claude 09 修复上平台复测; 复盘 `.work/14_platforms_kb_refresh/RETROSPECTIVE.md` |
-| **15 旁枝** 知识库三处疑点核对 (K-1 / K-2 / K-3) | ✅ 核对完成 (2026-12-22) | 下游 sdtm-rag 抽检记下的三处疑点都对过原文并经独立复核 (规则 D); 知识库正文未改: K-1 (SUPPQUAL 示例 QORIG Derived + QEVAL SPONSOR) 与 K-2 (ch08 「COMBO 1」/ COMBO1) 原文如此, K-3 (`VARIABLE_INDEX.md` 里 RFSTDTC / RFENDTC 的 Type) 是派生的变量索引过期, 现仍是旧值; K-1 另记为观察项 O72; 记录已合入 main | K-1 主人已定 A (2026-12-22: 知识库不动; 抽检口径由下游 sdtm-rag 在重抽之前登记); K-3 的改法仍等 sdtm-rag 确认它是否读索引的 Type / CT 列后由协调方定, 确认之前不重新生成索引、不发版; 候选清单与「要不要进 PDF 笔误登记表」留到真要出下一版知识库时再定 (协调方裁定, bot 受托代裁); 记录 `.work/15_kb_spot_check/CHECK_RECORD.md` |
+| **15 旁枝** 知识库三处疑点核对 (K-1 / K-2 / K-3) | ✅ 核对完成 (2026-12-22) | 下游 sdtm-rag 抽检记下的三处疑点都对过原文并经独立复核 (规则 D); 知识库正文未改: K-1 (SUPPQUAL 示例 QORIG Derived + QEVAL SPONSOR) 与 K-2 (ch08 「COMBO 1」/ COMBO1) 原文如此, K-3 (`VARIABLE_INDEX.md` 里 RFSTDTC / RFENDTC 的 Type) 是派生的变量索引过期, 现仍是旧值; K-1 另记为观察项 O72; 记录已合入 main | K-1 主人已定 A (2026-12-22: 知识库不动; 抽检口径由下游 sdtm-rag 在重抽之前登记); K-3 的改法已裁定为全量重新生成索引 (2026-12-22 协调方裁定, bot 受托代裁, 主人可推翻; sdtm-rag 已回答它不解析索引的 Type / CT 列), 随下一版知识库执行, 现在未改; 候选清单与「要不要进 PDF 笔误登记表」留到真要出下一版知识库时再定 (协调方裁定, bot 受托代裁); 记录 `.work/15_kb_spot_check/CHECK_RECORD.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞
