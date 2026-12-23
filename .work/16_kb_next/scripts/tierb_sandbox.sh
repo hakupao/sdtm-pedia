@@ -18,4 +18,5 @@ done
 OLD=/Volumes/DevSSD/Project/sdtm-pedia
 grep -rlF "$OLD" "$SB/.work/10_tier_b_repair/scripts" | while read -r f; do OLD="$OLD" NEW="$SB" perl -pi -e 's/\Q$ENV{OLD}\E(?![\w-])/$ENV{NEW}/g' "$f"; done
 if grep -rnE "$OLD(/|\"|'|\$)" "$SB/.work/10_tier_b_repair/scripts"; then echo "leftover main-checkout path"; exit 1; fi
+mkdir -p "$SB/.work/10_tier_b_repair/work/scratch/t3"   # 缺这个目录 t3_mutation.sh 会全部假红
 echo "sandbox ready: $SB @ $(git -C "$SB" rev-parse --short HEAD); KB tree $(git -C "$SB" rev-parse HEAD:knowledge_base)"

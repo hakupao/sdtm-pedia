@@ -116,4 +116,40 @@
 APPROVE
 40 行样本和 9 行 ROUTING 改动都与原文一致，改动行以外逐字节未变，剩下的都是不阻塞的小问题。
 
-> 补记 (2026-12-23, 主控): 本次抽检核的是当时 `ROUTING.md` 的 9 行. 之后又改了 4 行 (`ROUTING.md:56`、`:60`, `INDEX.md:167`、`:178`), 由审查方全量复核, 见 `step_03_review.md` 的增量复核. `VARIABLE_INDEX.md` 抽检之后没有再变.
+> 补记 (2026-12-23, 主控): 本次抽检核的是当时 `ROUTING.md` 的 9 行. 之后又改了 4 行 (`ROUTING.md:56`、`:60`, `INDEX.md:167`、`:178`), 由审查方全量复核 (`step_03_review.md` 的增量复核), 又由本抽检方独立核了一遍 (下面原文). `VARIABLE_INDEX.md` 抽检之后没有再变.
+
+---
+
+## Verification Report（增量）
+
+### Verdict
+**Status**: PASS，4 行全部 VERIFIED，0 错
+**Confidence**: high
+**Blockers**: 0
+
+核验对象是 HEAD `7bee9935`，`knowledge_base/` 无未提交改动。没读 `evidence/` 的文件内容和 `NEXT_CANDIDATES.md`。Tests / Types / Build 不适用，没跑。
+
+### Acceptance Criteria
+下表路径省略 `knowledge_base/`；`qN` 指 `terminology/questionnaires/questionnaires_partN.md`，`oN` 指 `terminology/core/other_partN.md`。
+
+| 行 | 判定 | 依据 |
+|---|---|---|
+| ROUTING 56 | VERIFIED | BPI：q4:5。ADAS-COG：q2:5。HAM-D：q20:477。BDI-II 删得对：`questionnaires/` 里没有它的码表，只在 `terminology/core/qs_part1.md:30` 有一个类别值 |
+| ROUTING 60 | VERIFIED，有保留 | 「如何选择 codelist」由 `chapters/ch04_general_assumptions.md` §4.3 回答：655–664、672–674、691（有 CDISC 术语就用，没有则自定）。`chapters/ch10_appendices.md:145–155` 只讲术语的管理、发布和下载，**没讲怎么选**，只算补充。删「extensible 含义」正确 |
+| INDEX 167 | VERIFIED | CV o1:96；MK o2:5；NV o2:113；OE o2:223；RP o4:103；RE o4:287；SC o5:5；SS o5:123；UR o5:141。PE、SR 删得对：o1–o5 里没有这两个域的专用码表，SR 的在 `terminology/core/findings_about.md:423` |
+| INDEX 178 | VERIFIED | ADAS-COG、HAM-D、BPI 同上；EORTC q12:5；SF-36 q38:225、q39:5；UPDRS q41:124。「670」与 43 个文件里的码表标题数一致 |
+
+### Evidence：已核内容没变
+
+| 对象 | 结果 |
+|---|---|
+| `VARIABLE_INDEX.md` | sha1 仍是 `083caaf9f06b0cb34b67dfececf66bffc0142ca9`，与上次报告相同 |
+| `ROUTING.md` 那 9 行 | 没变。现在的 sha1 是 `61a680bb…`；把 56、60 行还原成 `cd9b3bd0` 的原文后，算出的正是上次的 `cce6812029f9a4c5486cb7c92d478d8e2e7fb60e`，所以其余各行逐字节相同 |
+| `INDEX.md` | 相对 `cd9b3bd0` 只有 167、178 两行不同 |
+
+### Gaps
+- **INDEX 167 的域清单不全**：o1–o5 里还有 BE、BS、CE、DA、DD、FT、HO、MH、PC、PP、RELREC、RELSUB 用的码表。列出的都对，但括号读起来像完整清单。改动前就这样。— Risk: low — Suggestion: 补全，或加「such as」。
+
+### Recommendation
+APPROVE
+4 行改后的说法都属实，上次核过的内容没有变动。

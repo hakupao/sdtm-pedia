@@ -156,7 +156,7 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
      CHECK_RECORD.md / evidence/review_verifier.md. 知识库正文未改; 观察项 O72 记在 10_tier_b_repair/work/out_of_scope_findings.md.
 
 16_kb_next/ ── 下一版知识库的准备 (2026-12-23; Tier 2, 只在本地, 未发版)
-     PLAN.md / _progress.json / evidence/ / subagent_prompts/ / scripts/ (指针核对 / 索引比对 / Tier B 沙箱) / RETROSPECTIVE.md.
+     PLAN.md / _progress.json / evidence/ / subagent_prompts/ / scripts/ (指针核对 / 索引比对 / Tier B 沙箱) / RETROSPECTIVE.md / NEXT_CANDIDATES.md (下一版候选) / REPORT.md.
 
 ../archive/jp_delivery/ ── iTMS 納品旁枝 (Chain J) — ⏸ CLOSED 冻结 2026-06-15
      线收口不再更新; 停于 P0 2/4 + 01 v1.1-draft. 历史只读 PLAN.md + EXECUTION_PLAN.md.
