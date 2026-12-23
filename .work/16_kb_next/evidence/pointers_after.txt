@@ -1,0 +1,22 @@
+指针 / 核对项: 687 {'ROUTING.md': 145, 'INDEX.md': 542}
+   INDEX.md COUNT 2
+   INDEX.md LABEL 3
+   INDEX.md OK 537
+   ROUTING.md LABEL 11
+   ROUTING.md OK 134
+LABEL  ROUTING.md:14 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:34 [§标签] VARIABLE_INDEX.md §1 (通用变量)  =>  §1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
+LABEL  ROUTING.md:34 [§标签] VARIABLE_INDEX.md §2 (专属变量)  =>  §2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
+LABEL  ROUTING.md:49 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:54 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:77 [§标签] chapters/ch04_general_assumptions.md §4.2 (result qualifiers)  =>  §4.2 General Variable Assumptions :: "Specify" Values for Result Qualifier Variables
+LABEL  ROUTING.md:79 [§标签] chapters/ch04_general_assumptions.md §4.4 (--DY)  =>  §4.4 Actual and Relative Time Assumptions :: Use of the Study Day Variables
+LABEL  ROUTING.md:169 [§标签] VARIABLE_INDEX.md §1 (通用变量区)  =>  §1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
+LABEL  ROUTING.md:172 [§标签] VARIABLE_INDEX.md §2 (专属变量)  =>  §2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
+LABEL  ROUTING.md:176 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:179 [§标签] chapters/ch01_introduction.md §1.3 (Changes from v3.3)  =>  §1.3 Relationship to Prior CDISC Documents :: changes since SDTMIG v3.3
+LABEL  INDEX.md:88 [域分组] FA ∈ Findings Domains  =>  Findings About
+LABEL  INDEX.md:108 [域分组] SR ∈ Findings Domains  =>  Findings About
+LABEL  INDEX.md:134 [域名] SUPPQUAL | Supplemental Qualifiers  =>  Supplemental Qualifiers for [domain name]
+COUNT  INDEX.md:0 [覆盖] domains/ 下没列进 INDEX 的目录  =>  ['DI']
+COUNT  INDEX.md:4 [数量] Total 293 files  =>  磁盘 296

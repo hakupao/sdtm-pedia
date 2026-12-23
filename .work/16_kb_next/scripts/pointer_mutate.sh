@@ -26,4 +26,9 @@ m 链接目标          INDEX.md '(chapters/ch03_submitting_data.md)' '(chapters
 m 术语区间          INDEX.md '(terminology/core/pk_part4.md)' '(terminology/core/pk_part3.md)'
 m 来源章            INDEX.md 'SDTMIG Ch8' 'SDTMIG Ch9'
 m 目标标题改名      chapters/ch08_relationships.md '## 8.4 Relating' '## 8.10 Relating'
+m 内容_量表          ROUTING.md '(BPI, ADAS-COG' '(BDI-II, ADAS-COG'
+m 内容_量表          INDEX.md 'such as ADAS-COG' 'such as BDI-II, ADAS-COG'
+m 内容_域码表        INDEX.md 'OE, RE, RP' 'OE, PE, RE, RP'
+m 内容_域码表        INDEX.md 'SC, SS, UR' 'SC, SR, SS, UR'
+m 内容_主题          ROUTING.md '(如何选择 codelist)' '(如何选择 codelist, extensible 含义)'
 [ $bad = 0 ] && echo "MUTATION: ALL RED" || echo "MUTATION: 有没红的"; exit $bad

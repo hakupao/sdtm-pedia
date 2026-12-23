@@ -15,3 +15,5 @@
 | 旧校验 `verify_v8_full.py` | `python3 -I .work/04_optimization/scripts/verify_v8_full.py` | 退出码 0 但**检查了 0 条** (还在找中文小节标题, 索引早已改成英文) — 空转的绿, 不能当证据; 由 `index_diff.py` 的全量核代替 |
 
 沙箱第一次没设 `core.abbrev 7`, 台账 md5 是 `50bc2862…`: 差别只在证据字段里短提交号是 8 位还是 7 位; 设好后逐字节相同.
+
+> 补记 (2026-12-23): 上面指针核对的数字 (664 条, WRONG 9, ROUTE 2) 是脚本第一版的. 审查之后补了「内容说法」检查, 按新脚本重算改前为 689 条, WRONG 13, ROUTE 3; `evidence/pointers_before.*` 已换成新脚本的输出.

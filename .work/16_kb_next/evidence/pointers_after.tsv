@@ -1,0 +1,688 @@
+file	line	kind	pointer	verdict	actual
+ROUTING.md	12	链接	[VARIABLE_INDEX.md](VARIABLE_INDEX.md)	OK	目标存在且同名
+ROUTING.md	12	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	13	链接	[INDEX.md](INDEX.md)	OK	目标存在且同名
+ROUTING.md	13	文件	INDEX.md	OK	存在
+ROUTING.md	13	文件模式	domains/{DOMAIN}/	OK	63 域都有
+ROUTING.md	14	链接	[VARIABLE_INDEX.md](VARIABLE_INDEX.md)	OK	目标存在且同名
+ROUTING.md	14	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	14	§标签	VARIABLE_INDEX.md §3 (CT 交叉引用)	LABEL	§3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+ROUTING.md	15	文件模式	domains/{DOMAIN}/spec.md	OK	63 域都有
+ROUTING.md	15	具名小节	Cross References	OK	63/63 域有; 没有的 []
+ROUTING.md	27	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	28	文件模式	domains/{DOMAIN}/spec.md	OK	63 域都有
+ROUTING.md	31	文件模式	domains/{DOMAIN}/spec.md	OK	63 域都有
+ROUTING.md	34	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	34	§标签	VARIABLE_INDEX.md §1 (通用变量)	LABEL	§1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
+ROUTING.md	34	§标签	VARIABLE_INDEX.md §2 (专属变量)	LABEL	§2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
+ROUTING.md	37	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	38	文件	model/02_observation_classes.md	OK	存在
+ROUTING.md	47	文件模式	domains/{DOMAIN}/spec.md	OK	63 域都有
+ROUTING.md	49	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	49	文件模式	spec.md	OK	63 域都有
+ROUTING.md	49	具名小节	Cross References → Controlled Terminology	OK	59/63 域有; 没有的 ['SM', 'TD', 'TE', 'TV'] (其中 ['SM', 'TD', 'TE', 'TV'] 的规格没有 C-code)
+ROUTING.md	49	§标签	VARIABLE_INDEX.md §3 (CT 交叉引用)	LABEL	§3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+ROUTING.md	50	文件模式	spec.md	OK	63 域都有
+ROUTING.md	50	具名小节	Cross References → Controlled Terminology	OK	59/63 域有; 没有的 ['SM', 'TD', 'TE', 'TV'] (其中 ['SM', 'TD', 'TE', 'TV'] 的规格没有 C-code)
+ROUTING.md	51	文件	terminology/	OK	存在
+ROUTING.md	54	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	54	文件模式	spec.md	OK	63 域都有
+ROUTING.md	54	具名小节	Cross References → Controlled Terminology	OK	59/63 域有; 没有的 ['SM', 'TD', 'TE', 'TV'] (其中 ['SM', 'TD', 'TE', 'TV'] 的规格没有 C-code)
+ROUTING.md	54	§标签	VARIABLE_INDEX.md §3 (CT 交叉引用)	LABEL	§3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+ROUTING.md	57	文件	terminology/questionnaires/	OK	存在
+ROUTING.md	58	文件	INDEX.md	OK	存在
+ROUTING.md	58	具名小节	§ Questionnaires Terminology	OK	['Questionnaires Terminology (43 files)']
+ROUTING.md	61	文件	chapters/ch04_general_assumptions.md	OK	存在
+ROUTING.md	61	§标签	chapters/ch04_general_assumptions.md §4.3 (Coding and Controlled Terminology)	OK	§4.3 Coding and Controlled Terminology Assumptions :: Coding and Controlled Terminology Assumptions
+ROUTING.md	62	文件	chapters/ch10_appendices.md	OK	存在
+ROUTING.md	62	§标签	chapters/ch10_appendices.md §Appendix C (Controlled Terminology)	OK	§Appendix C Controlled Terminology :: Controlled Terminology
+ROUTING.md	71	文件模式	domains/{DOMAIN}/assumptions.md	OK	63 域都有
+ROUTING.md	72	文件	chapters/ch04_general_assumptions.md	OK	存在
+ROUTING.md	75	文件	chapters/ch04_general_assumptions.md	OK	存在
+ROUTING.md	76	§标签	chapters/ch04_general_assumptions.md §4.1 (域级假设)	OK	§4.1 General Domain Assumptions :: General Domain Assumptions
+ROUTING.md	76	§标签	chapters/ch04_general_assumptions.md §4.1 (拆分域)	OK	§4.1 General Domain Assumptions :: Splitting Domains
+ROUTING.md	76	§标签	chapters/ch04_general_assumptions.md §4.1 (命名)	OK	§4.1 General Domain Assumptions :: Additional Guidance on Dataset Naming
+ROUTING.md	76	§标签	chapters/ch04_general_assumptions.md §4.1 (Core 定义)	OK	§4.1 General Domain Assumptions :: SDTM Core Designations
+ROUTING.md	76	§标签	chapters/ch04_general_assumptions.md §4.1 (Origin metadata)	OK	§4.1 General Domain Assumptions :: Origin Metadata
+ROUTING.md	76	§标签	chapters/ch04_general_assumptions.md §4.1 (EPOCH)	OK	§4.1 General Domain Assumptions :: EPOCH Variable Guidance
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (变量级假设)	OK	§4.2 General Variable Assumptions :: General Variable Assumptions
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (文本大小写)	OK	§4.2 General Variable Assumptions :: Text Case in Submitted Data
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (自由文本)	OK	§4.2 General Variable Assumptions :: Submitting Free Text from the CRF
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (多值处理)	OK	§4.2 General Variable Assumptions :: Multiple Values for a Variable
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (--OBJ)	OK	§4.2 General Variable Assumptions :: "Specify" Values for --OBJ
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (--CAT)	OK	§4.2 General Variable Assumptions :: --CAT (Category) and --SCAT (Subcategory)—that group records
+ROUTING.md	77	§标签	chapters/ch04_general_assumptions.md §4.2 (result qualifiers)	LABEL	§4.2 General Variable Assumptions :: "Specify" Values for Result Qualifier Variables
+ROUTING.md	78	§标签	chapters/ch04_general_assumptions.md §4.3 (编码与受控术语假设)	OK	§4.3 Coding and Controlled Terminology Assumptions :: Coding and Controlled Terminology Assumptions
+ROUTING.md	78	§标签	chapters/ch04_general_assumptions.md §4.3 (编码)	OK	§4.3 Coding and Controlled Terminology Assumptions :: Coding and Controlled Terminology Assumptions
+ROUTING.md	79	§标签	chapters/ch04_general_assumptions.md §4.4 (时间变量)	OK	§4.4 Actual and Relative Time Assumptions :: Actual and Relative Time Assumptions
+ROUTING.md	79	§标签	chapters/ch04_general_assumptions.md §4.4 (--DTC)	OK	§4.4 Actual and Relative Time Assumptions :: --DTC
+ROUTING.md	79	§标签	chapters/ch04_general_assumptions.md §4.4 (--DY)	LABEL	§4.4 Actual and Relative Time Assumptions :: Use of the Study Day Variables
+ROUTING.md	79	§标签	chapters/ch04_general_assumptions.md §4.4 (--DUR)	OK	§4.4 Actual and Relative Time Assumptions :: Intervals of Time and Use of Duration for --DUR Variables
+ROUTING.md	79	§标签	chapters/ch04_general_assumptions.md §4.4 (reference time points)	OK	§4.4 Actual and Relative Time Assumptions :: reference time point
+ROUTING.md	80	§标签	chapters/ch04_general_assumptions.md §4.5 (其他假设)	OK	§4.5 Other Assumptions :: Other Assumptions
+ROUTING.md	83	文件	model/01_concepts_and_terms.md	OK	存在
+ROUTING.md	86	文件	model/02_observation_classes.md	OK	存在
+ROUTING.md	89	文件	chapters/ch03_submitting_data.md	OK	存在
+ROUTING.md	98	文件	chapters/ch08_relationships.md	OK	存在
+ROUTING.md	99	文件	domains/RELREC/	OK	存在
+ROUTING.md	100	文件模式	spec.md	OK	63 域都有
+ROUTING.md	100	具名小节	Cross References → Related Domains	OK	62/63 域有; 没有的 ['OI']
+ROUTING.md	103	文件	domains/SUPPQUAL/spec.md	OK	存在
+ROUTING.md	103	文件模式	assumptions.md	OK	63 域都有
+ROUTING.md	104	文件	chapters/ch08_relationships.md	OK	存在
+ROUTING.md	104	§标签	chapters/ch08_relationships.md §8.4 (SUPP-- 详细规则)	OK	§8.4 Relating Non-standard Variable Values to a Parent Domain :: Supplemental Qualifiers (SUPP--)
+ROUTING.md	107	文件	domains/RELREC/	OK	存在
+ROUTING.md	108	文件	chapters/ch08_relationships.md	OK	存在
+ROUTING.md	108	§	chapters/ch08_relationships.md §8.2 [问 RELREC 的用法和示例]	OK	§8.2 Relating Peer Records
+ROUTING.md	108	§	chapters/ch08_relationships.md §8.3 [问 RELREC 的用法和示例]	OK	§8.3 Relating Datasets
+ROUTING.md	111	文件	domains/RELSPEC/	OK	存在
+ROUTING.md	112	文件	chapters/ch08_relationships.md	OK	存在
+ROUTING.md	112	§	chapters/ch08_relationships.md §8.8 [问标本关系 (specimen hierarch]	OK	§8.8 Related Specimens (RELSPEC)
+ROUTING.md	115	文件	domains/RELSUB/	OK	存在
+ROUTING.md	116	文件	chapters/ch08_relationships.md	OK	存在
+ROUTING.md	116	§	chapters/ch08_relationships.md §8.7 [问受试者关系 (pooled subjects)]	OK	§8.7 Related Subjects (RELSUB)
+ROUTING.md	125	文件模式	domains/{DOMAIN}/examples.md	OK	63 域都有
+ROUTING.md	128	文件	domains/TA/examples.md	OK	存在
+ROUTING.md	131	文件	domains/TV/examples.md	OK	存在
+ROUTING.md	134	文件	domains/PC/examples.md	OK	存在
+ROUTING.md	134	文件	domains/PP/examples.md	OK	存在
+ROUTING.md	143	文件	model/01_concepts_and_terms.md	OK	存在
+ROUTING.md	144	文件	model/02_observation_classes.md	OK	存在
+ROUTING.md	147	文件	chapters/ch02_fundamentals.md	OK	存在
+ROUTING.md	148	文件	model/02_observation_classes.md	OK	存在
+ROUTING.md	151	文件	model/03_special_purpose_domains.md	OK	存在
+ROUTING.md	154	文件	model/04_associated_persons.md	OK	存在
+ROUTING.md	157	文件	model/05_study_level_data.md	OK	存在
+ROUTING.md	160	文件	model/06_relationship_datasets.md	OK	存在
+ROUTING.md	169	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	169	§标签	VARIABLE_INDEX.md §1 (通用变量区)	LABEL	§1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
+ROUTING.md	172	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	172	§标签	VARIABLE_INDEX.md §2 (专属变量)	LABEL	§2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
+ROUTING.md	173	文件	INDEX.md	OK	存在
+ROUTING.md	176	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	176	§标签	VARIABLE_INDEX.md §3 (CT 交叉引用)	LABEL	§3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+ROUTING.md	179	文件	chapters/ch01_introduction.md	OK	存在
+ROUTING.md	179	§标签	chapters/ch01_introduction.md §1.3 (Changes from v3.3)	LABEL	§1.3 Relationship to Prior CDISC Documents :: changes since SDTMIG v3.3
+ROUTING.md	182	文件	chapters/ch10_appendices.md	OK	存在
+ROUTING.md	182	§标签	chapters/ch10_appendices.md §Appendix B (Glossary)	OK	§Appendix B Glossary and Abbreviations :: Glossary and Abbreviations
+ROUTING.md	191	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	191	文件	INDEX.md	OK	存在
+ROUTING.md	192	文件模式	spec.md	OK	63 域都有
+ROUTING.md	192	文件模式	assumptions.md	OK	63 域都有
+ROUTING.md	193	具名小节	Cross References	OK	63/63 域有; 没有的 []
+ROUTING.md	194	文件	ch04_general_assumptions.md	OK	存在
+ROUTING.md	204	文件模式	spec.md	OK	63 域都有
+ROUTING.md	204	文件模式	domains/{DOMAIN}/spec.md	OK	63 域都有
+ROUTING.md	205	文件模式	assumptions.md	OK	63 域都有
+ROUTING.md	205	文件模式	domains/{DOMAIN}/assumptions.md	OK	63 域都有
+ROUTING.md	206	文件模式	examples.md	OK	63 域都有
+ROUTING.md	206	文件模式	domains/{DOMAIN}/examples.md	OK	63 域都有
+ROUTING.md	207	文件模式	model/*.md	OK	匹配 6 个文件
+ROUTING.md	207	文件模式	model/01-06_*.md	OK	匹配 6 个文件
+ROUTING.md	208	文件模式	chapters/*.md	OK	匹配 6 个文件
+ROUTING.md	208	文件模式	chapters/ch01-10_*.md	OK	匹配 6 个文件
+ROUTING.md	209	类型名	terminology/*.md	OK	同行路径栏 terminology/{category}/*.md
+ROUTING.md	209	文件模式	terminology/{category}/*.md	OK	匹配 91 个文件
+ROUTING.md	210	文件	VARIABLE_INDEX.md	OK	存在
+ROUTING.md	210	文件	knowledge_base/VARIABLE_INDEX.md	OK	存在
+ROUTING.md	211	文件	INDEX.md	OK	存在
+ROUTING.md	211	文件	knowledge_base/INDEX.md	OK	存在
+ROUTING.md	58	数量	questionnaires 43 个分片	OK	43
+ROUTING.md	128	数量	TA 7 个示例, 含 Mermaid	OK	7 个 Example, 24 个 mermaid
+ROUTING.md	210	数量	1523 变量	OK	1523
+ROUTING.md	150	主题	(DM, CO, SE, SV, SM) → model/03_special_purpose_domains.md	OK	各代码都在文件内
+ROUTING.md	156	主题	(TE/TA/TV/TD/TM/TI/TS) → model/05_study_level_data.md	OK	各代码都在文件内
+ROUTING.md	159	主题	(RELREC/SUPP/POOLDEF/RELSUB) → model/06_relationship_datasets.md	OK	各代码都在文件内
+ROUTING.md	82	主题	问变量角色/类型的定义 → model/01_concepts_and_terms.md	OK	### Variable Roles
+ROUTING.md	85	主题	Observation Class 的变量模板 → model/02_observation_classes.md	OK	3\.1\.1 The Interventions(?s:.)*3\.1\.2 The Events(?s:.)*3\.
+ROUTING.md	88	主题	问提交要求 → chapters/ch03_submitting_data.md	OK	Define-XML(?s:.)*Primary Keys
+ROUTING.md	146	主题	问如何创建自定义 domain → chapters/ch02_fundamentals.md	OK	## 2\.6 Creating a New Domain
+ROUTING.md	153	主题	问 Associated Persons 数据 → model/04_associated_persons.md	OK	Associated Persons Data
+ROUTING.md	130	主题	问访视设计示例 → domains/TV/examples.md	OK	## Example|### Example
+ROUTING.md	133	主题	问药代动力学数据示例 → domains/PP/examples.md	OK	PC/examples\.md|shared PP dataset
+ROUTING.md	142	主题	问 SDTM 整体模型概念 → model/01_concepts_and_terms.md	OK	Model Concepts and Terms
+INDEX.md	8	链接	[ROUTING.md](ROUTING.md)	OK	目标存在且同名
+INDEX.md	9	链接	[VARIABLE_INDEX.md](VARIABLE_INDEX.md)	OK	目标存在且同名
+INDEX.md	17	链接	[concepts_and_terms.md](model/01_concepts_and_terms.md)	OK	目标存在且同名
+INDEX.md	17	来源章	model/01_concepts_and_terms.md ← SDTM v2.0 Ch2	OK	# SDTM v2.0 — Sections 1-2: Introduction; Model Concepts and Terms – Organization of the SDTM
+INDEX.md	18	链接	[observation_classes.md](model/02_observation_classes.md)	OK	目标存在且同名
+INDEX.md	18	来源章	model/02_observation_classes.md ← SDTM v2.0 Ch3.1	OK	# SDTM v2.0 — Sections 3-3.1: Study Subject Data; The General Observation Classes
+INDEX.md	18	数量	Interventions (43 vars)	OK	文件里 43
+INDEX.md	18	数量	Events (56 vars)	OK	文件里 56
+INDEX.md	18	数量	Findings (100 vars)	OK	文件里 100
+INDEX.md	18	数量	Identifiers (16 vars)	OK	文件里 16
+INDEX.md	18	数量	Timing (48 vars)	OK	文件里 48
+INDEX.md	19	链接	[special_purpose_domains.md](model/03_special_purpose_domains.md)	OK	目标存在且同名
+INDEX.md	19	来源章	model/03_special_purpose_domains.md ← SDTM v2.0 Ch3.2	OK	# SDTM v2.0 — Chapter 3.2: Special-purpose Domains
+INDEX.md	19	数量	DM (38 vars)	OK	文件里 38
+INDEX.md	19	数量	CO (15 vars)	OK	文件里 15
+INDEX.md	19	数量	SE (13 vars)	OK	文件里 13
+INDEX.md	19	数量	SJ (10 vars)	OK	文件里 10
+INDEX.md	19	数量	SV (16 vars)	OK	文件里 16
+INDEX.md	19	数量	SM (10 vars)	OK	文件里 10
+INDEX.md	20	链接	[associated_persons.md](model/04_associated_persons.md)	OK	目标存在且同名
+INDEX.md	20	来源章	model/04_associated_persons.md ← SDTM v2.0 Ch4	OK	# SDTM v2.0 — Chapter 4: Associated Persons Data
+INDEX.md	21	链接	[study_level_data.md](model/05_study_level_data.md)	OK	目标存在且同名
+INDEX.md	21	来源章	model/05_study_level_data.md ← SDTM v2.0 Ch5	OK	# SDTM v2.0 — Chapter 5: Study-level Data
+INDEX.md	22	链接	[relationship_datasets.md](model/06_relationship_datasets.md)	OK	目标存在且同名
+INDEX.md	22	来源章	model/06_relationship_datasets.md ← SDTM v2.0 Ch6	OK	# SDTM v2.0 — Chapter 6: Datasets for Representing Relationships
+INDEX.md	28	链接	[ch01_introduction.md](chapters/ch01_introduction.md)	OK	目标存在且同名
+INDEX.md	28	来源章	chapters/ch01_introduction.md ← SDTMIG Ch1	OK	# SDTMIG v3.4 — Chapter 1: Introduction
+INDEX.md	29	链接	[ch02_fundamentals.md](chapters/ch02_fundamentals.md)	OK	目标存在且同名
+INDEX.md	29	来源章	chapters/ch02_fundamentals.md ← SDTMIG Ch2	OK	# SDTMIG v3.4 — Chapter 2: Fundamentals of the SDTM
+INDEX.md	30	链接	[ch03_submitting_data.md](chapters/ch03_submitting_data.md)	OK	目标存在且同名
+INDEX.md	30	来源章	chapters/ch03_submitting_data.md ← SDTMIG Ch3	OK	# SDTMIG v3.4 — Chapter 3: Submitting Data in Standard Format
+INDEX.md	31	链接	[ch04_general_assumptions.md](chapters/ch04_general_assumptions.md)	OK	目标存在且同名
+INDEX.md	31	来源章	chapters/ch04_general_assumptions.md ← SDTMIG Ch4	OK	# SDTMIG v3.4 — Chapter 4: Assumptions for Domain Models
+INDEX.md	32	链接	[ch08_relationships.md](chapters/ch08_relationships.md)	OK	目标存在且同名
+INDEX.md	32	来源章	chapters/ch08_relationships.md ← SDTMIG Ch8	OK	# SDTMIG v3.4 — Chapter 8: Representing Relationships and Data
+INDEX.md	33	链接	[ch10_appendices.md](chapters/ch10_appendices.md)	OK	目标存在且同名
+INDEX.md	33	来源章	chapters/ch10_appendices.md ← SDTMIG Ch10	OK	# SDTMIG v3.4 — Chapter 10: Appendices
+INDEX.md	48	链接	[CO](domains/CO/)	OK	目标存在且同名
+INDEX.md	48	链接	[spec](domains/CO/spec.md)	OK	目标存在且同名
+INDEX.md	48	链接	[assumptions](domains/CO/assumptions.md)	OK	目标存在且同名
+INDEX.md	48	链接	[examples](domains/CO/examples.md)	OK	目标存在且同名
+INDEX.md	48	域名	CO | Comments	OK	Comments
+INDEX.md	48	域分组	CO ∈ Special-purpose Domains	OK	Special-Purpose
+INDEX.md	48	域三链接	CO	OK	三链接都在本域目录
+INDEX.md	49	链接	[DM](domains/DM/)	OK	目标存在且同名
+INDEX.md	49	链接	[spec](domains/DM/spec.md)	OK	目标存在且同名
+INDEX.md	49	链接	[assumptions](domains/DM/assumptions.md)	OK	目标存在且同名
+INDEX.md	49	链接	[examples](domains/DM/examples.md)	OK	目标存在且同名
+INDEX.md	49	域名	DM | Demographics	OK	Demographics
+INDEX.md	49	域分组	DM ∈ Special-purpose Domains	OK	Special-Purpose
+INDEX.md	49	域三链接	DM	OK	三链接都在本域目录
+INDEX.md	50	链接	[SE](domains/SE/)	OK	目标存在且同名
+INDEX.md	50	链接	[spec](domains/SE/spec.md)	OK	目标存在且同名
+INDEX.md	50	链接	[assumptions](domains/SE/assumptions.md)	OK	目标存在且同名
+INDEX.md	50	链接	[examples](domains/SE/examples.md)	OK	目标存在且同名
+INDEX.md	50	域名	SE | Subject Elements	OK	Subject Elements
+INDEX.md	50	域分组	SE ∈ Special-purpose Domains	OK	Special-Purpose
+INDEX.md	50	域三链接	SE	OK	三链接都在本域目录
+INDEX.md	51	链接	[SM](domains/SM/)	OK	目标存在且同名
+INDEX.md	51	链接	[spec](domains/SM/spec.md)	OK	目标存在且同名
+INDEX.md	51	链接	[assumptions](domains/SM/assumptions.md)	OK	目标存在且同名
+INDEX.md	51	链接	[examples](domains/SM/examples.md)	OK	目标存在且同名
+INDEX.md	51	域名	SM | Subject Disease Milestones	OK	Subject Disease Milestones
+INDEX.md	51	域分组	SM ∈ Special-purpose Domains	OK	Special-Purpose
+INDEX.md	51	域三链接	SM	OK	三链接都在本域目录
+INDEX.md	52	链接	[SV](domains/SV/)	OK	目标存在且同名
+INDEX.md	52	链接	[spec](domains/SV/spec.md)	OK	目标存在且同名
+INDEX.md	52	链接	[assumptions](domains/SV/assumptions.md)	OK	目标存在且同名
+INDEX.md	52	链接	[examples](domains/SV/examples.md)	OK	目标存在且同名
+INDEX.md	52	域名	SV | Subject Visits	OK	Subject Visits
+INDEX.md	52	域分组	SV ∈ Special-purpose Domains	OK	Special-Purpose
+INDEX.md	52	域三链接	SV	OK	三链接都在本域目录
+INDEX.md	58	链接	[AG](domains/AG/)	OK	目标存在且同名
+INDEX.md	58	链接	[spec](domains/AG/spec.md)	OK	目标存在且同名
+INDEX.md	58	链接	[assumptions](domains/AG/assumptions.md)	OK	目标存在且同名
+INDEX.md	58	链接	[examples](domains/AG/examples.md)	OK	目标存在且同名
+INDEX.md	58	域名	AG | Procedure Agents	OK	Procedure Agents
+INDEX.md	58	域分组	AG ∈ Interventions Domains	OK	Interventions
+INDEX.md	58	域三链接	AG	OK	三链接都在本域目录
+INDEX.md	59	链接	[CM](domains/CM/)	OK	目标存在且同名
+INDEX.md	59	链接	[spec](domains/CM/spec.md)	OK	目标存在且同名
+INDEX.md	59	链接	[assumptions](domains/CM/assumptions.md)	OK	目标存在且同名
+INDEX.md	59	链接	[examples](domains/CM/examples.md)	OK	目标存在且同名
+INDEX.md	59	域名	CM | Concomitant/Prior Medications	OK	Concomitant/Prior Medications
+INDEX.md	59	域分组	CM ∈ Interventions Domains	OK	Interventions
+INDEX.md	59	域三链接	CM	OK	三链接都在本域目录
+INDEX.md	60	链接	[EC](domains/EC/)	OK	目标存在且同名
+INDEX.md	60	链接	[spec](domains/EC/spec.md)	OK	目标存在且同名
+INDEX.md	60	链接	[assumptions](domains/EC/assumptions.md)	OK	目标存在且同名
+INDEX.md	60	链接	[examples](domains/EC/examples.md)	OK	目标存在且同名
+INDEX.md	60	域名	EC | Exposure as Collected	OK	Exposure as Collected
+INDEX.md	60	域分组	EC ∈ Interventions Domains	OK	Interventions
+INDEX.md	60	域三链接	EC	OK	三链接都在本域目录
+INDEX.md	61	链接	[EX](domains/EX/)	OK	目标存在且同名
+INDEX.md	61	链接	[spec](domains/EX/spec.md)	OK	目标存在且同名
+INDEX.md	61	链接	[assumptions](domains/EX/assumptions.md)	OK	目标存在且同名
+INDEX.md	61	链接	[examples](domains/EX/examples.md)	OK	目标存在且同名
+INDEX.md	61	域名	EX | Exposure	OK	Exposure
+INDEX.md	61	域分组	EX ∈ Interventions Domains	OK	Interventions
+INDEX.md	61	域三链接	EX	OK	三链接都在本域目录
+INDEX.md	62	链接	[ML](domains/ML/)	OK	目标存在且同名
+INDEX.md	62	链接	[spec](domains/ML/spec.md)	OK	目标存在且同名
+INDEX.md	62	链接	[assumptions](domains/ML/assumptions.md)	OK	目标存在且同名
+INDEX.md	62	链接	[examples](domains/ML/examples.md)	OK	目标存在且同名
+INDEX.md	62	域名	ML | Meal Data	OK	Meal Data
+INDEX.md	62	域分组	ML ∈ Interventions Domains	OK	Interventions
+INDEX.md	62	域三链接	ML	OK	三链接都在本域目录
+INDEX.md	63	链接	[PR](domains/PR/)	OK	目标存在且同名
+INDEX.md	63	链接	[spec](domains/PR/spec.md)	OK	目标存在且同名
+INDEX.md	63	链接	[assumptions](domains/PR/assumptions.md)	OK	目标存在且同名
+INDEX.md	63	链接	[examples](domains/PR/examples.md)	OK	目标存在且同名
+INDEX.md	63	域名	PR | Procedures	OK	Procedures
+INDEX.md	63	域分组	PR ∈ Interventions Domains	OK	Interventions
+INDEX.md	63	域三链接	PR	OK	三链接都在本域目录
+INDEX.md	64	链接	[SU](domains/SU/)	OK	目标存在且同名
+INDEX.md	64	链接	[spec](domains/SU/spec.md)	OK	目标存在且同名
+INDEX.md	64	链接	[assumptions](domains/SU/assumptions.md)	OK	目标存在且同名
+INDEX.md	64	链接	[examples](domains/SU/examples.md)	OK	目标存在且同名
+INDEX.md	64	域名	SU | Substance Use	OK	Substance Use
+INDEX.md	64	域分组	SU ∈ Interventions Domains	OK	Interventions
+INDEX.md	64	域三链接	SU	OK	三链接都在本域目录
+INDEX.md	70	链接	[AE](domains/AE/)	OK	目标存在且同名
+INDEX.md	70	链接	[spec](domains/AE/spec.md)	OK	目标存在且同名
+INDEX.md	70	链接	[assumptions](domains/AE/assumptions.md)	OK	目标存在且同名
+INDEX.md	70	链接	[examples](domains/AE/examples.md)	OK	目标存在且同名
+INDEX.md	70	域名	AE | Adverse Events	OK	Adverse Events
+INDEX.md	70	域分组	AE ∈ Events Domains	OK	Events
+INDEX.md	70	域三链接	AE	OK	三链接都在本域目录
+INDEX.md	71	链接	[BE](domains/BE/)	OK	目标存在且同名
+INDEX.md	71	链接	[spec](domains/BE/spec.md)	OK	目标存在且同名
+INDEX.md	71	链接	[assumptions](domains/BE/assumptions.md)	OK	目标存在且同名
+INDEX.md	71	链接	[examples](domains/BE/examples.md)	OK	目标存在且同名
+INDEX.md	71	域名	BE | Biospecimen Events	OK	Biospecimen Events
+INDEX.md	71	域分组	BE ∈ Events Domains	OK	Events
+INDEX.md	71	域三链接	BE	OK	三链接都在本域目录
+INDEX.md	72	链接	[CE](domains/CE/)	OK	目标存在且同名
+INDEX.md	72	链接	[spec](domains/CE/spec.md)	OK	目标存在且同名
+INDEX.md	72	链接	[assumptions](domains/CE/assumptions.md)	OK	目标存在且同名
+INDEX.md	72	链接	[examples](domains/CE/examples.md)	OK	目标存在且同名
+INDEX.md	72	域名	CE | Clinical Events	OK	Clinical Events
+INDEX.md	72	域分组	CE ∈ Events Domains	OK	Events
+INDEX.md	72	域三链接	CE	OK	三链接都在本域目录
+INDEX.md	73	链接	[DS](domains/DS/)	OK	目标存在且同名
+INDEX.md	73	链接	[spec](domains/DS/spec.md)	OK	目标存在且同名
+INDEX.md	73	链接	[assumptions](domains/DS/assumptions.md)	OK	目标存在且同名
+INDEX.md	73	链接	[examples](domains/DS/examples.md)	OK	目标存在且同名
+INDEX.md	73	域名	DS | Disposition	OK	Disposition
+INDEX.md	73	域分组	DS ∈ Events Domains	OK	Events
+INDEX.md	73	域三链接	DS	OK	三链接都在本域目录
+INDEX.md	74	链接	[DV](domains/DV/)	OK	目标存在且同名
+INDEX.md	74	链接	[spec](domains/DV/spec.md)	OK	目标存在且同名
+INDEX.md	74	链接	[assumptions](domains/DV/assumptions.md)	OK	目标存在且同名
+INDEX.md	74	链接	[examples](domains/DV/examples.md)	OK	目标存在且同名
+INDEX.md	74	域名	DV | Protocol Deviations	OK	Protocol Deviations
+INDEX.md	74	域分组	DV ∈ Events Domains	OK	Events
+INDEX.md	74	域三链接	DV	OK	三链接都在本域目录
+INDEX.md	75	链接	[HO](domains/HO/)	OK	目标存在且同名
+INDEX.md	75	链接	[spec](domains/HO/spec.md)	OK	目标存在且同名
+INDEX.md	75	链接	[assumptions](domains/HO/assumptions.md)	OK	目标存在且同名
+INDEX.md	75	链接	[examples](domains/HO/examples.md)	OK	目标存在且同名
+INDEX.md	75	域名	HO | Healthcare Encounters	OK	Healthcare Encounters
+INDEX.md	75	域分组	HO ∈ Events Domains	OK	Events
+INDEX.md	75	域三链接	HO	OK	三链接都在本域目录
+INDEX.md	76	链接	[MH](domains/MH/)	OK	目标存在且同名
+INDEX.md	76	链接	[spec](domains/MH/spec.md)	OK	目标存在且同名
+INDEX.md	76	链接	[assumptions](domains/MH/assumptions.md)	OK	目标存在且同名
+INDEX.md	76	链接	[examples](domains/MH/examples.md)	OK	目标存在且同名
+INDEX.md	76	域名	MH | Medical History	OK	Medical History
+INDEX.md	76	域分组	MH ∈ Events Domains	OK	Events
+INDEX.md	76	域三链接	MH	OK	三链接都在本域目录
+INDEX.md	82	链接	[BS](domains/BS/)	OK	目标存在且同名
+INDEX.md	82	链接	[spec](domains/BS/spec.md)	OK	目标存在且同名
+INDEX.md	82	链接	[assumptions](domains/BS/assumptions.md)	OK	目标存在且同名
+INDEX.md	82	链接	[examples](domains/BS/examples.md)	OK	目标存在且同名
+INDEX.md	82	域名	BS | Biospecimen Findings	OK	Biospecimen Findings
+INDEX.md	82	域分组	BS ∈ Findings Domains	OK	Findings
+INDEX.md	82	域三链接	BS	OK	三链接都在本域目录
+INDEX.md	83	链接	[CP](domains/CP/)	OK	目标存在且同名
+INDEX.md	83	链接	[spec](domains/CP/spec.md)	OK	目标存在且同名
+INDEX.md	83	链接	[assumptions](domains/CP/assumptions.md)	OK	目标存在且同名
+INDEX.md	83	链接	[examples](domains/CP/examples.md)	OK	目标存在且同名
+INDEX.md	83	域名	CP | Cell Phenotype Findings	OK	Cell Phenotype Findings
+INDEX.md	83	域分组	CP ∈ Findings Domains	OK	Findings
+INDEX.md	83	域三链接	CP	OK	三链接都在本域目录
+INDEX.md	84	链接	[CV](domains/CV/)	OK	目标存在且同名
+INDEX.md	84	链接	[spec](domains/CV/spec.md)	OK	目标存在且同名
+INDEX.md	84	链接	[assumptions](domains/CV/assumptions.md)	OK	目标存在且同名
+INDEX.md	84	链接	[examples](domains/CV/examples.md)	OK	目标存在且同名
+INDEX.md	84	域名	CV | Cardiovascular System Findings	OK	Cardiovascular System Findings
+INDEX.md	84	域分组	CV ∈ Findings Domains	OK	Findings
+INDEX.md	84	域三链接	CV	OK	三链接都在本域目录
+INDEX.md	85	链接	[DA](domains/DA/)	OK	目标存在且同名
+INDEX.md	85	链接	[spec](domains/DA/spec.md)	OK	目标存在且同名
+INDEX.md	85	链接	[assumptions](domains/DA/assumptions.md)	OK	目标存在且同名
+INDEX.md	85	链接	[examples](domains/DA/examples.md)	OK	目标存在且同名
+INDEX.md	85	域名	DA | Product Accountability	OK	Product Accountability
+INDEX.md	85	域分组	DA ∈ Findings Domains	OK	Findings
+INDEX.md	85	域三链接	DA	OK	三链接都在本域目录
+INDEX.md	86	链接	[DD](domains/DD/)	OK	目标存在且同名
+INDEX.md	86	链接	[spec](domains/DD/spec.md)	OK	目标存在且同名
+INDEX.md	86	链接	[assumptions](domains/DD/assumptions.md)	OK	目标存在且同名
+INDEX.md	86	链接	[examples](domains/DD/examples.md)	OK	目标存在且同名
+INDEX.md	86	域名	DD | Death Details	OK	Death Details
+INDEX.md	86	域分组	DD ∈ Findings Domains	OK	Findings
+INDEX.md	86	域三链接	DD	OK	三链接都在本域目录
+INDEX.md	87	链接	[EG](domains/EG/)	OK	目标存在且同名
+INDEX.md	87	链接	[spec](domains/EG/spec.md)	OK	目标存在且同名
+INDEX.md	87	链接	[assumptions](domains/EG/assumptions.md)	OK	目标存在且同名
+INDEX.md	87	链接	[examples](domains/EG/examples.md)	OK	目标存在且同名
+INDEX.md	87	域名	EG | ECG Test Results	OK	ECG Test Results
+INDEX.md	87	域分组	EG ∈ Findings Domains	OK	Findings
+INDEX.md	87	域三链接	EG	OK	三链接都在本域目录
+INDEX.md	88	链接	[FA](domains/FA/)	OK	目标存在且同名
+INDEX.md	88	链接	[spec](domains/FA/spec.md)	OK	目标存在且同名
+INDEX.md	88	链接	[assumptions](domains/FA/assumptions.md)	OK	目标存在且同名
+INDEX.md	88	链接	[examples](domains/FA/examples.md)	OK	目标存在且同名
+INDEX.md	88	域名	FA | Findings About Events or Interventions	OK	Findings About Events or Interventions
+INDEX.md	88	域分组	FA ∈ Findings Domains	LABEL	Findings About
+INDEX.md	88	域三链接	FA	OK	三链接都在本域目录
+INDEX.md	89	链接	[FT](domains/FT/)	OK	目标存在且同名
+INDEX.md	89	链接	[spec](domains/FT/spec.md)	OK	目标存在且同名
+INDEX.md	89	链接	[assumptions](domains/FT/assumptions.md)	OK	目标存在且同名
+INDEX.md	89	链接	[examples](domains/FT/examples.md)	OK	目标存在且同名
+INDEX.md	89	域名	FT | Functional Tests	OK	Functional Tests
+INDEX.md	89	域分组	FT ∈ Findings Domains	OK	Findings
+INDEX.md	89	域三链接	FT	OK	三链接都在本域目录
+INDEX.md	90	链接	[GF](domains/GF/)	OK	目标存在且同名
+INDEX.md	90	链接	[spec](domains/GF/spec.md)	OK	目标存在且同名
+INDEX.md	90	链接	[assumptions](domains/GF/assumptions.md)	OK	目标存在且同名
+INDEX.md	90	链接	[examples](domains/GF/examples.md)	OK	目标存在且同名
+INDEX.md	90	域名	GF | Genomics Findings	OK	Genomics Findings
+INDEX.md	90	域分组	GF ∈ Findings Domains	OK	Findings
+INDEX.md	90	域三链接	GF	OK	三链接都在本域目录
+INDEX.md	91	链接	[IE](domains/IE/)	OK	目标存在且同名
+INDEX.md	91	链接	[spec](domains/IE/spec.md)	OK	目标存在且同名
+INDEX.md	91	链接	[assumptions](domains/IE/assumptions.md)	OK	目标存在且同名
+INDEX.md	91	链接	[examples](domains/IE/examples.md)	OK	目标存在且同名
+INDEX.md	91	域名	IE | Inclusion/Exclusion Criteria Not Met	OK	Inclusion/Exclusion Criteria Not Met
+INDEX.md	91	域分组	IE ∈ Findings Domains	OK	Findings
+INDEX.md	91	域三链接	IE	OK	三链接都在本域目录
+INDEX.md	92	链接	[IS](domains/IS/)	OK	目标存在且同名
+INDEX.md	92	链接	[spec](domains/IS/spec.md)	OK	目标存在且同名
+INDEX.md	92	链接	[assumptions](domains/IS/assumptions.md)	OK	目标存在且同名
+INDEX.md	92	链接	[examples](domains/IS/examples.md)	OK	目标存在且同名
+INDEX.md	92	域名	IS | Immunogenicity Specimen Assessments	OK	Immunogenicity Specimen Assessments
+INDEX.md	92	域分组	IS ∈ Findings Domains	OK	Findings
+INDEX.md	92	域三链接	IS	OK	三链接都在本域目录
+INDEX.md	93	链接	[LB](domains/LB/)	OK	目标存在且同名
+INDEX.md	93	链接	[spec](domains/LB/spec.md)	OK	目标存在且同名
+INDEX.md	93	链接	[assumptions](domains/LB/assumptions.md)	OK	目标存在且同名
+INDEX.md	93	链接	[examples](domains/LB/examples.md)	OK	目标存在且同名
+INDEX.md	93	域名	LB | Laboratory Test Results	OK	Laboratory Test Results
+INDEX.md	93	域分组	LB ∈ Findings Domains	OK	Findings
+INDEX.md	93	域三链接	LB	OK	三链接都在本域目录
+INDEX.md	94	链接	[MB](domains/MB/)	OK	目标存在且同名
+INDEX.md	94	链接	[spec](domains/MB/spec.md)	OK	目标存在且同名
+INDEX.md	94	链接	[assumptions](domains/MB/assumptions.md)	OK	目标存在且同名
+INDEX.md	94	链接	[examples](domains/MB/examples.md)	OK	目标存在且同名
+INDEX.md	94	域名	MB | Microbiology Specimen	OK	Microbiology Specimen
+INDEX.md	94	域分组	MB ∈ Findings Domains	OK	Findings
+INDEX.md	94	域三链接	MB	OK	三链接都在本域目录
+INDEX.md	95	链接	[MI](domains/MI/)	OK	目标存在且同名
+INDEX.md	95	链接	[spec](domains/MI/spec.md)	OK	目标存在且同名
+INDEX.md	95	链接	[assumptions](domains/MI/assumptions.md)	OK	目标存在且同名
+INDEX.md	95	链接	[examples](domains/MI/examples.md)	OK	目标存在且同名
+INDEX.md	95	域名	MI | Microscopic Findings	OK	Microscopic Findings
+INDEX.md	95	域分组	MI ∈ Findings Domains	OK	Findings
+INDEX.md	95	域三链接	MI	OK	三链接都在本域目录
+INDEX.md	96	链接	[MK](domains/MK/)	OK	目标存在且同名
+INDEX.md	96	链接	[spec](domains/MK/spec.md)	OK	目标存在且同名
+INDEX.md	96	链接	[assumptions](domains/MK/assumptions.md)	OK	目标存在且同名
+INDEX.md	96	链接	[examples](domains/MK/examples.md)	OK	目标存在且同名
+INDEX.md	96	域名	MK | Musculoskeletal System Findings	OK	Musculoskeletal System Findings
+INDEX.md	96	域分组	MK ∈ Findings Domains	OK	Findings
+INDEX.md	96	域三链接	MK	OK	三链接都在本域目录
+INDEX.md	97	链接	[MS](domains/MS/)	OK	目标存在且同名
+INDEX.md	97	链接	[spec](domains/MS/spec.md)	OK	目标存在且同名
+INDEX.md	97	链接	[assumptions](domains/MS/assumptions.md)	OK	目标存在且同名
+INDEX.md	97	链接	[examples](domains/MS/examples.md)	OK	目标存在且同名
+INDEX.md	97	域名	MS | Microbiology Susceptibility	OK	Microbiology Susceptibility
+INDEX.md	97	域分组	MS ∈ Findings Domains	OK	Findings
+INDEX.md	97	域三链接	MS	OK	三链接都在本域目录
+INDEX.md	98	链接	[NV](domains/NV/)	OK	目标存在且同名
+INDEX.md	98	链接	[spec](domains/NV/spec.md)	OK	目标存在且同名
+INDEX.md	98	链接	[assumptions](domains/NV/assumptions.md)	OK	目标存在且同名
+INDEX.md	98	链接	[examples](domains/NV/examples.md)	OK	目标存在且同名
+INDEX.md	98	域名	NV | Nervous System Findings	OK	Nervous System Findings
+INDEX.md	98	域分组	NV ∈ Findings Domains	OK	Findings
+INDEX.md	98	域三链接	NV	OK	三链接都在本域目录
+INDEX.md	99	链接	[OE](domains/OE/)	OK	目标存在且同名
+INDEX.md	99	链接	[spec](domains/OE/spec.md)	OK	目标存在且同名
+INDEX.md	99	链接	[assumptions](domains/OE/assumptions.md)	OK	目标存在且同名
+INDEX.md	99	链接	[examples](domains/OE/examples.md)	OK	目标存在且同名
+INDEX.md	99	域名	OE | Ophthalmic Examinations	OK	Ophthalmic Examinations
+INDEX.md	99	域分组	OE ∈ Findings Domains	OK	Findings
+INDEX.md	99	域三链接	OE	OK	三链接都在本域目录
+INDEX.md	100	链接	[PC](domains/PC/)	OK	目标存在且同名
+INDEX.md	100	链接	[spec](domains/PC/spec.md)	OK	目标存在且同名
+INDEX.md	100	链接	[assumptions](domains/PC/assumptions.md)	OK	目标存在且同名
+INDEX.md	100	链接	[examples](domains/PC/examples.md)	OK	目标存在且同名
+INDEX.md	100	域名	PC | Pharmacokinetics Concentrations	OK	Pharmacokinetics Concentrations
+INDEX.md	100	域分组	PC ∈ Findings Domains	OK	Findings
+INDEX.md	100	域三链接	PC	OK	三链接都在本域目录
+INDEX.md	101	链接	[PE](domains/PE/)	OK	目标存在且同名
+INDEX.md	101	链接	[spec](domains/PE/spec.md)	OK	目标存在且同名
+INDEX.md	101	链接	[assumptions](domains/PE/assumptions.md)	OK	目标存在且同名
+INDEX.md	101	链接	[examples](domains/PE/examples.md)	OK	目标存在且同名
+INDEX.md	101	域名	PE | Physical Examination	OK	Physical Examination
+INDEX.md	101	域分组	PE ∈ Findings Domains	OK	Findings
+INDEX.md	101	域三链接	PE	OK	三链接都在本域目录
+INDEX.md	102	链接	[PP](domains/PP/)	OK	目标存在且同名
+INDEX.md	102	链接	[spec](domains/PP/spec.md)	OK	目标存在且同名
+INDEX.md	102	链接	[assumptions](domains/PP/assumptions.md)	OK	目标存在且同名
+INDEX.md	102	链接	[examples](domains/PP/examples.md)	OK	目标存在且同名
+INDEX.md	102	域名	PP | Pharmacokinetics Parameters	OK	Pharmacokinetics Parameters
+INDEX.md	102	域分组	PP ∈ Findings Domains	OK	Findings
+INDEX.md	102	域三链接	PP	OK	三链接都在本域目录
+INDEX.md	103	链接	[QS](domains/QS/)	OK	目标存在且同名
+INDEX.md	103	链接	[spec](domains/QS/spec.md)	OK	目标存在且同名
+INDEX.md	103	链接	[assumptions](domains/QS/assumptions.md)	OK	目标存在且同名
+INDEX.md	103	链接	[examples](domains/QS/examples.md)	OK	目标存在且同名
+INDEX.md	103	域名	QS | Questionnaires	OK	Questionnaires
+INDEX.md	103	域分组	QS ∈ Findings Domains	OK	Findings
+INDEX.md	103	域三链接	QS	OK	三链接都在本域目录
+INDEX.md	104	链接	[RE](domains/RE/)	OK	目标存在且同名
+INDEX.md	104	链接	[spec](domains/RE/spec.md)	OK	目标存在且同名
+INDEX.md	104	链接	[assumptions](domains/RE/assumptions.md)	OK	目标存在且同名
+INDEX.md	104	链接	[examples](domains/RE/examples.md)	OK	目标存在且同名
+INDEX.md	104	域名	RE | Respiratory System Findings	OK	Respiratory System Findings
+INDEX.md	104	域分组	RE ∈ Findings Domains	OK	Findings
+INDEX.md	104	域三链接	RE	OK	三链接都在本域目录
+INDEX.md	105	链接	[RP](domains/RP/)	OK	目标存在且同名
+INDEX.md	105	链接	[spec](domains/RP/spec.md)	OK	目标存在且同名
+INDEX.md	105	链接	[assumptions](domains/RP/assumptions.md)	OK	目标存在且同名
+INDEX.md	105	链接	[examples](domains/RP/examples.md)	OK	目标存在且同名
+INDEX.md	105	域名	RP | Reproductive System Findings	OK	Reproductive System Findings
+INDEX.md	105	域分组	RP ∈ Findings Domains	OK	Findings
+INDEX.md	105	域三链接	RP	OK	三链接都在本域目录
+INDEX.md	106	链接	[RS](domains/RS/)	OK	目标存在且同名
+INDEX.md	106	链接	[spec](domains/RS/spec.md)	OK	目标存在且同名
+INDEX.md	106	链接	[assumptions](domains/RS/assumptions.md)	OK	目标存在且同名
+INDEX.md	106	链接	[examples](domains/RS/examples.md)	OK	目标存在且同名
+INDEX.md	106	域名	RS | Disease Response and Clin Classification	OK	Disease Response and Clin Classification
+INDEX.md	106	域分组	RS ∈ Findings Domains	OK	Findings
+INDEX.md	106	域三链接	RS	OK	三链接都在本域目录
+INDEX.md	107	链接	[SC](domains/SC/)	OK	目标存在且同名
+INDEX.md	107	链接	[spec](domains/SC/spec.md)	OK	目标存在且同名
+INDEX.md	107	链接	[assumptions](domains/SC/assumptions.md)	OK	目标存在且同名
+INDEX.md	107	链接	[examples](domains/SC/examples.md)	OK	目标存在且同名
+INDEX.md	107	域名	SC | Subject Characteristics	OK	Subject Characteristics
+INDEX.md	107	域分组	SC ∈ Findings Domains	OK	Findings
+INDEX.md	107	域三链接	SC	OK	三链接都在本域目录
+INDEX.md	108	链接	[SR](domains/SR/)	OK	目标存在且同名
+INDEX.md	108	链接	[spec](domains/SR/spec.md)	OK	目标存在且同名
+INDEX.md	108	链接	[assumptions](domains/SR/assumptions.md)	OK	目标存在且同名
+INDEX.md	108	链接	[examples](domains/SR/examples.md)	OK	目标存在且同名
+INDEX.md	108	域名	SR | Skin Response	OK	Skin Response
+INDEX.md	108	域分组	SR ∈ Findings Domains	LABEL	Findings About
+INDEX.md	108	域三链接	SR	OK	三链接都在本域目录
+INDEX.md	109	链接	[SS](domains/SS/)	OK	目标存在且同名
+INDEX.md	109	链接	[spec](domains/SS/spec.md)	OK	目标存在且同名
+INDEX.md	109	链接	[assumptions](domains/SS/assumptions.md)	OK	目标存在且同名
+INDEX.md	109	链接	[examples](domains/SS/examples.md)	OK	目标存在且同名
+INDEX.md	109	域名	SS | Subject Status	OK	Subject Status
+INDEX.md	109	域分组	SS ∈ Findings Domains	OK	Findings
+INDEX.md	109	域三链接	SS	OK	三链接都在本域目录
+INDEX.md	110	链接	[TR](domains/TR/)	OK	目标存在且同名
+INDEX.md	110	链接	[spec](domains/TR/spec.md)	OK	目标存在且同名
+INDEX.md	110	链接	[assumptions](domains/TR/assumptions.md)	OK	目标存在且同名
+INDEX.md	110	链接	[examples](domains/TR/examples.md)	OK	目标存在且同名
+INDEX.md	110	域名	TR | Tumor/Lesion Results	OK	Tumor/Lesion Results
+INDEX.md	110	域分组	TR ∈ Findings Domains	OK	Findings
+INDEX.md	110	域三链接	TR	OK	三链接都在本域目录
+INDEX.md	111	链接	[TU](domains/TU/)	OK	目标存在且同名
+INDEX.md	111	链接	[spec](domains/TU/spec.md)	OK	目标存在且同名
+INDEX.md	111	链接	[assumptions](domains/TU/assumptions.md)	OK	目标存在且同名
+INDEX.md	111	链接	[examples](domains/TU/examples.md)	OK	目标存在且同名
+INDEX.md	111	域名	TU | Tumor/Lesion Identification	OK	Tumor/Lesion Identification
+INDEX.md	111	域分组	TU ∈ Findings Domains	OK	Findings
+INDEX.md	111	域三链接	TU	OK	三链接都在本域目录
+INDEX.md	112	链接	[UR](domains/UR/)	OK	目标存在且同名
+INDEX.md	112	链接	[spec](domains/UR/spec.md)	OK	目标存在且同名
+INDEX.md	112	链接	[assumptions](domains/UR/assumptions.md)	OK	目标存在且同名
+INDEX.md	112	链接	[examples](domains/UR/examples.md)	OK	目标存在且同名
+INDEX.md	112	域名	UR | Urinary System Findings	OK	Urinary System Findings
+INDEX.md	112	域分组	UR ∈ Findings Domains	OK	Findings
+INDEX.md	112	域三链接	UR	OK	三链接都在本域目录
+INDEX.md	113	链接	[VS](domains/VS/)	OK	目标存在且同名
+INDEX.md	113	链接	[spec](domains/VS/spec.md)	OK	目标存在且同名
+INDEX.md	113	链接	[assumptions](domains/VS/assumptions.md)	OK	目标存在且同名
+INDEX.md	113	链接	[examples](domains/VS/examples.md)	OK	目标存在且同名
+INDEX.md	113	域名	VS | Vital Signs	OK	Vital Signs
+INDEX.md	113	域分组	VS ∈ Findings Domains	OK	Findings
+INDEX.md	113	域三链接	VS	OK	三链接都在本域目录
+INDEX.md	119	链接	[TA](domains/TA/)	OK	目标存在且同名
+INDEX.md	119	链接	[spec](domains/TA/spec.md)	OK	目标存在且同名
+INDEX.md	119	链接	[assumptions](domains/TA/assumptions.md)	OK	目标存在且同名
+INDEX.md	119	链接	[examples](domains/TA/examples.md)	OK	目标存在且同名
+INDEX.md	119	域名	TA | Trial Arms	OK	Trial Arms
+INDEX.md	119	域分组	TA ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	119	域三链接	TA	OK	三链接都在本域目录
+INDEX.md	120	链接	[TD](domains/TD/)	OK	目标存在且同名
+INDEX.md	120	链接	[spec](domains/TD/spec.md)	OK	目标存在且同名
+INDEX.md	120	链接	[assumptions](domains/TD/assumptions.md)	OK	目标存在且同名
+INDEX.md	120	链接	[examples](domains/TD/examples.md)	OK	目标存在且同名
+INDEX.md	120	域名	TD | Trial Disease Assessments	OK	Trial Disease Assessments
+INDEX.md	120	域分组	TD ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	120	域三链接	TD	OK	三链接都在本域目录
+INDEX.md	121	链接	[TE](domains/TE/)	OK	目标存在且同名
+INDEX.md	121	链接	[spec](domains/TE/spec.md)	OK	目标存在且同名
+INDEX.md	121	链接	[assumptions](domains/TE/assumptions.md)	OK	目标存在且同名
+INDEX.md	121	链接	[examples](domains/TE/examples.md)	OK	目标存在且同名
+INDEX.md	121	域名	TE | Trial Elements	OK	Trial Elements
+INDEX.md	121	域分组	TE ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	121	域三链接	TE	OK	三链接都在本域目录
+INDEX.md	122	链接	[TI](domains/TI/)	OK	目标存在且同名
+INDEX.md	122	链接	[spec](domains/TI/spec.md)	OK	目标存在且同名
+INDEX.md	122	链接	[assumptions](domains/TI/assumptions.md)	OK	目标存在且同名
+INDEX.md	122	链接	[examples](domains/TI/examples.md)	OK	目标存在且同名
+INDEX.md	122	域名	TI | Trial Inclusion/Exclusion Criteria	OK	Trial Inclusion/Exclusion Criteria
+INDEX.md	122	域分组	TI ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	122	域三链接	TI	OK	三链接都在本域目录
+INDEX.md	123	链接	[TM](domains/TM/)	OK	目标存在且同名
+INDEX.md	123	链接	[spec](domains/TM/spec.md)	OK	目标存在且同名
+INDEX.md	123	链接	[assumptions](domains/TM/assumptions.md)	OK	目标存在且同名
+INDEX.md	123	链接	[examples](domains/TM/examples.md)	OK	目标存在且同名
+INDEX.md	123	域名	TM | Trial Disease Milestones	OK	Trial Disease Milestones
+INDEX.md	123	域分组	TM ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	123	域三链接	TM	OK	三链接都在本域目录
+INDEX.md	124	链接	[TS](domains/TS/)	OK	目标存在且同名
+INDEX.md	124	链接	[spec](domains/TS/spec.md)	OK	目标存在且同名
+INDEX.md	124	链接	[assumptions](domains/TS/assumptions.md)	OK	目标存在且同名
+INDEX.md	124	链接	[examples](domains/TS/examples.md)	OK	目标存在且同名
+INDEX.md	124	域名	TS | Trial Summary	OK	Trial Summary
+INDEX.md	124	域分组	TS ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	124	域三链接	TS	OK	三链接都在本域目录
+INDEX.md	125	链接	[TV](domains/TV/)	OK	目标存在且同名
+INDEX.md	125	链接	[spec](domains/TV/spec.md)	OK	目标存在且同名
+INDEX.md	125	链接	[assumptions](domains/TV/assumptions.md)	OK	目标存在且同名
+INDEX.md	125	链接	[examples](domains/TV/examples.md)	OK	目标存在且同名
+INDEX.md	125	域名	TV | Trial Visits	OK	Trial Visits
+INDEX.md	125	域分组	TV ∈ Trial Design Domains	OK	Trial Design
+INDEX.md	125	域三链接	TV	OK	三链接都在本域目录
+INDEX.md	131	链接	[RELREC](domains/RELREC/)	OK	目标存在且同名
+INDEX.md	131	链接	[spec](domains/RELREC/spec.md)	OK	目标存在且同名
+INDEX.md	131	链接	[assumptions](domains/RELREC/assumptions.md)	OK	目标存在且同名
+INDEX.md	131	链接	[examples](domains/RELREC/examples.md)	OK	目标存在且同名
+INDEX.md	131	域名	RELREC | Related Records	OK	Related Records
+INDEX.md	131	域分组	RELREC ∈ Relationship Domains	OK	Relationship
+INDEX.md	131	域三链接	RELREC	OK	三链接都在本域目录
+INDEX.md	132	链接	[RELSPEC](domains/RELSPEC/)	OK	目标存在且同名
+INDEX.md	132	链接	[spec](domains/RELSPEC/spec.md)	OK	目标存在且同名
+INDEX.md	132	链接	[assumptions](domains/RELSPEC/assumptions.md)	OK	目标存在且同名
+INDEX.md	132	链接	[examples](domains/RELSPEC/examples.md)	OK	目标存在且同名
+INDEX.md	132	域名	RELSPEC | Related Specimens	OK	Related Specimens
+INDEX.md	132	域分组	RELSPEC ∈ Relationship Domains	OK	Relationship
+INDEX.md	132	域三链接	RELSPEC	OK	三链接都在本域目录
+INDEX.md	133	链接	[RELSUB](domains/RELSUB/)	OK	目标存在且同名
+INDEX.md	133	链接	[spec](domains/RELSUB/spec.md)	OK	目标存在且同名
+INDEX.md	133	链接	[assumptions](domains/RELSUB/assumptions.md)	OK	目标存在且同名
+INDEX.md	133	链接	[examples](domains/RELSUB/examples.md)	OK	目标存在且同名
+INDEX.md	133	域名	RELSUB | Related Subjects	OK	Related Subjects
+INDEX.md	133	域分组	RELSUB ∈ Relationship Domains	OK	Relationship
+INDEX.md	133	域三链接	RELSUB	OK	三链接都在本域目录
+INDEX.md	134	链接	[SUPPQUAL](domains/SUPPQUAL/)	OK	目标存在且同名
+INDEX.md	134	链接	[spec](domains/SUPPQUAL/spec.md)	OK	目标存在且同名
+INDEX.md	134	链接	[assumptions](domains/SUPPQUAL/assumptions.md)	OK	目标存在且同名
+INDEX.md	134	链接	[examples](domains/SUPPQUAL/examples.md)	OK	目标存在且同名
+INDEX.md	134	域名	SUPPQUAL | Supplemental Qualifiers	LABEL	Supplemental Qualifiers for [domain name]
+INDEX.md	134	域分组	SUPPQUAL ∈ Relationship Domains	OK	Relationship
+INDEX.md	134	域三链接	SUPPQUAL	OK	三链接都在本域目录
+INDEX.md	140	链接	[OI](domains/OI/)	OK	目标存在且同名
+INDEX.md	140	链接	[spec](domains/OI/spec.md)	OK	目标存在且同名
+INDEX.md	140	链接	[assumptions](domains/OI/assumptions.md)	OK	目标存在且同名
+INDEX.md	140	链接	[examples](domains/OI/examples.md)	OK	目标存在且同名
+INDEX.md	140	域名	OI | Non-host Organism Identifiers	OK	Non-host Organism Identifiers
+INDEX.md	140	域分组	OI ∈ Study Reference Domains	OK	Study Reference
+INDEX.md	140	域三链接	OI	OK	三链接都在本域目录
+INDEX.md	152	链接	[ae.md](terminology/core/ae.md)	OK	目标存在且同名
+INDEX.md	153	链接	[cp_part1.md](terminology/core/cp_part1.md)	OK	目标存在且同名
+INDEX.md	153	链接	[cp_part2.md](terminology/core/cp_part2.md)	OK	目标存在且同名
+INDEX.md	154	链接	[disposition.md](terminology/core/disposition.md)	OK	目标存在且同名
+INDEX.md	155	链接	[dm.md](terminology/core/dm.md)	OK	目标存在且同名
+INDEX.md	156	链接	[eg_part1.md](terminology/core/eg_part1.md)	OK	目标存在且同名
+INDEX.md	156	链接	[eg_part3.md](terminology/core/eg_part3.md)	OK	目标存在且同名
+INDEX.md	156	区间	terminology/core/eg_part1–3	OK	磁盘上 1–3 共 3
+INDEX.md	157	链接	[findings_about.md](terminology/core/findings_about.md)	OK	目标存在且同名
+INDEX.md	158	链接	[general_part1.md](terminology/core/general_part1.md)	OK	目标存在且同名
+INDEX.md	158	链接	[general_part5.md](terminology/core/general_part5.md)	OK	目标存在且同名
+INDEX.md	158	区间	terminology/core/general_part1–5	OK	磁盘上 1–5 共 5
+INDEX.md	159	链接	[gf.md](terminology/core/gf.md)	OK	目标存在且同名
+INDEX.md	160	链接	[interventions.md](terminology/core/interventions.md)	OK	目标存在且同名
+INDEX.md	161	链接	[is_domain_part1.md](terminology/core/is_domain_part1.md)	OK	目标存在且同名
+INDEX.md	161	链接	[is_domain_part2.md](terminology/core/is_domain_part2.md)	OK	目标存在且同名
+INDEX.md	162	链接	[lb_part1.md](terminology/core/lb_part1.md)	OK	目标存在且同名
+INDEX.md	162	链接	[lb_part4.md](terminology/core/lb_part4.md)	OK	目标存在且同名
+INDEX.md	162	区间	terminology/core/lb_part1–4	OK	磁盘上 1–4 共 4
+INDEX.md	163	链接	[mi.md](terminology/core/mi.md)	OK	目标存在且同名
+INDEX.md	164	链接	[microbiology_part1.md](terminology/core/microbiology_part1.md)	OK	目标存在且同名
+INDEX.md	164	链接	[microbiology_part3.md](terminology/core/microbiology_part3.md)	OK	目标存在且同名
+INDEX.md	164	区间	terminology/core/microbiology_part1–3	OK	磁盘上 1–3 共 3
+INDEX.md	165	链接	[oi.md](terminology/core/oi.md)	OK	目标存在且同名
+INDEX.md	166	链接	[oncology_part1.md](terminology/core/oncology_part1.md)	OK	目标存在且同名
+INDEX.md	166	链接	[oncology_part2.md](terminology/core/oncology_part2.md)	OK	目标存在且同名
+INDEX.md	167	链接	[other_part1.md](terminology/core/other_part1.md)	OK	目标存在且同名
+INDEX.md	167	链接	[other_part5.md](terminology/core/other_part5.md)	OK	目标存在且同名
+INDEX.md	167	区间	terminology/core/other_part1–5	OK	磁盘上 1–5 共 5
+INDEX.md	168	链接	[pk_part1.md](terminology/core/pk_part1.md)	OK	目标存在且同名
+INDEX.md	168	链接	[pk_part4.md](terminology/core/pk_part4.md)	OK	目标存在且同名
+INDEX.md	168	区间	terminology/core/pk_part1–4	OK	磁盘上 1–4 共 4
+INDEX.md	169	链接	[qs_part1.md](terminology/core/qs_part1.md)	OK	目标存在且同名
+INDEX.md	170	链接	[special_purpose.md](terminology/core/special_purpose.md)	OK	目标存在且同名
+INDEX.md	171	链接	[trial_design.md](terminology/core/trial_design.md)	OK	目标存在且同名
+INDEX.md	172	链接	[vs.md](terminology/core/vs.md)	OK	目标存在且同名
+INDEX.md	176	链接	[questionnaires_part1.md](terminology/questionnaires/questionnaires_part1.md)	OK	目标存在且同名
+INDEX.md	176	链接	[questionnaires_part43.md](terminology/questionnaires/questionnaires_part43.md)	OK	目标存在且同名
+INDEX.md	176	区间	terminology/questionnaires/questionnaires_part1–43	OK	磁盘上 1–43 共 43
+INDEX.md	182	链接	[supplementary_part1.md](terminology/supplementary/supplementary_part1.md)	OK	目标存在且同名
+INDEX.md	182	链接	[supplementary_part6.md](terminology/supplementary/supplementary_part6.md)	OK	目标存在且同名
+INDEX.md	182	区间	terminology/supplementary/supplementary_part1–6	OK	磁盘上 1–6 共 6
+INDEX.md	0	覆盖	域目录 63 个都列出	OK	[]
+INDEX.md	0	覆盖	domains/ 下没列进 INDEX 的目录	COUNT	['DI']
+INDEX.md	0	覆盖	terminology 91 个文件都被链接或区间覆盖	OK	91 个; 差集 []
+INDEX.md	4	数量	Total 293 files	COUNT	磁盘 296
+ROUTING.md	56	内容	questionnaires/ 里有 BPI	OK	Brief Pain Inventory
+ROUTING.md	56	内容	questionnaires/ 里有 ADAS-COG	OK	Alzheimer's Disease Assessment Scale
+ROUTING.md	56	内容	questionnaires/ 里有 HAM-D	OK	Hamilton Depression
+INDEX.md	178	内容	questionnaires/ 里有 ADAS-COG	OK	Alzheimer's Disease Assessment Scale
+INDEX.md	178	内容	questionnaires/ 里有 HAM-D	OK	Hamilton Depression
+INDEX.md	178	内容	questionnaires/ 里有 BPI	OK	Brief Pain Inventory
+INDEX.md	178	内容	questionnaires/ 里有 EORTC	OK	European Organi[sz]ation for the Research and Treatment
+INDEX.md	178	内容	questionnaires/ 里有 SF-36	OK	SF-?36
+INDEX.md	178	内容	questionnaires/ 里有 UPDRS	OK	UPDRS
+INDEX.md	166	内容	TU 的码表在 oncology_part1.md 等 2 个文件里	OK	['terminology/core/oncology_part2.md']
+INDEX.md	166	内容	TR 的码表在 oncology_part1.md 等 2 个文件里	OK	['terminology/core/oncology_part2.md']
+INDEX.md	166	内容	RS 的码表在 oncology_part1.md 等 2 个文件里	OK	['terminology/core/oncology_part1.md', 'terminology/core/oncology_part2.md']
+INDEX.md	167	内容	CV 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part1.md']
+INDEX.md	167	内容	MK 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part2.md']
+INDEX.md	167	内容	NV 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part2.md']
+INDEX.md	167	内容	OE 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part2.md']
+INDEX.md	167	内容	RE 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part4.md']
+INDEX.md	167	内容	RP 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part4.md']
+INDEX.md	167	内容	SC 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part5.md']
+INDEX.md	167	内容	SS 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part5.md']
+INDEX.md	167	内容	UR 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part5.md']

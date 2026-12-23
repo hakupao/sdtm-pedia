@@ -204,6 +204,26 @@ alld = {os.path.basename(p.rstrip('/')) for p in glob.glob(f"{KB}/domains/*/")} 
 allt = {p[len(KB) + 1:] for p in glob.glob(f"{KB}/terminology/*/*.md")}; add(f, 0, "覆盖", "terminology 91 个文件都被链接或区间覆盖", "OK" if allt == tseen else "WRONG", f"{len(allt)} 个; 差集 {sorted(allt ^ tseen)[:5]}")
 n = len(glob.glob(f"{KB}/**/*.md", recursive=True)); add(f, 4, "数量", "Total 293 files", "OK" if n == 293 else "COUNT", f"磁盘 {n}")
 
+# ════ 内容说法 (审查方 M1 / L1 / L6 之后补的): "某目录 / 某文件里有 X" — 真去看 X 在不在. 只查有没有码表标题或专属链接, 不查内容全不全
+INSTR = {"ADAS-COG": r"Alzheimer's Disease Assessment Scale", "HAM-D": r"Hamilton Depression", "BPI": r"Brief Pain Inventory", "EORTC": r"European Organi[sz]ation for the Research and Treatment", "SF-36": r"SF-?36", "UPDRS": r"UPDRS", "BDI-II": r"Beck Depression|BDI-II"}
+Q = "\n".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(f"{KB}/terminology/questionnaires/*.md")))
+for f, rx in (("ROUTING.md", r"问问卷类编码 \(([^)]*?) 等\)"), ("INDEX.md", r"instruments such as (.+?), and hundreds more")):
+    for ln, l in enumerate(rd(f), 1):
+        for x in re.findall(rx, l):
+            for q in x.split(", "): add(f, ln, "内容", f"questionnaires/ 里有 {q}", "OK" if q in INSTR and re.search(INSTR[q], Q) else "WRONG", INSTR.get(q, "表里没有这个量表, 先补 INSTR"))
+for ln, l in enumerate(rd("INDEX.md"), 1):
+    m = re.search(r"^\| \[.*terminology/core/.*\| [^|]*\(((?:[A-Z]{2}(?:, |/)?){2,})\)", l)
+    if not m: continue
+    fs = set(re.findall(r"terminology/core/\w+\.md", l))
+    for r in re.findall(r"\((terminology/core/\w+?)(\d+)\.md\) — \[[^\]]+\]\(terminology/core/\w+?(\d+)\.md\)", l): fs |= {f"{r[0]}{i}.md" for i in range(int(r[1]), int(r[2]) + 1)}
+    for d in re.findall(r"[A-Z]{2}", m.group(1)):
+        hit = {x for x in re.findall(r"\]\(\.\./\.\./(terminology/core/\w+\.md)\)", "\n".join(rd(f"domains/{d}/spec.md")))} & fs
+        add("INDEX.md", ln, "内容", f"{d} 的码表在 {sorted(fs)[0].split('/')[-1]} 等 {len(fs)} 个文件里", "OK" if hit else "WRONG", str(sorted(hit)))
+for ln, l in enumerate(rd("ROUTING.md"), 1):
+    if "问编码规范" in l and "extensible" in l:
+        t = body("chapters/ch04_general_assumptions.md", sec("chapters/ch04_general_assumptions.md", "4.3")) + body("chapters/ch10_appendices.md", sec("chapters/ch10_appendices.md", "Appendix C"))
+        add("ROUTING.md", ln, "内容", "§4.3 / Appendix C 讲 extensible", "OK" if re.search(r"\bextensib", t, re.I) else "ROUTE", "两处都没有这个词")
+
 import collections
 C = collections.Counter((r[0], r[4]) for r in rows); print("指针 / 核对项:", len(rows), dict(collections.Counter(r[0] for r in rows)))
 for k in sorted(C): print("  ", *k, C[k])

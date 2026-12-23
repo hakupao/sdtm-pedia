@@ -63,3 +63,17 @@
 | KB 标题与节的变动 (给下游) | `.work/10_tier_b_repair/evidence/checkpoints/t4_downstream_notes.md`; `.work/10_tier_b_repair/work/t4/kb_heading_diff_kb-2026.11.25_HEAD.txt` | 移走 / 改名的节, CT 单元格格式约定, model 文件 6 列定义行 |
 
 页码映射 (`.work/02_indexing/page_index.json`) 没有改.
+
+## 16 下一版知识库 (2026-12-23; 没有新的源文件; 尚未发版)
+
+> 源文件与页码映射都没有变. 相对标签 `kb-2026.11.28` 改了 `knowledge_base/` 下 6 个文件. 记录 `.work/16_kb_next/PLAN.md`.
+
+| 输出 | 依据 |
+|---|---|
+| `VARIABLE_INDEX.md` (全量重新生成) | 各域 `spec.md`, 由索引生成器产出, 没有手改 |
+| `ROUTING.md` 11 行、`INDEX.md` 2 行 | 知识库自身的章节位置, 逐条核对 |
+| `domains/MK/examples.md:52`、`:57` | `SDTMIG v3.4.pdf` p293 / p294 |
+| `domains/CE/examples.md:7`、`:70` | `SDTMIG v3.4.pdf` p151 / p153 |
+| `model/06_relationship_datasets.md:190` | 同文件 §6.6 标题 (KB 自写汇总表) |
+
+PDF 笔误登记表 274 → 276 行 (新增 `KB16 SUPPQUAL N-1`、`KB16 CP N-1`, 都是照录). 上一节的 274 是 `kb-2026.11.28` 当时的数.

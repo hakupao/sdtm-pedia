@@ -113,6 +113,15 @@ bash .work/10_tier_b_repair/scripts/t4/t0_mutation_head.sh > .work/10_tier_b_rep
 - 与 §7 那一版日志逐行 diff: **空** (`evidence/checkpoints/t0_mutation_head.log` 逐字节未变) — R4L 改的 `ig34_p0124_a001` 在 §5.0 范围内的 §6.1.4, 该节改前改后都是残留 0, 不影响 "current Tier B" 口径的节数, 各用例的 expect / got 也没有变化.
 - 同样没有再送独立审查; 预跑日志 `work/t4/gate_prerun.log` 里有同一命令在提交后的输出.
 
+## 9. 16_kb_next 改知识库之后的重建 (2026-12-23; 主控执行, KB 树 `f3c6a8690c09942b176ebadcaa94de821d689f9d`, 台账 md5 `eef9bb14…` 不变)
+
+这次变的是知识库, 不是台账. 脚本没有改, 但在沙箱里跑 (`.work/16_kb_next/scripts/tierb_sandbox.sh`; 脚本写死了主检出路径). 重建前先用旧基线比新知识库: 回退 0, 不同的节 0, 四组普查相同.
+
+- 新基线 md5: fp `1a989614c7f902a3b59d40ddf8b5a49c` / section_coverage `235b265e0b0b7fd82f86c4ce81c375c0` / BPCPP、MB、EG、REL 四个与 §4 相同.
+- 与旧基线逐条比: fp 只有 5 条原子的 `hit_any` 变成 `VARIABLE_INDEX.md` (索引重新生成后也含这些字), `hit_target` 与判定都没有变; section_coverage 只有生成时间不同.
+- 结果: exit 0; 13 / 13 mutation applied; `MUTATION RESULT: ALL MATCH`. 日志 `t0_mutation_head.log` 里的沙箱路径写成 `@sandbox`.
+- 没有再送独立审查 (脚本与用例未改).
+
 <!-- REVIEW -->
 ## 独立审查 (誊录; 审查者 `oh-my-claudecode:verifier` opus, 只读, 2026-11-27; 对象 HEAD `1df9f60`; 主控不改判)
 

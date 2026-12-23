@@ -562,3 +562,20 @@ SDTMIG 的 Chapter 5–7 中，部分"节引言"和"共享规范模板"不属于
 - 范围外 (计划 §5.0 之外) 的旧 PARTIAL / MISPLACED / ERROR 标签 896 条没有重判; KB → PDF 方向没有重抽 KB 原子, 用 git diff 逐行溯源代替.
 - 记为后续: 约 80 条 "标签级别" 项 (内容成立), KB 观察项 O63-O71 (只记录没修).
 - 详见 `.work/10_tier_b_repair/RETROSPECTIVE.md` 文末两节与 `.work/10_tier_b_repair/HANDOFF.md` 最后一节.
+
+---
+
+## 8. 下一版知识库的小修 (2026-12-23; 尚未发版)
+
+> 来源: `.work/16_kb_next/`. §7 的覆盖数字是 `kb-2026.11.28` 当时的, 这一轮没有改: 台账逐字节不变 (md5 `eef9bb14e5afab7e68a231ddd18cfa1c`).
+
+| 文件 | 改了什么 | 依据 |
+|---|---|---|
+| `VARIABLE_INDEX.md` | 全量重新生成, 630 行 (日期 1; RFSTDTC / RFENDTC 的 Type 2; 受控术语列 627) | 各域 `spec.md`; 1499 行 x 6 格全量比对不符 0, 另独立抽检 40 行 0 错 |
+| `ROUTING.md` | 11 行指错的指针 | 与 `INDEX.md` 合计 687 条指针逐条核对, 改后指错 0 |
+| `INDEX.md` | 2 行说错的内容范围 (`other_part*` 里没有 PE、SR 的码表; 问卷目录里没有 BDI-II) | 术语文件的码表标题 |
+| `domains/MK/examples.md` | 两格 `76-95%` → `76–95%` | SDTMIG v3.4 p293 / p294 |
+| `domains/CE/examples.md` | 两行 KB 自拟标签改成 PDF 上的字 | SDTMIG v3.4 p151 / p153 |
+| `model/06_relationship_datasets.md` | 汇总表一格名称 | 同文件 §6.6 标题 |
+
+登记表补两行「原文如此, 照录」: `KB16 SUPPQUAL N-1` (p433 示例与 p432 规则字面不合)、`KB16 CP N-1` (p220 疑似多一个词). 登记表现为 276 行.

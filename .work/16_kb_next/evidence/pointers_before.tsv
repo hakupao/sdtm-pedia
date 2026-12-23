@@ -663,3 +663,28 @@ INDEX.md	0	覆盖	域目录 63 个都列出	OK	[]
 INDEX.md	0	覆盖	domains/ 下没列进 INDEX 的目录	COUNT	['DI']
 INDEX.md	0	覆盖	terminology 91 个文件都被链接或区间覆盖	OK	91 个; 差集 []
 INDEX.md	4	数量	Total 293 files	COUNT	磁盘 296
+ROUTING.md	56	内容	questionnaires/ 里有 BDI-II	WRONG	Beck Depression|BDI-II
+ROUTING.md	56	内容	questionnaires/ 里有 ADAS-COG	OK	Alzheimer's Disease Assessment Scale
+ROUTING.md	56	内容	questionnaires/ 里有 HAM-D	OK	Hamilton Depression
+INDEX.md	178	内容	questionnaires/ 里有 BDI-II	WRONG	Beck Depression|BDI-II
+INDEX.md	178	内容	questionnaires/ 里有 ADAS-COG	OK	Alzheimer's Disease Assessment Scale
+INDEX.md	178	内容	questionnaires/ 里有 HAM-D	OK	Hamilton Depression
+INDEX.md	178	内容	questionnaires/ 里有 BPI	OK	Brief Pain Inventory
+INDEX.md	178	内容	questionnaires/ 里有 EORTC	OK	European Organi[sz]ation for the Research and Treatment
+INDEX.md	178	内容	questionnaires/ 里有 SF-36	OK	SF-?36
+INDEX.md	178	内容	questionnaires/ 里有 UPDRS	OK	UPDRS
+INDEX.md	166	内容	TU 的码表在 oncology_part1.md 等 2 个文件里	OK	['terminology/core/oncology_part2.md']
+INDEX.md	166	内容	TR 的码表在 oncology_part1.md 等 2 个文件里	OK	['terminology/core/oncology_part2.md']
+INDEX.md	166	内容	RS 的码表在 oncology_part1.md 等 2 个文件里	OK	['terminology/core/oncology_part1.md', 'terminology/core/oncology_part2.md']
+INDEX.md	167	内容	CV 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part1.md']
+INDEX.md	167	内容	MK 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part2.md']
+INDEX.md	167	内容	NV 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part2.md']
+INDEX.md	167	内容	OE 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part2.md']
+INDEX.md	167	内容	PE 的码表在 other_part1.md 等 5 个文件里	WRONG	[]
+INDEX.md	167	内容	RE 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part4.md']
+INDEX.md	167	内容	RP 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part4.md']
+INDEX.md	167	内容	SC 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part5.md']
+INDEX.md	167	内容	SR 的码表在 other_part1.md 等 5 个文件里	WRONG	[]
+INDEX.md	167	内容	SS 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part5.md']
+INDEX.md	167	内容	UR 的码表在 other_part1.md 等 5 个文件里	OK	['terminology/core/other_part5.md']
+ROUTING.md	60	内容	§4.3 / Appendix C 讲 extensible	ROUTE	两处都没有这个词

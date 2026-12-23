@@ -1,11 +1,12 @@
-指针 / 核对项: 664 {'ROUTING.md': 140, 'INDEX.md': 524}
+指针 / 核对项: 689 {'ROUTING.md': 144, 'INDEX.md': 545}
    INDEX.md COUNT 2
    INDEX.md LABEL 3
-   INDEX.md OK 519
+   INDEX.md OK 537
+   INDEX.md WRONG 3
    ROUTING.md LABEL 10
-   ROUTING.md OK 119
-   ROUTING.md ROUTE 2
-   ROUTING.md WRONG 9
+   ROUTING.md OK 121
+   ROUTING.md ROUTE 3
+   ROUTING.md WRONG 10
 LABEL  ROUTING.md:14 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
 LABEL  ROUTING.md:34 [§标签] VARIABLE_INDEX.md §1 (通用变量)  =>  §1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
 LABEL  ROUTING.md:34 [§标签] VARIABLE_INDEX.md §2 (专属变量)  =>  §2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
@@ -32,3 +33,8 @@ LABEL  INDEX.md:108 [域分组] SR ∈ Findings Domains  =>  Findings About
 LABEL  INDEX.md:134 [域名] SUPPQUAL | Supplemental Qualifiers  =>  Supplemental Qualifiers for [domain name]
 COUNT  INDEX.md:0 [覆盖] domains/ 下没列进 INDEX 的目录  =>  ['DI']
 COUNT  INDEX.md:4 [数量] Total 293 files  =>  磁盘 296
+WRONG  ROUTING.md:56 [内容] questionnaires/ 里有 BDI-II  =>  Beck Depression|BDI-II
+WRONG  INDEX.md:178 [内容] questionnaires/ 里有 BDI-II  =>  Beck Depression|BDI-II
+WRONG  INDEX.md:167 [内容] PE 的码表在 other_part1.md 等 5 个文件里  =>  []
+WRONG  INDEX.md:167 [内容] SR 的码表在 other_part1.md 等 5 个文件里  =>  []
+ROUTE  ROUTING.md:60 [内容] §4.3 / Appendix C 讲 extensible  =>  两处都没有这个词
