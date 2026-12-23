@@ -1,0 +1,34 @@
+指针 / 核对项: 664 {'ROUTING.md': 140, 'INDEX.md': 524}
+   INDEX.md COUNT 2
+   INDEX.md LABEL 3
+   INDEX.md OK 519
+   ROUTING.md LABEL 10
+   ROUTING.md OK 119
+   ROUTING.md ROUTE 2
+   ROUTING.md WRONG 9
+LABEL  ROUTING.md:14 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:34 [§标签] VARIABLE_INDEX.md §1 (通用变量)  =>  §1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
+LABEL  ROUTING.md:34 [§标签] VARIABLE_INDEX.md §2 (专属变量)  =>  §2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
+LABEL  ROUTING.md:49 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:54 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+WRONG  ROUTING.md:61 [§标签] chapters/ch04_general_assumptions.md §4.2 (Coding and Controlled Terminology)  =>  §4.2 = General Variable Assumptions; 实际在 §4.3 Coding and Controlled Terminology Assumptions
+WRONG  ROUTING.md:77 [§标签] chapters/ch04_general_assumptions.md §4.2 (编码)  =>  §4.2 = General Variable Assumptions; 实际在 §4.3 Coding and Controlled Terminology Assumptions
+WRONG  ROUTING.md:78 [§标签] chapters/ch04_general_assumptions.md §4.3 (观察类特定假设)  =>  §4.3 = Coding and Controlled Terminology Assumptions; 实际在 (标题里没有)
+WRONG  ROUTING.md:78 [§标签] chapters/ch04_general_assumptions.md §4.3 (--OBJ)  =>  §4.3 = Coding and Controlled Terminology Assumptions; 实际在 §4.2.7.4 "Specify" Values for --OBJ
+WRONG  ROUTING.md:78 [§标签] chapters/ch04_general_assumptions.md §4.3 (--CAT)  =>  §4.3 = Coding and Controlled Terminology Assumptions; 实际在 (标题里没有)
+WRONG  ROUTING.md:78 [§标签] chapters/ch04_general_assumptions.md §4.3 (result qualifiers)  =>  §4.3 = Coding and Controlled Terminology Assumptions; 实际在 §4.2.7.2 "Specify" Values for Result Qualifier Variables
+LABEL  ROUTING.md:79 [§标签] chapters/ch04_general_assumptions.md §4.4 (--DY)  =>  §4.4 Actual and Relative Time Assumptions :: Use of the Study Day Variables
+WRONG  ROUTING.md:79 [§标签] chapters/ch04_general_assumptions.md §4.4 (EPOCH)  =>  §4.4 = Actual and Relative Time Assumptions; 实际在 §4.1.3.1 EPOCH Variable Guidance
+WRONG  ROUTING.md:112 [§] chapters/ch08_relationships.md §8.5 [问标本关系 (specimen hierarch]  =>  §8.5 Relating Comments to a Parent Domain; 实际在 §8.8 Related Specimens (RELSPEC)
+WRONG  ROUTING.md:116 [§] chapters/ch08_relationships.md §8.6 [问受试者关系 (pooled subjects)]  =>  §8.6 How to Determine Where Data Belong in SDTM-Compliant Data Tabulations; 实际在 §8.7 Related Subjects (RELSUB)
+LABEL  ROUTING.md:169 [§标签] VARIABLE_INDEX.md §1 (通用变量区)  =>  §1 Common Variables (present in 2+ domains, 24 total) :: Common Variables (present in 2+ domains, 24 total)
+LABEL  ROUTING.md:172 [§标签] VARIABLE_INDEX.md §2 (专属变量)  =>  §2 Domain-Specific Variables (1 domain only, 1499 total), grouped by domain :: Domain-Specific Variables (1 domain only, 1499 total), grouped by domain
+LABEL  ROUTING.md:176 [§标签] VARIABLE_INDEX.md §3 (CT 交叉引用)  =>  §3 CDISC Controlled Terminology Cross-Reference (147 CT Codes) :: CDISC Controlled Terminology Cross-Reference (147 CT Codes)
+LABEL  ROUTING.md:179 [§标签] chapters/ch01_introduction.md §1.3 (Changes from v3.3)  =>  §1.3 Relationship to Prior CDISC Documents :: changes since SDTMIG v3.3
+ROUTE  ROUTING.md:49 [路线说法] → 方法 1: 查 VARIABLE_INDEX.md §三 找到 CT Code 对应的 terminology 文件  =>  §3 表没有文件路径; 路径在 spec.md → Cross References → Controlled Terminology
+ROUTE  ROUTING.md:54 [路线说法] → 查 VARIABLE_INDEX.md §三 → 找到 terminology 文件路径 → 读取  =>  §3 表没有文件路径; 路径在 spec.md → Cross References → Controlled Terminology
+LABEL  INDEX.md:88 [域分组] FA ∈ Findings Domains  =>  Findings About
+LABEL  INDEX.md:108 [域分组] SR ∈ Findings Domains  =>  Findings About
+LABEL  INDEX.md:134 [域名] SUPPQUAL | Supplemental Qualifiers  =>  Supplemental Qualifiers for [domain name]
+COUNT  INDEX.md:0 [覆盖] domains/ 下没列进 INDEX 的目录  =>  ['DI']
+COUNT  INDEX.md:4 [数量] Total 293 files  =>  磁盘 296

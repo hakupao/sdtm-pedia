@@ -1,0 +1,1 @@
+{"phase": "16_kb_next", "tier": 2, "branch": "hakupao/finback", "base": "cd9b3bd0", "started": "2026-12-23", "status": "in_progress", "current_step": 1, "completed": [], "audit": {"N": 40, "seed": 20261223}, "not_done_by_design": ["push", "merge", "kb tag", "GitHub Release", "README badge", "releases/", "web/", "sdtm-rag"]}
