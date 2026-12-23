@@ -1,6 +1,6 @@
 // Landing-page facts. Every number is written at build time and carries its
 // measurement scope; see the comment beside each for how it was checked.
-export const KB_TAG = 'kb-2026.11.28'; // `git tag | grep kb-` (latest KB tag)
+export const KB_TAG = 'kb-2026.12.23'; // `git tag | grep kb-` (latest KB tag)
 export const KB_SITE = 'https://sdtm.bojiangz.com'; // this site (primary entry)
 export const QA_URL = 'https://sdtm.bojiang.org'; // sdtm-rag Q&A site
 export const REPO_KB = 'https://github.com/hakupao/sdtm-pedia';
