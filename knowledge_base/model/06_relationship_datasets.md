@@ -187,5 +187,5 @@ However, this approach has been found to be an indirect and cumbersome way to ha
 | Pool Definition | POOLDEF | Pool membership | Yes |
 | Related Subjects | RELSUB | Subject relationships | Yes |
 | Device-subject Relationships | DR | Device-subject links | Yes |
-| AP Related Subjects | APRELSUB | AP-subject links | AP |
+| Associated Persons Relationships | APRELSUB | AP-subject links | AP |
 | Related Specimens | RELSPEC | Specimen lineage | Yes |

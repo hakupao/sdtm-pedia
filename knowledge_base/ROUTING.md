@@ -46,19 +46,19 @@
 问某个变量的允许值/编码
   → 读 domains/{DOMAIN}/spec.md 找到该变量的 Controlled Terms 字段
   → 如果有 CT Code (如 C66742):
-    → 方法 1: 查 VARIABLE_INDEX.md §三 找到 CT Code 对应的 terminology 文件
+    → 方法 1: 查 VARIABLE_INDEX.md §三 找到引用该码的变量 → 该域 spec.md 末尾 Cross References → Controlled Terminology 有 terminology 链接
     → 方法 2: 查 spec.md 末尾 Cross References → Controlled Terminology 段（有直接链接）
   → 读对应的 terminology/ 文件获取完整值列表
 
 问某个 CT Code 的含义和值列表
-  → 查 VARIABLE_INDEX.md §三 → 找到 terminology 文件路径 → 读取
+  → 查 VARIABLE_INDEX.md §三 找到引用该码的变量 → 该域 spec.md 末尾 Cross References → Controlled Terminology 有 terminology 链接 → 读取
 
-问问卷类编码 (BDI-II, ADAS-COG, HAM-D 等)
+问问卷类编码 (BPI, ADAS-COG, HAM-D 等)
   → 读 terminology/questionnaires/ 下的文件
   → 文件较多 (43 个分片)，先在 INDEX.md § Questionnaires Terminology 确认范围
 
-问编码规范的通用规则 (如何选择 codelist, extensible 含义)
-  → 读 chapters/ch04_general_assumptions.md §4.2 (Coding and Controlled Terminology)
+问编码规范的通用规则 (如何选择 codelist)
+  → 读 chapters/ch04_general_assumptions.md §4.3 (Coding and Controlled Terminology)
   → 读 chapters/ch10_appendices.md (Appendix C: Controlled Terminology)
 ```
 
@@ -73,10 +73,10 @@
 
 问通用变量规则 (命名、Core、Origin、Natural Key 等)
   → 读 chapters/ch04_general_assumptions.md:
-    - §4.1: 域级假设 (拆分域、命名、Core 定义、Origin metadata)
-    - §4.2: 变量级假设 (编码、文本大小写、自由文本、多值处理)
-    - §4.3: 观察类特定假设 (--OBJ, --CAT, result qualifiers)
-    - §4.4: 时间变量 (--DTC, --DY, --DUR, EPOCH, reference time points)
+    - §4.1: 域级假设 (拆分域、命名、Core 定义、Origin metadata、EPOCH)
+    - §4.2: 变量级假设 (文本大小写、自由文本、多值处理、--OBJ、--CAT、result qualifiers)
+    - §4.3: 编码与受控术语假设 (编码)
+    - §4.4: 时间变量 (--DTC, --DY, --DUR, reference time points)
     - §4.5: 其他假设
 
 问变量角色/类型的定义 (Identifier, Topic, Qualifier 是什么)
@@ -109,11 +109,11 @@
 
 问标本关系 (specimen hierarchy)
   → 读 domains/RELSPEC/
-  → 读 chapters/ch08_relationships.md §8.5
+  → 读 chapters/ch08_relationships.md §8.8
 
 问受试者关系 (pooled subjects)
   → 读 domains/RELSUB/
-  → 读 chapters/ch08_relationships.md §8.6
+  → 读 chapters/ch08_relationships.md §8.7
 ```
 
 ### 5. 实现示例类

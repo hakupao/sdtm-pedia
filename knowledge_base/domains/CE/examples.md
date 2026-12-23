@@ -4,7 +4,7 @@
 
 In this example, data were collected about prespecified events that, in the context of this study, were not reportable as AEs. The data were collected in a log independent of visits, rather than in visit-based CRF modules, so visit and date of collection (CEDTC) data were not collected.
 
-**CRF: CE Example 1 — Prespecified Clinical Events**
+**CRF**
 
 Record start dates of any of the following signs that occurred during the study.
 
@@ -67,7 +67,7 @@ In this example, the use of "Other, Specify" for clinical events is likely to re
 
 In this study, a prior fracture in the previous 5 years was a requirement for study entry. Details about bone-fracture events were collected about pre-study fractures in the previous 5 years, and about any fracture events that occurred during the study.
 
-**CRF: CE Example 3 — Bone Fracture Assessment**
+**Bone Fracture Assessment**
 
 | Question | Response Options |
 |----------|-----------------|

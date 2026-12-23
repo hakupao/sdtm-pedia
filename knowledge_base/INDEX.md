@@ -164,7 +164,7 @@ Controlled terminology extracted from SDTM Terminology.xlsx (1,005 codelists, 37
 | [microbiology_part1.md](terminology/core/microbiology_part1.md) — [microbiology_part3.md](terminology/core/microbiology_part3.md) | Microbiology codelists |
 | [oi.md](terminology/core/oi.md) | Non-host Organism codelists |
 | [oncology_part1.md](terminology/core/oncology_part1.md), [oncology_part2.md](terminology/core/oncology_part2.md) | Oncology (TU/TR/RS) codelists |
-| [other_part1.md](terminology/core/other_part1.md) — [other_part5.md](terminology/core/other_part5.md) | Other domain codelists (CV, MK, NV, OE, PE, RE, RP, SC, SR, SS, UR) |
+| [other_part1.md](terminology/core/other_part1.md) — [other_part5.md](terminology/core/other_part5.md) | Other domain codelists (CV, MK, NV, OE, RE, RP, SC, SS, UR) |
 | [pk_part1.md](terminology/core/pk_part1.md) — [pk_part4.md](terminology/core/pk_part4.md) | Pharmacokinetics codelists |
 | [qs_part1.md](terminology/core/qs_part1.md) | Questionnaires core codelists |
 | [special_purpose.md](terminology/core/special_purpose.md) | Special-purpose domain codelists |
@@ -175,7 +175,7 @@ Controlled terminology extracted from SDTM Terminology.xlsx (1,005 codelists, 37
 
 Files: [questionnaires_part1.md](terminology/questionnaires/questionnaires_part1.md) — [questionnaires_part43.md](terminology/questionnaires/questionnaires_part43.md)
 
-670 questionnaire-specific codelists covering instruments such as BDI-II, ADAS-COG, HAM-D, BPI, EORTC, SF-36, UPDRS, and hundreds more.
+670 questionnaire-specific codelists covering instruments such as ADAS-COG, HAM-D, BPI, EORTC, SF-36, UPDRS, and hundreds more.
 
 ### Supplementary Terminology (6 files)
 
