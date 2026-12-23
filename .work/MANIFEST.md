@@ -65,6 +65,7 @@ MANIFEST.md (本文件)                  ← 注册新目录到下方目录结�
 
 ```
 knowledge_base/ 文件变更
+  ↓ 改过任何 domains/*/spec.md 的批次, 收尾时重跑索引生成器并比对 (见下)
   ↓
 meta/mapping.md                      ← 更新源文件→产出映射 (如有新源)
   ↓
@@ -72,6 +73,12 @@ meta/mapping.md                      ← 更新源文件→产出映射 (如有�
   ↓
 meta/worklog/phase0N_xxx.md          ← 记录变更
 ```
+
+**改了 `spec.md` 的批次, 收尾加一步** (`VARIABLE_INDEX.md` 由脚本从 63 个 `spec.md` 生成, 不重跑就会过期):
+
+1. 先输出到临时文件 (不带参数会直接覆盖知识库里的索引): `python3 .work/04_optimization/scripts/generate_variable_index.py <临时文件>`
+2. 比对: `python3 -I .work/16_kb_next/scripts/index_diff.py knowledge_base/VARIABLE_INDEX.md <临时文件>` — 每一类差异都要能说出是哪处 `spec.md` 改动带来的, 「CT 其他」与「与 spec 不符」须为 0. 脚本断言报错 = 出现了它没见过的差异形态, 要逐行看.
+3. 除日期行外有差异 → 把临时文件原样落盘 (不手改), 与本批一起过审、一起提交; 没有差异 → 不动, 免得只改日期.
 
 > RAG 索引侧的溯源/切分问题归 RAG 仓 (独立的公开仓 `hakupao/sdtm-rag`) 维护, 本链只管 KB 侧。KB push 后到 sdtm-rag 仓说「KB 更新」bump submodule。
 
@@ -139,14 +146,17 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 
 13_platforms_refresh/ ── 多平台部署 v1.5 刷新 (2026-12-10 解冻; Tier 3)
      PLAN.md / _progress.json / trace.jsonl / evidence/ / failures/ / OWNER_CHECKLIST.md / RETROSPECTIVE.md.
-     产物: ../releases/v1.5/ (5 种部署包) + ../tools/build_claude_skill.py + web/ 平台页.
+     产物: ../releases/v1.5/ (4 种平台部署包; claude_skill/ 目录保留但未发布) + ../tools/build_claude_skill.py + web/ 平台页.
 
-14_platforms_kb_refresh/ ── 四平台包按当前 KB 重生, v1.6 候选 (2026-12-18; Tier 2)
+14_platforms_kb_refresh/ ── 四平台包按 kb-2026.11.28 重生, v1.6 (2026-12-18 已发布; Tier 2)
      PLAN.md / _progress.json / evidence/ / failures/ / work/ (sandbox.sh + regen.sh + patch_scripts.py 等) / TEST_PLAN.md / RETROSPECTIVE.md.
      产物: ../releases/v1.6/.
 
 15_kb_spot_check/ ── 知识库三处疑点核对 K-1 / K-2 / K-3 (2026-12-22; Tier 1, 只读核对)
      CHECK_RECORD.md / evidence/review_verifier.md. 知识库正文未改; 观察项 O72 记在 10_tier_b_repair/work/out_of_scope_findings.md.
+
+16_kb_next/ ── 下一版知识库的准备 (2026-12-23; Tier 2, 只在本地, 未发版)
+     PLAN.md / _progress.json / evidence/ / subagent_prompts/ / scripts/ (指针核对 / 索引比对 / Tier B 沙箱) / RETROSPECTIVE.md.
 
 ../archive/jp_delivery/ ── iTMS 納品旁枝 (Chain J) — ⏸ CLOSED 冻结 2026-06-15
      线收口不再更新; 停于 P0 2/4 + 01 v1.1-draft. 历史只读 PLAN.md + EXECUTION_PLAN.md.
@@ -190,8 +200,9 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 | `04_optimization/` | Phase 6 | 检索精度优化 (P0-P2 完成) |
 | *(`../archive/ai_platforms/`)* | Phase 6.5 | AI 平台部署 (2026-06-15 冻结; 历史只读) |
 | `13_platforms_refresh/` | 13 | 多平台部署 v1.5 刷新 (2026-12-10 解冻) |
-| `14_platforms_kb_refresh/` | 14 | 四平台包按当前 KB 重生 (v1.6 候选) |
+| `14_platforms_kb_refresh/` | 14 | 四平台包按 kb-2026.11.28 重生 (v1.6, 已发布) |
 | `15_kb_spot_check/` | 15 | 知识库三处疑点核对 (只读核对, 知识库正文未改) |
+| `16_kb_next/` | 16 | 下一版知识库的准备 (变量索引重新生成 + 指针修正 + 小改) |
 | `05_rag_kg/` | Phase 7 | RAG + KG → 已拆到 sdtm-rag 仓 (2026-11) |
 | `(→ ../archive/deep_verification/)` | 06 (旁枝) | 字面级 PDF→KB 深审 (COMPLETE) |
 | `07_website/` | 07 Website | sdtm-pedia 公司发布版静态网站 (closed) |
@@ -220,5 +231,5 @@ archive/jp_delivery/PLAN.md / EXECUTION_PLAN.md          ← 規範改訂
 | archive/jp_delivery/ 入口 (CLOSED 冻结) | `../archive/jp_delivery/PLAN.md` + `EXECUTION_PLAN.md` (只读) |
 | 重构 v1 | `refactor_v1/PLAN.md` |
 | Tier B 补修 | `10_tier_b_repair/PLAN.md` + `inventory.md` |
-| 发布包 (v1.0-v1.4 冻结; v1.5 现行) | `../releases/v1.{0-5}/` |
+| 发布包 (v1.0-v1.5 冻结; v1.6 现行) | `../releases/v1.{0-6}/` |
 | 新旧路径对照 | `../docs/PATH_MAP.md` |

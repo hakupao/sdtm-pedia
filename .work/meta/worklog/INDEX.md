@@ -20,6 +20,7 @@
 | `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | 77 | 2026-12-22 | 已收口; 重生四包已由 14 完成, Claude Skills 压缩与 GPT→plugin 搁置 (主人 2026-12-22), 重启时 append |
 | `phase14_platforms_kb_refresh.md` | 14 四平台包按 kb-2026.11.28 重生 (v1.6, 2026-12-18 发布) | (new) | 2026-12-18 | 实测 / 发布时 append |
 | `phase15_kb_spot_check.md` | 15 知识库三处疑点核对 K-1 / K-2 / K-3 (只读核对, 知识库正文未改) | 34 | 2026-12-22 | 裁定落地 (下一版知识库执行 K-3 全量重新生成等) 时 append |
+| `phase16_kb_next.md` | 16 下一版知识库的准备 (索引重新生成 + 指针修正 + 小改; 本地, 未发版) | 16 | 2026-12-23 | 发版时 append |
 | `phase_meta_refactor.md` | refactor v1 段 1/2/3 (Chain REFACTOR-v1) | (生成) | 2026-05-06 | 段 close 时 append, 段 3 close 后可归档 |
 
 ## 按 Phase 反向查找
@@ -40,8 +41,12 @@
 | 07 Release (公司发布) | `phase_07_release.md` | **CLOSED 冻结** — v1.0-v1.4 全 closed (tag v1.4-company-release) |
 | docs/jp 旁枝 | `phase_jp_delivery.md` | **CLOSED 冻结** 2026-06-15 — 停于 P0 2/4 + 01 v1.1-draft |
 | 10 旁枝 (Tier B 补修) | `phase10_tier_b_repair.md` | 完成 2026-11-28 (标签 `kb-2026.11.28`) |
+| 11 旁枝 (README 作品展示改版) | `phase07_website.md` | 2026-12-10 两条 (README 改版完成 / 合入 main); 目录 `.work/11_readme_redesign/` |
+| 12 旁枝 (对外内容审查) | `phase07_website.md` | 2026-12-10 两条 + 2026-12-22 补记; 没有 `.work/` 目录, 审查清单不入库 |
+| 13 旁枝 (多平台部署刷新 v1.5) | `phase13_platforms_refresh.md` | v1.5 已上线 2026-12-10 |
 | 14 旁枝 (四包按新 KB 重生) | `phase14_platforms_kb_refresh.md` | v1.6 已发布并上线 2026-12-18 |
 | 15 旁枝 (知识库三处疑点核对) | `phase15_kb_spot_check.md` | 核对完成 2026-12-22, 知识库正文未改 |
+| 16 旁枝 (下一版知识库的准备) | `phase16_kb_next.md` | 2026-12-23 本地完成, 未发版 |
 | refactor v1 (临时) | `phase_meta_refactor.md` | 段 2 close 2026-05-06 |
 
 ## 写入约定

@@ -32,3 +32,7 @@
 - 只记录、这次不做的建议: 以后凡是改 `spec.md` 的批次, 收尾清单里加一步「重跑索引生成器并比对」。
 - 登记位置: `CHECK_RECORD.md` §6 第 2 条后 (回答四条与裁定各条照协调方消息登记); `docs/PROGRESS.md` 15 行相应改写。
 - 没动: 知识库正文与索引文件。`sed -n '430,431p' knowledge_base/VARIABLE_INDEX.md` → Type 列仍是 `DateTime`; `git status --short knowledge_base` → 空。
+
+## 2026-12-23 — 裁定落地 (执行在 16)
+
+- K-3 改法 1 已在本地执行 (`VARIABLE_INDEX.md` 全量重新生成); K-1 与 O71 ① 已进登记表, 知识库正文不动; 候选清单标「改」的 5 项做了 4 项, O65 撤回. 见 `phase16_kb_next.md`. 尚未发版, 下游看到的仍是 `kb-2026.11.28`.

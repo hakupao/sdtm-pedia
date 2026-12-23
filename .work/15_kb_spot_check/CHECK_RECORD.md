@@ -1,6 +1,6 @@
 # 知识库三处疑点核对记录 (K-1 / K-2 / K-3)
 
-> 状态: **核对完成, 知识库未改** (2026-12-22); 待主人 / 协调方裁定 4 点 (见 §6)
+> 状态: **核对完成, 知识库未改** (2026-12-22); §6 的 4 点都已裁定 (1 主人 2026-12-22; 2 协调方 2026-12-22; 3、4 协调方 2026-12-23, bot 受托代裁), 执行在 `.work/16_kb_next/`
 > 分支: `kb-check/2026-12-22-k1-k3` (本地, 未 push, 未打 tag)
 > 合入补记 (2026-12-22): 上一行与 §9 写的是合入前的状态。本分支已快进合入 main (`84a0d557`、`ce9afb08`) 并随 main 推送, 本地分支已删, 新目录已按 Chain C 注册; 裁定现状见 §6 各条后的补记与 `docs/PROGRESS.md` 15 行。正文其余部分没有改。
 > 来源: 下游 sdtm-rag 2026-11-29 抽检记下的三处疑点; 主人 2026-12-22 同意做 "只读核对, 要改的先在本地攒着"
@@ -142,7 +142,7 @@ Label / Role / Core 三列 0 差异。也就是说除了 K-3 这 2 格, 索引�
 | MK en dash | `domains/MK/examples.md:52`、`:57` | 这两格写 `76-95%` (连字符); PDF p293 是 `76–95%` (en dash)。同表 `:51` / `:55` / `:60` 已经是 en dash, 现在是半改状态 (旧记录说 "全表连字符" 已过期) | 改 (按 U1 "排版字符照 PDF"; 代裁 Q3 当时只是 "本次不改, 记后续") | 2 格, 1 文件, **外加登记表 1 行**: `B-MK T-1` 的 `kb_text_span` 是 `MODERATE-SEVERE; 76-95% LOSS OF JOINT SPACE` (含连字符), 改成 en dash 后这个片段在知识库里就找不到了, 登记行要一起改, 并按 HANDOFF 走台账那套流程 |
 | O67 | `model/06_relationship_datasets.md:190` | KB 自写汇总表写 "AP Related Subjects", 同文件 6.6 标题是 "Associated Persons Relationships" | 改 (KB 自写内容, 与自己的标题不一致) | 1 格; 登记表里没有这个文件的条目 |
 | O64 | `domains/CE/examples.md:7`、`:70` | `**CRF: CE Example 1 — Prespecified Clinical Events**`、`**CRF: CE Example 3 — Bone Fracture Assessment**` 是 KB 自拟标签; PDF p151 的标签只有 "CRF", p153 是表单内标题 "Bone Fracture Assessment"; 同型的 `:39` 已改成 `**CRF**` | 改 (与已改的 :39 统一) | 2 行原位改, 行号不动; 同文件的 3 条登记 (`B-CE T-1` / `T-2` / `T-3`) 片段不在这两行上 |
-| O65 | `domains/PP/examples.md:110` 与 `:112` | 两行指向同一处 (PC examples), 内容重叠 | 改 (删 :110 的旧斜体指针) | 删 1 行 (连空行 2 行); 同文件 4 条登记都在第 16-92 行, 在删除点之前, 行号不受影响 |
+| O65 | `domains/PP/examples.md:110` 与 `:112` | 两行指向同一处 (PC examples), 内容重叠 | **暂不改** (2026-12-23 协调方裁定, 原判断是「改」): 6 条 `relrec.xpt` 原子的目标文件在台账里记成了 PP/examples.md, 真正的表在 PC/examples.md, 只有 :110 这句碰巧带这个词, 一删就回退。等哪次本来就要改台账时, 和目标文件的更正一起做。见 `.work/16_kb_next/evidence/failures/step_05_attempt_1.md` | 删 1 行 (连空行 2 行); 同文件 4 条登记都在第 16-92 行, 在删除点之前, 行号不受影响 |
 | O66 / O71 ③ | `domains/TA/assumptions.md:80` / `:90` / `:94` | `### §7.2.1 Trial Arms (TA) – Description/Overview` / `– Specification` / `– Example 2` 是 KB 自拟或合并两级的标题 | 可改可不改: 改了更贴 PDF, 但标题是检索锚点, 改前要通知 sdtm-rag (上一轮标题变动影响过 8 个文件) | 3 个标题 |
 | O63 | `chapters/ch02_fundamentals.md:133` / `:158` / `:167` / `:178` | 4 个 KB 自拟 `###` 标题 (PDF §2.7 同位置只有正文句) | 不改 (规格 §2.15 认可为导航标题); 可以补一条 KB note 说明是自拟 | 0, 或加 1 行 note |
 | O71 ① | `domains/CP/examples.md:305` | "at runtime to for measuring", PDF p220 原文如此, 疑似多一个词, 没进登记表 | 不改 (照录); 是否补登记与 K-1 同一个问题 (§6 第 3 点) | 0 |
@@ -167,7 +167,7 @@ Label / Role / Core 三列 0 差异。也就是说除了 K-3 这 2 格, 索引�
      - 另两个选项 (协调方消息所述): C 先按 A，下一版知识库在这个示例旁加一句事实性说明；B 现在就为这一句说明发一版知识库。
      - 落实: 知识库正文未动, 没有加 KB note。抽检口径由下游 sdtm-rag 在重抽之前登记 (协调方说明; 不在本仓)。
 2. **K-3 用哪个改法** (协调方 / 主人): §4.4 的 1 / 2 / 3; 以及索引改了之后 `releases/v1.6` 四包要不要跟着重生。
-   - **下游 sdtm-rag 的回答 (2026-12-22)**: 经协调方消息转达, 登记时间 2026-12-22T08:51:21Z。协调方说明: 由 sdtm-rag 检索修复那条线的 worker 读代码后给出, 依据在 sdtm-rag 分支 `fix/retrieval-gaps-f1-f2` 的 `.work/13_retrieval_gaps/evidence/checkpoints/stage1_report.md` 第 11 节, 该分支尚未推送。登记者没有看到那份报告, 以下四条照协调方消息登记:
+   - **下游 sdtm-rag 的回答 (2026-12-22)**: 经协调方消息转达, 登记时间 2026-12-22T08:51:21Z。协调方说明: 由 sdtm-rag 检索修复那条线的 worker 读代码后给出, 依据在 sdtm-rag 分支 `fix/retrieval-gaps-f1-f2` 的 `.work/13_retrieval_gaps/evidence/checkpoints/stage1_report.md` 第 11 节, 该分支尚未推送。登记者没有看到那份报告, 以下四条照协调方消息登记 (2026-12-23 补记: 该分支已合入 sdtm-rag 公开的 main, 报告可在 `https://github.com/hakupao/sdtm-rag/blob/main/.work/13_retrieval_gaps/evidence/checkpoints/stage1_report.md` 第 11 节看到; 对照过, 下面四条与它一致):
      - sdtm-rag 没有任何代码解析 `VARIABLE_INDEX.md` 第 2 节的 Type 列或 CT 列。第 2 节每个域的小节被整段切成一块, 这两列只作为 63 个域表块的正文进入 embedding 和 BM25。
      - 它的元数据、结构化事实段、映射表都来自各域的 `spec.md`, 不读这个文件; 两种 CT 写法它的规格解析器都认。
      - 两种改法都不会让它的解析或元数据出错, 代码都不用改。但只要文件有字节变化, 知识库指纹就变, 都要走一遍「KB 更新」。
@@ -182,7 +182,9 @@ Label / Role / Core 三列 0 差异。也就是说除了 K-3 这 2 格, 索引�
      - 现状: 知识库正文与 `VARIABLE_INDEX.md` 都没有动, 索引第 430-431 行的 Type 仍是 DateTime。
 3. **K-1 (以及同类的 O71 ①) 要不要进 `t2_pdf_typo_registry.jsonl`** (协调方): 现在只记了观察项 O72; 进登记表要走 Tier B 的 writer → reviewer 并重建 T0 基线。
    - 补记 (2026-12-22; 协调方裁定, bot 受托代裁): 第 2 点 K-3 的改法由协调方定, 先等 sdtm-rag 确认它是否读索引的 Type / CT 列, 确认之前不重新生成索引、不发版; 第 3 点与下面第 4 点留到真要出下一版知识库时再定。(同日稍后 sdtm-rag 已回答, 协调方已就第 2 点裁定, 见第 2 条后的登记。)
+   - 补记 (2026-12-23; 协调方裁定, bot 受托代裁): 第 3 点 = 进登记表, K-1 与 O71 ① 各一行, 知识库正文不动。
 4. **§5 候选清单里哪些进下一版** (主人): 标 "改" 的 5 项 (K-3、MK、O67、O64、O65) 合计约 1 个索引文件 + 6 处小改 + 登记表 1 行, 外加一次批流程 / Chain D / T0 基线重建; 标 "可改" 的 2 项 (TA 标题、TT / TP 格) 要先和 sdtm-rag 协调。
+   - 补记 (2026-12-23; 协调方裁定, bot 受托代裁, 不是主人逐条选定): 标 "改" 的 5 项都收 (O65 同日稍后撤回, 见 §5 该行), 另加 `ROUTING.md` 的小节指针; TA 标题、TT / TP 格、SUPPQUAL 旁加说明、标 "不改" 的都不收。执行记录 `.work/16_kb_next/PLAN.md`。O64 的 `:70` 按 PDF p153 改成表单标题 `**Bone Fracture Assessment**`, 不是 `**CRF**`。
 
 ## 7. 独立复核 (规则 D)
 
