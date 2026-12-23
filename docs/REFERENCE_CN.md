@@ -231,7 +231,7 @@ ChatGPT 自定义 GPT 定于 2026-12-11 退役、Gemini Gems 已由 skills 取�
 
 ### 方式 A：自行部署存档的平台包（2026-06-15 冻结）
 
-[`releases/v1.6/`](../releases/v1.6/)（2026-12-18 发布；部署方式沿用 v1.5 在 ChatGPT GPT 与 Gemini Gem 下线后的更新）提供 **4 种部署方式**（Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook）的部署包。每个子目录自成一体：指令 + 文件 + 三语教程（zh/en/ja）。四个均按知识库 `kb-2026.11.28` 重新生成。Claude Skills 包（`kb-2026.11.28`）保留在仓库中未发布：claude.ai 的 skill ZIP 上限为 200 个文件。早期 release（`releases/v1.{0,1,2,3,4,5}/`）作为不可变历史保留；zip 发布后可从 [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) 下载。Gemini 自 v1.4 起未做回归测试，请自行验证。
+[`releases/v1.6/`](../releases/v1.6/)（2026-12-18 发布；部署方式沿用 v1.5 在 ChatGPT GPT 与 Gemini Gem 下线后的更新）提供 **4 种部署方式**（Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook）的部署包。每个子目录自成一体：指令 + 文件 + 三语教程（zh/en/ja）。四个均按知识库 `kb-2026.11.28` 重新生成，未随 `kb-2026.12.23` 重做。Claude Skills 包（`kb-2026.11.28`）保留在仓库中未发布：claude.ai 的 skill ZIP 上限为 200 个文件。早期 release（`releases/v1.{0,1,2,3,4,5}/`）作为不可变历史保留；zip 发布后可从 [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) 下载。Gemini 自 v1.4 起未做回归测试，请自行验证。
 
 1. **克隆仓库**（或从 GitHub Releases 下载对应平台的 zip）
    ```bash
@@ -284,3 +284,4 @@ SEX 绑定哪个 codelist？
 - [x] Deep Verification — PDF→KB 字面级 atom 逐条审计（已完成：P1–P7，覆盖率 99.02%，详见[质量与验证](#质量与验证)）
 - [x] Phase 7 — RAG 问答 + 知识图谱服务：已拆到 [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag)（见上文[生态](#生态)）
 - [x] Tier B 内容补修 —— 174 节，随 `kb-2026.11.28` 发布（见 [TRACEABILITY §7](TRACEABILITY.md)）
+- [x] 变量索引重新生成、13 行导航指针更正 —— 随 `kb-2026.12.23` 发布（见 [TRACEABILITY §8](TRACEABILITY.md)）

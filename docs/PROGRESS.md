@@ -1,7 +1,7 @@
 # 进度看板
 
 > **唯一进度状态源**. 历史细节看 `.work/meta/worklog/INDEX.md`. 文件结构看 `.work/MANIFEST.md`. 一页纸入门看 `.work/AGENT_GUIDE.md`.
-> 最后更新: 2026-12-23 (16 下一版知识库的准备: 本地完成, 未发版; 15 的 K-3 已随 16 在本地执行)
+> 最后更新: 2026-12-23 (16 随标签 `kb-2026.12.23` 发版, 含 15 的 K-3; 平台包没有重做; 下游 sdtm-rag 待更新)
 
 ---
 
@@ -23,9 +23,9 @@
 | **11 旁枝** README 作品展示改版 | ✅ 已上线 (2026-12-10) | README{,_CN} 与 sdtm-rag 统一视觉 (横幅 / 徽章 / 章节顺序 / 亮暗截图 / 社交预览); 内部细节迁 `docs/REFERENCE{,_CN}.md`; 已合入 main | GitHub 设置 (topics / 社交预览) 已设 (2026-12-22 核对: 15 个 topics 与建议清单一致, 已用自定义社交预览图); 记录 `.work/11_readme_redesign/README.md` |
 | **12 旁枝** 对外内容审查 | ✅ 已合入并上线 (2026-12-22 核对) | 2026-12-10 审查清单中属于本仓的条目已改; 提交 `038d3519` `a986b443` `e4f84337` `d309d1a4` 均在 main 历史中并已推送; 线上 sdtm.bojiangz.com 已带上这些改动 (guide 页存档横幅的文案其后被 13 / 14 改写) | 清单「需要主人决定」的 6 条均已于 2026-12-10 处理, 记录在协调方的待办项; 清单不入库, 存于协调方的待办项附件; 记录 `.work/meta/worklog/phase07_website.md` |
 | **13 旁枝** 多平台部署刷新 (v1.5) | ✅ 已上线 (2026-12-10) | 四种部署 (Claude Projects / ChatGPT Projects / Gemini Skills / Gemini Notebook) 教程三语重写并按主人账号实测回改; `releases/v1.5/` (沿用 v1.4 文件 = KB 2026-05-22); 已合入 main; GitHub Release v1.5 (标签指 `7a148406`, 4 个 ZIP); 站点平台页 4 个下载链接已上线; Claude Skills 因 claude.ai skill ZIP 上限 200 文件 (本包 297) 撤下, 目录保留不发布 | 主人可选: OWNER_CHECKLIST C5 / D5 (需第二个账号); E2-E4 的操作路径已由 14 的 v1.6 实测走通 (免费档条件未测); F3: tag `v1.5` 已有, 未另打 `v1.5-company-release`; 后续: 按当前 KB 重生四平台包已由 14 旁枝完成 (v1.6, 2026-12-18); 搁置 (主人 2026-12-22 决定先不做): Claude Skills 压到 ≤200 文件、GPT→plugin 迁移; 复盘 `.work/13_platforms_refresh/RETROSPECTIVE.md` |
-| **14 旁枝** 四平台包按当前 KB 重生 (v1.6) | ✅ 已上线 (2026-12-18) | `releases/v1.6/` 由 kb-2026.11.28 重生; Gemini 04 全文修订 + 指令对齐; 四平台实测 16/16; 已合入 main; GitHub Release v1.6 (标签指 `cd48c78e`, 4 个 ZIP, 未设 Latest); 站点平台页 4 个 v1.6 下载链接已上线, sha256 核对一致 | 可选: Claude 09/10 h2/h3 分组标题; Claude 09 修复上平台复测; 复盘 `.work/14_platforms_kb_refresh/RETROSPECTIVE.md` |
-| **15 旁枝** 知识库三处疑点核对 (K-1 / K-2 / K-3) | ✅ 核对完成 (2026-12-22) | 下游 sdtm-rag 抽检记下的三处疑点都对过原文并经独立复核 (规则 D); 知识库正文未改: K-1 (SUPPQUAL 示例 QORIG Derived + QEVAL SPONSOR) 与 K-2 (ch08 「COMBO 1」/ COMBO1) 原文如此, K-3 (`VARIABLE_INDEX.md` 里 RFSTDTC / RFENDTC 的 Type) 是派生的变量索引过期, 现仍是旧值; K-1 另记为观察项 O72; 记录已合入 main | K-1 主人已定 A (2026-12-22: 知识库不动; 抽检口径由下游 sdtm-rag 在重抽之前登记); K-3 的改法已裁定为全量重新生成索引 (2026-12-22 协调方裁定, bot 受托代裁, 主人可推翻; sdtm-rag 已回答它不解析索引的 Type / CT 列), 2026-12-23 已随 16 在本地执行, 未发版; 候选清单与登记表两点也已裁定并在 16 执行; 记录 `.work/15_kb_spot_check/CHECK_RECORD.md` |
-| **16 旁枝** 下一版知识库的准备 | 🟢 本地完成, 未发版 (2026-12-23) | 6 个知识库文件: 变量索引全量重新生成 (630 行), `ROUTING.md` / `INDEX.md` 13 行指错的指针, MK / CE / model 06 小改; 笔误登记 276 行; 审查 PASS, 抽检 40 行 0 错, T0 基线已重建 | 等主人定发版: 版本日期与 README 徽章 → 合并推送 → KB tag 与 Release → sdtm-rag「KB 更新」(过检索闸); 记录 `.work/16_kb_next/PLAN.md` |
+| **14 旁枝** 四平台包按 kb-2026.11.28 重生 (v1.6) | ✅ 已上线 (2026-12-18) | `releases/v1.6/` 由 kb-2026.11.28 重生; Gemini 04 全文修订 + 指令对齐; 四平台实测 16/16; 已合入 main; GitHub Release v1.6 (标签指 `cd48c78e`, 4 个 ZIP, 未设 Latest); 站点平台页 4 个 v1.6 下载链接已上线, sha256 核对一致 | 可选: Claude 09/10 h2/h3 分组标题; Claude 09 修复上平台复测; 复盘 `.work/14_platforms_kb_refresh/RETROSPECTIVE.md` |
+| **15 旁枝** 知识库三处疑点核对 (K-1 / K-2 / K-3) | ✅ 核对完成 (2026-12-22) | 下游 sdtm-rag 抽检记下的三处疑点都对过原文并经独立复核 (规则 D); 知识库正文未改: K-1 (SUPPQUAL 示例 QORIG Derived + QEVAL SPONSOR) 与 K-2 (ch08 「COMBO 1」/ COMBO1) 原文如此, K-3 (`VARIABLE_INDEX.md` 里 RFSTDTC / RFENDTC 的 Type) 是派生的变量索引过期 (核对当时没有改); K-1 另记为观察项 O72; 记录已合入 main | K-1 主人已定 A (2026-12-22: 知识库不动; 抽检口径由下游 sdtm-rag 在重抽之前登记); K-3 的改法已裁定为全量重新生成索引 (2026-12-22 协调方裁定, bot 受托代裁, 主人可推翻; sdtm-rag 已回答它不解析索引的 Type / CT 列), 2026-12-23 已随 16 执行并发版 (`kb-2026.12.23`); 候选清单与登记表两点也已裁定并在 16 执行; 记录 `.work/15_kb_spot_check/CHECK_RECORD.md` |
+| **16 旁枝** 下一版知识库的准备 | ✅ 已发版 (2026-12-23, 标签 `kb-2026.12.23`) | 6 个知识库文件: 变量索引全量重新生成 (630 行), `ROUTING.md` / `INDEX.md` 13 行指错的指针, MK / CE / model 06 小改; 笔误登记 276 行; 审查 PASS, 抽检 40 行 0 错, T0 基线已重建 | 下游 sdtm-rag 还没有钉到这个标签, 由它那边另做「KB 更新」; 四个平台包没有随这一版重做 (主人 2026-12-23 决定), `releases/v1.6/` 仍对应 `kb-2026.11.28`; 知识库网站没有改, 仍显示 `kb-2026.11.28`, 待主人定; 再下一版的候选 `.work/16_kb_next/NEXT_CANDIDATES.md`; 记录 `.work/16_kb_next/PLAN.md` |
 | **refactor v1/v2/v3** 项目重构 | ✅ 完成 | v1 段1-3 (2026-05-11) · v2 release 提顶层 (2026-05-11) · v3 branches→milestones (2026-07-21) · **R2 milestones→releases+archive (2026-11-25)** | `docs/PATH_MAP.md` |
 
 **图例**: ✅ 完成 · 🟢 进行中 · ⏸ 待启动 · 🔴 阻塞

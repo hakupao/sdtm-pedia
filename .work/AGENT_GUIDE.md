@@ -39,9 +39,9 @@ SDTM 知识库, 从 CDISC PDF + xlsx 抽取. 旁枝: 字面级深审 ✅ / 多�
 | 06 Deep Verification | `archive/deep_verification/PLAN.md` | ✅ COMPLETE (P1-P7, coverage 99.02%, 2026-05-12) |
 | 6.5 AI Platforms | `archive/ai_platforms/SYNC_BOARD.md` (历史) | 2026-06-15 冻结; 2026-12-10 解冻 → 13 (v1.5) / 14 (v1.6), 均已上线 |
 | 13 多平台部署刷新 (v1.5) | `.work/13_platforms_refresh/PLAN.md` | ✅ 2026-12-10 已上线 (Release v1.5); 复盘 `RETROSPECTIVE.md` |
-| 14 四包按当前 KB 重生 (v1.6) | `.work/14_platforms_kb_refresh/PLAN.md` | ✅ 2026-12-18 已上线 (Release v1.6); 复盘 `RETROSPECTIVE.md` |
+| 14 四包按 kb-2026.11.28 重生 (v1.6) | `.work/14_platforms_kb_refresh/PLAN.md` | ✅ 2026-12-18 已上线 (Release v1.6); 复盘 `RETROSPECTIVE.md` |
 | 15 知识库三处疑点核对 (K-1 / K-2 / K-3) | `.work/15_kb_spot_check/CHECK_RECORD.md` | ✅ 2026-12-22 核对完成, 知识库正文未改; 待定事项看 `docs/PROGRESS.md` 15 行 |
-| 16 下一版知识库的准备 | `.work/16_kb_next/PLAN.md` | 本地完成 2026-12-23, 未发版; 下一版候选 `NEXT_CANDIDATES.md` |
+| 16 下一版知识库的准备 | `.work/16_kb_next/PLAN.md` | ✅ 已发版 2026-12-23 (`kb-2026.12.23`); 再下一版的候选 `NEXT_CANDIDATES.md` |
 | 7 RAG+KG 实现 | 独立公开仓 `hakupao/sdtm-rag` | ↗ 已拆仓 (2026-11); 拆仓过程记录在 sdtm-rag 仓 |
 | 7 Release | `.work/07_release_v1_4/PLAN.md` (latest) + `.work/07_release{,_v1_1,_v1_2,_v1_3,_v1_4}/` | latest v1.4 cut 2026-05-22 (tag `v1.4-company-release`); v1.0-v1.3 closed |
 | 7 Website | `.work/07_website/phase{6,7,8}/` | closed (prod 已发布) |

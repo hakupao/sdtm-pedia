@@ -231,7 +231,7 @@ The ChatGPT GPT and Gemini Gem instances were withdrawn ahead of the scheduled r
 
 ### Option A — Self-deploy an archived platform bundle (frozen 2026-06-15)
 
-Release bundles for **4 deployment options** (Claude Projects, ChatGPT Projects, Gemini Skills, Gemini Notebook) ship at [`releases/v1.6/`](../releases/v1.6/) (released 2026-12-18; deployment methods as updated in v1.5 after the platforms retired ChatGPT GPTs and Gemini Gems). Each sub-directory is self-contained: instructions + files + step-by-step tutorial in 3 languages (zh/en/ja). All four were regenerated from knowledge base `kb-2026.11.28`. A Claude Skills bundle (`kb-2026.11.28`) stays in the repo unpublished: claude.ai caps a skill ZIP at 200 files. Earlier releases (`releases/v1.{0,1,2,3,4,5}/`) remain immutable for reference; zips appear on [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) once published. Gemini has not been regression-tested since v1.4; users self-verify.
+Release bundles for **4 deployment options** (Claude Projects, ChatGPT Projects, Gemini Skills, Gemini Notebook) ship at [`releases/v1.6/`](../releases/v1.6/) (released 2026-12-18; deployment methods as updated in v1.5 after the platforms retired ChatGPT GPTs and Gemini Gems). Each sub-directory is self-contained: instructions + files + step-by-step tutorial in 3 languages (zh/en/ja). All four were regenerated from knowledge base `kb-2026.11.28`; they were not regenerated for `kb-2026.12.23`. A Claude Skills bundle (`kb-2026.11.28`) stays in the repo unpublished: claude.ai caps a skill ZIP at 200 files. Earlier releases (`releases/v1.{0,1,2,3,4,5}/`) remain immutable for reference; zips appear on [GitHub Releases](https://github.com/hakupao/sdtm-pedia/releases) once published. Gemini has not been regression-tested since v1.4; users self-verify.
 
 1. **Clone the repo** (or download a platform zip from GitHub Releases)
    ```bash
@@ -284,3 +284,4 @@ The knowledge base is plain Markdown — it works with any LLM that supports fil
 - [x] Deep verification — literal-level PDF→KB atom-by-atom audit (COMPLETE: P1–P7, coverage 99.02%, see [Quality & Verification](#quality--verification))
 - [x] Phase 7 — RAG Q&A + knowledge graph service: moved to [hakupao/sdtm-rag](https://github.com/hakupao/sdtm-rag) (see [Ecosystem](#ecosystem))
 - [x] Tier B content repair — 174 sections, released as `kb-2026.11.28` (see [TRACEABILITY §7](TRACEABILITY.md))
+- [x] Variable index regenerated, navigation pointers corrected on 13 lines — released as `kb-2026.12.23` (see [TRACEABILITY §8](TRACEABILITY.md))

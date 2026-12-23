@@ -19,8 +19,8 @@
 | `phase10_tier_b_repair.md` | 10 Tier B 内容补修 (T2 60 批 + 全库扫描) | 77 | 2026-12-22 | T 阶段 close 时 append (已完成 2026-11-28; 2026-12-22 补记 M-11 追认两条) |
 | `phase13_platforms_refresh.md` | 13 多平台部署刷新 (v1.5, 2026-12 解冻; 2026-12-10 上线) | 77 | 2026-12-22 | 已收口; 重生四包已由 14 完成, Claude Skills 压缩与 GPT→plugin 搁置 (主人 2026-12-22), 重启时 append |
 | `phase14_platforms_kb_refresh.md` | 14 四平台包按 kb-2026.11.28 重生 (v1.6, 2026-12-18 发布) | (new) | 2026-12-18 | 实测 / 发布时 append |
-| `phase15_kb_spot_check.md` | 15 知识库三处疑点核对 K-1 / K-2 / K-3 (只读核对, 知识库正文未改) | 34 | 2026-12-22 | 裁定落地 (下一版知识库执行 K-3 全量重新生成等) 时 append |
-| `phase16_kb_next.md` | 16 下一版知识库的准备 (索引重新生成 + 指针修正 + 小改; 本地, 未发版) | 16 | 2026-12-23 | 发版时 append |
+| `phase15_kb_spot_check.md` | 15 知识库三处疑点核对 K-1 / K-2 / K-3 (只读核对, 知识库正文未改) | 39 | 2026-12-23 | 裁定落地 (下一版知识库执行 K-3 全量重新生成等) 时 append |
+| `phase16_kb_next.md` | 16 下一版知识库的准备 (索引重新生成 + 指针修正 + 小改; 随 `kb-2026.12.23` 发版) | 26 | 2026-12-23 | 下游更新或补记时 append |
 | `phase_meta_refactor.md` | refactor v1 段 1/2/3 (Chain REFACTOR-v1) | (生成) | 2026-05-06 | 段 close 时 append, 段 3 close 后可归档 |
 
 ## 按 Phase 反向查找
@@ -46,7 +46,7 @@
 | 13 旁枝 (多平台部署刷新 v1.5) | `phase13_platforms_refresh.md` | v1.5 已上线 2026-12-10 |
 | 14 旁枝 (四包按新 KB 重生) | `phase14_platforms_kb_refresh.md` | v1.6 已发布并上线 2026-12-18 |
 | 15 旁枝 (知识库三处疑点核对) | `phase15_kb_spot_check.md` | 核对完成 2026-12-22, 知识库正文未改 |
-| 16 旁枝 (下一版知识库的准备) | `phase16_kb_next.md` | 2026-12-23 本地完成, 未发版 |
+| 16 旁枝 (下一版知识库的准备) | `phase16_kb_next.md` | 已发版 2026-12-23 (标签 `kb-2026.12.23`) |
 | refactor v1 (临时) | `phase_meta_refactor.md` | 段 2 close 2026-05-06 |
 
 ## 写入约定
